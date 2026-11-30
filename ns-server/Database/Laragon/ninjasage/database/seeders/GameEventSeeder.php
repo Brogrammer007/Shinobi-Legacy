@@ -22,7 +22,7 @@ class GameEventSeeder extends Seeder
                 'description' => 'Fight back the blizzard and stop the Eternal Winter before the Christmas Star fades away.',
                 'date'        => '29/11 - 25/03, 2027',
                 'ends_at'     => '2027-03-25 23:59:59',
-                'image_url'   => 'https://ns-assets.ninjasage.id/tmp/eternal_winter.png',
+                'image_url'   => 'https://shinobi.legacy/tmp/eternal_winter.png',
                 'panel'       => 'ChristmasMenu',
                 'sort_order'  => 1,
                 'data'        => [
@@ -92,7 +92,7 @@ class GameEventSeeder extends Seeder
                 'description' => 'Ninjas must compete, collect, and defend the feast to ensure every villager enjoys the celebration.',
                 'date'        => '29/11 - 04/03, 2027',
                 'ends_at'     => '2027-03-04 23:59:59',
-                'image_url'   => 'https://ns-assets.ninjasage.id/tmp/feast_of_gratitude.png',
+                'image_url'   => 'https://shinobi.legacy/tmp/feast_of_gratitude.png',
                 'panel'       => 'FeastOfGratitudeMenu',
                 'sort_order'  => 2,
                 'data'        => [
@@ -130,7 +130,7 @@ class GameEventSeeder extends Seeder
                 'description' => 'Lord of the Underworld is the ruler of the underworld. He is the one who controls the dead and the living. He is the one who controls the fate of the world.',
                 'date'        => '04/11 - 04/02, 2027',
                 'ends_at'     => '2027-02-04 23:59:59',
-                'image_url'   => 'https://ns-assets.ninjasage.id/tmp/confronting_death.png',
+                'image_url'   => 'https://shinobi.legacy/tmp/confronting_death.png',
                 'panel'       => 'ConfrontingDeathMenu',
                 'sort_order'  => 3,
                 'data'        => [

@@ -282,10 +282,10 @@ function Copy-TreeIfMissing {
 }
 
 function Deploy-GameFiles {
-  $patched = Join-Path $script:RuntimeDir "NinjaSage_patched3.swf"
-  $client = Join-Path $script:PublicDir "client\NinjaSage.swf"
+  $patched = Join-Path $script:RuntimeDir "ShinobiLegacy.swf"
+  $client = Join-Path $script:PublicDir "client\ShinobiLegacy.swf"
   if (-not (Test-Path -LiteralPath $patched)) {
-    throw "Missing runtime\NinjaSage_patched3.swf (patched client)."
+    throw "Missing runtime\ShinobiLegacy.swf (patched client)."
   }
   Copy-IfChanged -Source $patched -Destination $client
 

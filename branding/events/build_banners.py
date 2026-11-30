@@ -21,7 +21,7 @@ FONT = PUBLIC / "fonts" / "NotoSans.ttf"
 BANNERS = [
     {
         "file": "eternal_winter.png",
-        "title": "Shirayuki the Snow Maiden",
+        "title": "Shirayuki|the Snow Maiden",
         "subtitle": "Eternal Winter",
         "top": "#13254a", "bottom": "#78b4dc", "accent": "#a8dcff",
     },
@@ -47,11 +47,12 @@ body {{ position: relative; font-family: Noto, sans-serif; color: #fff;
 .ring {{ position: absolute; border: 3px solid {accent}; border-radius: 50%; }}
 .frame {{ position: absolute; left: 40px; top: 40px; width: 878px; height: 458px;
           border: 2px solid #fff; }}
-.brand {{ position: absolute; left: 70px; top: 108px; font-size: 25px; font-weight: 700;
-          letter-spacing: 1px; }}
-.title {{ position: absolute; left: 68px; top: 160px; font-size: {size}px; font-weight: 700;
-          line-height: 1.1; text-shadow: 0 2px 8px rgba(0,0,0,.35); }}
-.sub {{ position: absolute; left: 70px; top: 248px; font-size: 22px; font-weight: 600; }}
+.text {{ position: absolute; left: 70px; top: 104px; width: 500px; display: flex;
+         flex-direction: column; gap: 10px; }}
+.brand {{ font-size: 25px; font-weight: 700; letter-spacing: 1px; }}
+.title {{ font-size: {size}px; font-weight: 700; line-height: 1.08; margin-left: -2px;
+          text-shadow: 0 2px 8px rgba(0,0,0,.35); }}
+.sub {{ font-size: 22px; font-weight: 600; }}
 .tag {{ position: absolute; left: 70px; top: 434px; font-size: 16px; font-weight: 700;
         color: {accent}; letter-spacing: .5px; }}
 </style></head><body>
@@ -60,9 +61,11 @@ body {{ position: relative; font-family: Noto, sans-serif; color: #fff;
 <div class="ring" style="left:620px;top:240px;width:440px;height:440px"></div>
 <div class="ring" style="left:40px;top:350px;width:234px;height:234px"></div>
 <div class="frame"></div>
+<div class="text">
 <div class="brand">SHINOBI LEGACY</div>
 <div class="title">{title}</div>
 <div class="sub">{subtitle}</div>
+</div>
 <div class="tag">SEASONAL EVENT</div>
 </body></html>"""
 
@@ -91,8 +94,10 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         for b in BANNERS:
+            # the Events panel prints the event name over the right half of the
+            # banner, so the title stays inside the left 500 px ("|" = line break)
             size = 52 if len(b["title"]) > 20 else 56
-            html = HTML.format(font=FONT.as_uri(), size=size, **b)
+            html = HTML.format(font=FONT.as_uri(), size=size, **{**b, "title": b["title"].replace("|", "<br>")})
             page = tmp / "banner.html"
             page.write_text(html, encoding="utf-8")
             shot = tmp / b["file"]

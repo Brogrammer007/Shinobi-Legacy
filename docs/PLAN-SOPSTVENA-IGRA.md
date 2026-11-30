@@ -4,6 +4,8 @@
 > Menja se sve što je tuđi *izraz*: kod, grafika, zvuk, tekst, imena, fontovi.
 > Mehanike i pravila igre se ne mogu zaštititi autorskim pravom. Konkretan kod, slike, zvuk i tekst mogu.
 >
+> Oznake: `[x]` urađeno, `[~]` delimično urađeno, `[ ]` nije počelo.
+>
 > Ovo je tehnički plan, ne pravni savet. Pre javne objave (naročito u Google Play / App Store) proveri sa pravnikom.
 
 ---
@@ -54,8 +56,8 @@ Brojke su iz trenutnog projekta (`public/` i `public/game_data`).
 > **Savet za obim:** ne crtaj svih ~5.000 predmeta za prvu verziju. Napravi MVP (npr. 30 setova, 30 oružja, 30 frizura, 40 neprijatelja, 15 ljubimaca), a ostale ID-jeve sakrij dok se ne nacrtaju. Mehanika ostaje ista, samo je katalog manji.
 
 ### C. Zvuk i muzika
-- [ ] **C1.** `public/sounds/` (4 fajla) i zvukovi ugrađeni u SWF-ove (BGM sela, borbe, misija; SFX udaraca, veština, UI klikova): sve se menja.
-- [ ] **C2.** Izvori: sopstvena kompozicija ili licence koje dozvoljavaju komercijalnu upotrebu (CC0, kupljene licence). Vodi spisak licenci (`docs/CREDITS.md`).
+- [~] **C1.** `public/sounds/` (4 fajla) i zvukovi ugrađeni u SWF-ove (BGM sela, borbe, misija; SFX udaraca, veština, UI klikova): sve se menja. *(2026-11-30: muzika sela, borbe i zimskog eventa i klik su sopstveni, `branding/audio/`. Ostaju zvuci ugrađeni u SWF-ove veština i misija.)*
+- [x] **C2.** Izvori: sopstvena kompozicija ili licence koje dozvoljavaju komercijalnu upotrebu (CC0, kupljene licence). Vodi spisak licenci (`docs/CREDITS.md`). *(Sopstvena sintetizovana muzika, upisano u `CREDITS.md`.)*
 
 ### D. Tekstovi, imena i priča
 - [ ] **D1.** Imena i opisi **1.162 veštine** (`game_data/skills.json`).
@@ -63,7 +65,7 @@ Brojke su iz trenutnog projekta (`public/` i `public/game_data`).
 - [ ] **D3.** **5.573 zapisa** u `library.json` (predmeti, oprema, materijali): sva imena i opisi.
 - [ ] **D4.** Imena i opisi **371 neprijatelja**, **145 ljubimaca**, **18 NPC-ova**.
 - [ ] **D5.** **89 misija** (`mission.json`): naslovi, opisi, dijalozi, priča.
-- [ ] **D6.** Imena sistema i događaja koji potiču iz originala ili iz Naruto univerzuma: "Chunin/Jounin/Special Jounin Exam", "Senjutsu", "Eudemon Garden", "Hunting House", "Tailed Beast", "Phantom Kyunoki", "Hanyaoni", "Ninja Tutor"... Smisli sopstvene nazive (npr. "Rank Trial I/II/III"), a mehanika ispita ostaje ista.
+- [x] **D6.** Imena sistema i događaja koji potiču iz originala ili iz Naruto univerzuma: "Chunin/Jounin/Special Jounin Exam", "Senjutsu", "Eudemon Garden", "Hunting House", "Tailed Beast", "Phantom Kyunoki", "Hanyaoni", "Ninja Tutor"... Smisli sopstvene nazive (npr. "Rank Trial I/II/III"), a mehanika ispita ostaje ista. *(Rangovi i sistemi preimenovani: `branding/names/ui_terms.json`, npr. Adept, Veteran, Spirit Art, Hunting Lodge, Mythbeast, Mentor.)*
 - [ ] **D7.** Tutorijal, sistemske poruke, greške, tekst prodavnice, nazivi rangova i klasa.
 - [ ] **D8.** Sela, frakcije, elementi. Elementi (vatra, voda, vetar, zemlja, munja) su generički i smeju da ostanu, ali ikone i nazivi sela moraju biti tvoji.
 - [ ] **D9.** Lista događaja u `LoginService.php` (`'thanksgiving2025'`, `'dragon_hunt_2024'`...) i event servisi u `app/Services/Amf/*Event*Service.php`: preimenuj događaje i tekstove u njima.
@@ -75,18 +77,18 @@ Brojke su iz trenutnog projekta (`public/` i `public/game_data`).
 
 ### F. Server: čišćenje i preimenovanje
 - [ ] **F1.** Seeders (`database/seeders/GameDataSeeder.php`, `TalentSeeder.php`, `SpecialDealsSeeder.php`, `EudemonGardenSeeder.php`, `GameEventSeeder.php`, `XPSeeder.php`) popunjavaju bazu originalnim podacima. Treba ih prepisati na nove podatke iz stavki D i E.
-- [ ] **F2.** Ukloni ostatke originalnog brenda: folder i namespace `ninjasage`, ime baze `ninjasage`, domeni `ninjasage.id`, `ns-assets.ninjasage.id`, `crew.ninjasage.id` (u `routes/web.php`, launcherima, proxy-ju), admin email `admin@ninjasage.test` (u `User::canAccessPanel`).
+- [~] **F2.** Ukloni ostatke originalnog brenda: folder i namespace `ninjasage`, ime baze `ninjasage`, domeni `ninjasage.id`, `ns-assets.ninjasage.id`, `crew.ninjasage.id` (u `routes/web.php`, launcherima, proxy-ju), admin email `admin@ninjasage.test` (u `User::canAccessPanel`). *(2026-11-30: domeni `ninjasage.id` uklonjeni iz klijenta (`branding/swf/domain_patch.py`), klijent se zove `ShinobiLegacy.swf`, admin email uklonjen, baneri eventa na `shinobi.legacy`. Ostaju ime baze i folder `ninjasage`.)*
 - [ ] **F3.** `BlacksmithRecipes.php`, `MaterialMarketRecipes.php`: recepti ostaju kao mehanika, imena materijala se menjaju (stavka D3).
 - [ ] **F4.** Dodaj **JSON API** za novi klijent (sekcija 5.4). AMF ostaje samo dok stari klijent radi.
 - [ ] **F5.** Zadrži `ns-server/LICENSE` (MIT, Aki) i pomeni ga u `CREDITS.md`.
 
 ### G. Fontovi
-- [ ] **G1.** Ukloni Microsoft fontove iz `public/fonts/` i `runtime/assets/fonts/` (Arial, Arial Unicode, Verdana, Franklin Gothic). Ne smeju se redistribuirati.
-- [ ] **G2.** Zameni ih fontovima sa OFL licencom (npr. Noto Sans, Inter, Cinzel ili Marcellus za naslove u Night & Gold stilu). Noto Sans je već OFL.
+- [x] **G1.** Ukloni Microsoft fontove iz `public/fonts/` i `runtime/assets/fonts/` (Arial, Arial Unicode, Verdana, Franklin Gothic). Ne smeju se redistribuirati. *(Microsoft fontovi premešteni u `branding/backup/fonts-microsoft/`. U SWF klijentu još postoje ugrađeni oblici slova, nestaju tek sa novim klijentom.)*
+- [x] **G2.** Zameni ih fontovima sa OFL licencom (npr. Noto Sans, Inter, Cinzel ili Marcellus za naslove u Night & Gold stilu). Noto Sans je već OFL. *(Noto Sans, OFL.)*
 
 ### H. Ostalo za objavu
-- [ ] **H1.** `NOTICE.md` (sada na španskom, opisuje preservaciju tuđe igre) zameni sopstvenim `NOTICE.md` + `CREDITS.md`.
-- [ ] **H2.** Iz distribucije izbaci: `ninja-saga-code-dumps-master`, `data_library_en-master`, `extracted-assets`, `ninja-saga-js`, `runtime/NinjaSage_patched3.swf`, `patches/`, `tools/patch_air_stubs.py`. Mogu ostati lokalno kao referenca, ali ne idu u objavljenu igru.
+- [x] **H1.** `NOTICE.md` (sada na španskom, opisuje preservaciju tuđe igre) zameni sopstvenim `NOTICE.md` + `CREDITS.md`. *(`NOTICE.md` preveden, `CREDITS.md` napravljen.)*
+- [ ] **H2.** Iz distribucije izbaci: `ninja-saga-code-dumps-master`, `data_library_en-master`, `extracted-assets`, `ninja-saga-js`, `runtime/ShinobiLegacy.swf`, `patches/`, `tools/patch_air_stubs.py`. Mogu ostati lokalno kao referenca, ali ne idu u objavljenu igru.
 - [ ] **H3.** Politika privatnosti i uslovi korišćenja (obavezni za prodavnice; igra čuva email i lozinku).
 - [ ] **H4.** Provera žiga za "Shinobi Legacy" i domen za server (pravi domen + pravi TLS sertifikat umesto `shinobi.legacy` + self-signed).
 

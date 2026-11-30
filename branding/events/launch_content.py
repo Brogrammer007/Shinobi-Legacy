@@ -62,7 +62,7 @@ EVENT_DESC = ("The Shinobi Legacy has begun! On launch night a black sun rose ov
 EVENT_DATE = "29/11 - 28/01, 2027"
 EVENT_STARTS = "2026-11-29 00:00:00"
 EVENT_ENDS = "2027-01-28 23:59:59"            # 60 days; game-events:sync-active turns it off
-EVENT_IMG = "https://ns-assets.ninjasage.id/tmp/" + BANNER_DST.name   # mapped to the local edge
+EVENT_IMG = "https://shinobi.legacy/tmp/" + BANNER_DST.name   # mapped to the local edge
 
 BOSS_NAME = "Eclipse Warlord - Kagetsu"
 BOSS_DESC = ("A fallen shogun bound to the eclipse. Kagetsu feeds the Hollow Gate from his throne while "

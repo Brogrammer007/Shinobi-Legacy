@@ -39,6 +39,12 @@ Radna kopija u folderu `Shinobi Online`.
 - Test oprema (Flame Wyrm Star X, Trial Art, Custom Weapon) ne može da se kupi sa
   običnog naloga (`database/data/admin_only.json`); daje se preko admin panela.
 - Admin rang „Sannin” je sada „Sage”, dodat je rang 9 „Mentor”.
+- Klijent se zove `ShinobiLegacy.swf`; adrese originalne igre (`ninjasage.id`,
+  `ns-assets.ninjasage.id`...) u klijentu su zamenjene sa `shinobi.legacy`
+  (`branding/swf/domain_patch.py`, deo `build_client.py`). Baneri eventa su na `shinobi.legacy`.
+- Neprijatelji Kankuza, Chojuza i Genjirobo su sada Kanrei, Ryozen i Genkaku.
+- Panel Weekly Boss Hunt više ne prikazuje natpis „Monster Hunter”.
+- `rename_tool.py apply` posle regenerisanja podataka ponovo pravi hibridne veštine i priču.
 
 ## v1.0.1 — 2026-10-22
 

@@ -290,14 +290,14 @@ def link_client_assets() -> None:
 def deploy_client() -> None:
     """Make sure the patched client and static extras are in Laravel's public/."""
     RUNTIME.mkdir(exist_ok=True)
-    src = RUNTIME / "NinjaSage_patched3.swf"
-    dst = PUBLIC / "client" / "NinjaSage.swf"
+    src = RUNTIME / "ShinobiLegacy.swf"
+    dst = PUBLIC / "client" / "ShinobiLegacy.swf"
     if not src.exists():
-        raise SystemExit("Missing runtime/NinjaSage_patched3.swf (patched client).")
+        raise SystemExit("Missing runtime/ShinobiLegacy.swf (patched client).")
     dst.parent.mkdir(parents=True, exist_ok=True)
     if not dst.exists() or dst.stat().st_size != src.stat().st_size:
         shutil.copy2(src, dst)
-        say("· Patched client deployed to public/client/NinjaSage.swf")
+        say("· Patched client deployed to public/client/ShinobiLegacy.swf")
 
     for srcf, dstf in [
         (ROOT / "arcade" / "play.html", PUBLIC / "play.html"),

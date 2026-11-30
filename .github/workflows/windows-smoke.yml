@@ -73,11 +73,11 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $play = (curl.exe -sk -o NUL -w "%{http_code}" https://127.0.0.1:8443/play).Trim()
-          $client = (curl.exe -sk -o NUL -w "%{http_code}" https://127.0.0.1:8443/client/NinjaSage.swf).Trim()
+          $client = (curl.exe -sk -o NUL -w "%{http_code}" https://127.0.0.1:8443/client/ShinobiLegacy.swf).Trim()
           $admin = (curl.exe -sk -o NUL -w "%{http_code}" https://127.0.0.1:8443/admin).Trim()
           Write-Host "play=$play client=$client admin=$admin"
           if ($play -ne "200") { throw "GET /play returned $play" }
-          if ($client -ne "200") { throw "GET /client/NinjaSage.swf returned $client" }
+          if ($client -ne "200") { throw "GET /client/ShinobiLegacy.swf returned $client" }
           if ($admin -notin @("200", "302")) { throw "GET /admin returned $admin" }
 
       - name: Verify database

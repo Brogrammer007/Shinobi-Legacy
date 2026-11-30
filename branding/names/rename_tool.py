@@ -131,6 +131,11 @@ def apply():
     events_tool = ROOT / "branding" / "events" / "launch_content.py"
     if events_tool.exists():
         subprocess.run([sys.executable, "-I", str(events_tool), "apply"], check=False)
+    # Shinobi Online content on top of the regenerated data (skills.json, academy,
+    # mission.json): hybrid two-element skills and the "Ashen Veil" story arc
+    for tool in (ROOT / "branding" / "hybrid" / "build_hybrids.py", ROOT / "branding" / "story" / "build_story.py"):
+        if tool.exists():
+            subprocess.run([sys.executable, "-I", str(tool)], check=False)
 
 
 def check():

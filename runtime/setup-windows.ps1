@@ -381,7 +381,7 @@ try {
   Write-Head "5/5 · Verification"
   $index = Join-Path $script:PublicDir "index.php"
   if (-not (Test-Path -LiteralPath $index)) { throw "public/index.php not found." }
-  $client = Join-Path $script:PublicDir "client\NinjaSage.swf"
+  $client = Join-Path $script:PublicDir "client\ShinobiLegacy.swf"
   if (-not (Test-Path -LiteralPath $client)) { throw "The patched client was not deployed." }
   Ensure-Tls
   Set-Content -LiteralPath $script:SetupMarker -Value (Get-Date -Format "yyyy-MM-dd HH:mm:ss") -Encoding ASCII

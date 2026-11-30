@@ -55,7 +55,7 @@ class LoginService
 
         $banners = [
             // [
-            //     'url' => 'https://ns-assets.ninjasage.id/tmp/crew_minotaur.png',
+            //     'url' => 'https://shinobi.legacy/tmp/crew_minotaur.png',
             //     'menu' => 'Crew',
             //     'title' => 'Ironhorn Minotaur is Available',
             //     'action' => 'open:menu'

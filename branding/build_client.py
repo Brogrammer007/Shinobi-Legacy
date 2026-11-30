@@ -5,7 +5,8 @@ Steps (all reproducible, base file is never modified):
   2. recolor UI vector shapes to the Night & Gold palette (swf/recolor.py),
      HUD icons (swf/icons_inject.py), readable building popups
      (swf/contrast_fix.py) and renamed static texts (swf/static_texts.py)
-  3. rewrite visible ActionScript strings with the rename map (swf/abc_strings.py)
+  3. rewrite visible ActionScript strings with the rename map (swf/abc_strings.py),
+     enable auto login and replace the original domains (swf/domain_patch.py)
   4. install to runtime/ and the Laravel public client folder
 
 Usage: python -I branding/build_client.py [--no-install]
@@ -62,14 +63,16 @@ def main():
     run([FFDEC, "-xml2swf", x5, s2])
     run([sys.executable, "-I", B / "swf" / "abc_strings.py", s2, WORK / "3_strings.swf", B / "names" / "names_map.json"])
     # one sign-in only: the web login page triggers the in-game Quick Login automatically
-    run([sys.executable, "-I", B / "swf" / "autologin_patch.py", WORK / "3_strings.swf", s3])
+    run([sys.executable, "-I", B / "swf" / "autologin_patch.py", WORK / "3_strings.swf", WORK / "3_login.swf"])
+    # original domains (ninjasage.id, ns-assets...) -> shinobi.legacy
+    run([sys.executable, "-I", B / "swf" / "domain_patch.py", WORK / "3_login.swf", s3])
     for tmp in (x1, x2, x3, x4, x5):
         tmp.unlink(missing_ok=True)
 
     shutil.copy2(s3, B / "ShinobiLegacy.client.swf")
     if "--no-install" not in sys.argv:
-        shutil.copy2(s3, ROOT / "runtime" / "NinjaSage_patched3.swf")
-        shutil.copy2(s3, ROOT / "ns-server" / "Database" / "Laragon" / "ninjasage" / "public" / "client" / "NinjaSage.swf")
+        shutil.copy2(s3, ROOT / "runtime" / "ShinobiLegacy.swf")
+        shutil.copy2(s3, ROOT / "ns-server" / "Database" / "Laragon" / "ninjasage" / "public" / "client" / "ShinobiLegacy.swf")
         print("installed client")
 
 

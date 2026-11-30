@@ -57,6 +57,6 @@ class User extends Authenticatable implements FilamentUser
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->account_type === self::TYPE_ADMIN || $this->email === 'admin@ninjasage.test';
+        return $this->account_type === self::TYPE_ADMIN;
     }
 }
