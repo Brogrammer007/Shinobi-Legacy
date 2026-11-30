@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 // Auto-activate/deactivate game events based on their starts_at / ends_at schedule.
 Schedule::command('game-events:sync-active')->everyMinute()->withoutOverlapping();
+Schedule::command('events:weekly-boss')->hourly();

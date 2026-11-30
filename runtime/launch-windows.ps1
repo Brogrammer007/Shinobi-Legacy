@@ -48,6 +48,8 @@ function Sync-GameEvents {
     } else {
       Write-Warn "Could not apply the event schedule (game-events:sync-active)."
     }
+    $boss = & $php $artisan "events:weekly-boss" 2>&1
+    if ($LASTEXITCODE -eq 0) { Write-Ok ("$boss" -replace '\e\[[0-9;]*m', '') } else { Write-Warn "Could not rotate the weekly boss." }
   } finally {
     Pop-Location
     $ErrorActionPreference = $old
