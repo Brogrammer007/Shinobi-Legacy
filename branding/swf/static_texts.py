@@ -107,6 +107,9 @@ def main(src, dst, labels=False):
                 out.extend(rec); continue
             code_ix = {c: k for k, c in enumerate(fd["codes"])}
             missing = [ch for ch in new if ord(ch) not in code_ix]
+            if missing and text.strip() in TERMS.GLYPH_FALLBACK:
+                new = text.replace(text.strip(), TERMS.GLYPH_FALLBACK[text.strip()])
+                missing = [ch for ch in new if ord(ch) not in code_ix]
             if missing:
                 changed.append(f"  WARN text {cid}: font {font} lacks {''.join(sorted(set(missing)))!r}, kept {text!r}")
                 out.extend(rec); continue

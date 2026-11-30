@@ -23,7 +23,7 @@ class DumpGameData extends Command
      *
      * @var string
      */
-    protected $description = 'Downloads, decompresses, and saves Ninja Sage game data as JSON files, then seeds the database.';
+    protected $description = 'Downloads, decompresses, and saves the game data as JSON files, then seeds the database.';
 
     /**
      * Execute the console command.
@@ -52,7 +52,7 @@ class DumpGameData extends Command
         $jsonOutputDir = "game_data";
         $binOutputDir = public_path("static/lib");
 
-        $this->info("Starting Ninja Sage Game Data Dump...");
+        $this->info("Starting game data dump...");
 
         // Ensure directories exist
         if (!File::exists($binOutputDir)) {

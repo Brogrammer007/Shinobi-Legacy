@@ -18,6 +18,21 @@ class ShopService
 
     private static ?array $libraryIndex = null;
     private static ?array $animationIndex = null;
+    private static ?array $hybridIndex = null;
+
+    /** skill_id => [element, element] for hybrid skills. */
+    public static function hybridRequirements(): array
+    {
+        if (self::$hybridIndex === null) {
+            self::$hybridIndex = [];
+            $path = database_path('data/hybrid_skills.json');
+            $data = is_file($path) ? json_decode(file_get_contents($path), true) : null;
+            foreach ($data['skills'] ?? [] as $s) {
+                self::$hybridIndex[$s['id']] = array_map('intval', $s['requires'] ?? []);
+            }
+        }
+        return self::$hybridIndex;
+    }
 
     /**
      * buySkill
@@ -52,6 +67,18 @@ class ShopService
                 }
 
                 if ($char->level < $skill->level) return ['status' => 5];
+
+                // Hybrid skills (database/data/hybrid_skills.json) need every listed element already learned.
+                $required = self::hybridRequirements()[$skillId] ?? null;
+                if ($required) {
+                    $myElements = array_map('intval', array_filter([$char->element_1, $char->element_2, $char->element_3]));
+                    $missing = array_diff($required, $myElements);
+                    if ($missing) {
+                        $names = [1 => 'Wind', 2 => 'Fire', 3 => 'Lightning', 4 => 'Earth', 5 => 'Water'];
+                        $need = implode(' and ', array_map(fn ($e) => $names[$e] ?? $e, $required));
+                        return ['status' => 0, 'error' => "This hybrid skill requires both {$need}."];
+                    }
+                }
 
                 if ($skill->element >= 1 && $skill->element <= 5) {
                     $myElements = array_filter([$char->element_1, $char->element_2, $char->element_3]);

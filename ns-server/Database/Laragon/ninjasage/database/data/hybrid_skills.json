@@ -1,0 +1,295 @@
+{
+ "_comment": "Hybrid (two-element) skills, Shinobi Online. Built by branding/hybrid/build_hybrids.py; ShopService::buySkill requires every element in 'requires'.",
+ "skills": [
+  {
+   "id": "skill_8101",
+   "name": "Stormcrown Tempest",
+   "type": "3",
+   "requires": [
+    3,
+    1
+   ],
+   "base": "skill_632",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "Wind feeds the thunderclouds until the whole sky strikes at once. Numbs all enemies.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "numb",
+     "effect_name": "Numb",
+     "duration": 2,
+     "calc_type": "percent",
+     "amount": 30,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "skill_8102",
+   "name": "Cinder Cyclone",
+   "type": "2",
+   "requires": [
+    2,
+    1
+   ],
+   "base": "skill_630",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "A whirlwind of embers that scorches everything it touches. Burns all enemies.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "burn",
+     "effect_name": "Burn",
+     "duration": 3,
+     "calc_type": "percent",
+     "amount": 4,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "skill_8103",
+   "name": "Dune Reaper Gale",
+   "type": "4",
+   "requires": [
+    4,
+    1
+   ],
+   "base": "skill_638",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "A cutting sandstorm that strips sight from the battlefield. Blinds all enemies.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "blind",
+     "effect_name": "Blind",
+     "duration": 2,
+     "calc_type": "percent",
+     "amount": 50,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "skill_8104",
+   "name": "Frostveil Blizzard",
+   "type": "5",
+   "requires": [
+    5,
+    1
+   ],
+   "base": "skill_642",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "Freezing winds lash the enemy with ice. Slows all enemies.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "slow",
+     "effect_name": "Slow",
+     "duration": 3,
+     "calc_type": "percent",
+     "amount": 25,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "skill_8105",
+   "name": "Plasma Lance Barrage",
+   "type": "3",
+   "requires": [
+    3,
+    2
+   ],
+   "base": "skill_483",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "Lances of white-hot plasma rain down in sequence. Sets all enemies burning.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "burning",
+     "effect_name": "Burning",
+     "duration": 2,
+     "calc_type": "percent",
+     "amount": 3,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "skill_8106",
+   "name": "Magma Titan Crush",
+   "type": "4",
+   "requires": [
+    4,
+    2
+   ],
+   "base": "skill_468",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "Molten rock rises and crashes over the enemy line. Weakens all enemies.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "weaken",
+     "effect_name": "Weaken",
+     "duration": 2,
+     "calc_type": "percent",
+     "amount": 25,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "skill_8107",
+   "name": "Scalding Mist Geyser",
+   "type": "5",
+   "requires": [
+    5,
+    2
+   ],
+   "base": "skill_478",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "Boiling water bursts from the ground in a blinding mist. Disorients all enemies.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "disorient",
+     "effect_name": "Disorient",
+     "duration": 3,
+     "calc_type": "percent",
+     "amount": 15,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "skill_8108",
+   "name": "Lodestone Thunderfall",
+   "type": "4",
+   "requires": [
+    4,
+    3
+   ],
+   "base": "skill_463",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "Charged stones are pulled down like falling stars. May stun all enemies.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "stun",
+     "effect_name": "Stun",
+     "duration": 1,
+     "calc_type": "",
+     "amount": 0,
+     "chance": 35
+    }
+   ]
+  },
+  {
+   "id": "skill_8109",
+   "name": "Voltaic Tidal Surge",
+   "type": "5",
+   "requires": [
+    5,
+    3
+   ],
+   "base": "skill_624",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "An electrified wave drains the enemy's chakra. Reduces CP of all enemies.",
+   "effects": [
+    {
+     "target": "enemy",
+     "type": "Debuff",
+     "effect": "insta_reduce_max_cp",
+     "effect_name": "Reduce CP",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 20,
+     "chance": 100
+    }
+   ]
+  },
+  {
+   "id": "skill_8110",
+   "name": "Verdant Thorn Bloom",
+   "type": "4",
+   "requires": [
+    4,
+    5
+   ],
+   "base": "skill_473",
+   "damage": 1080,
+   "cp_cost": 1100,
+   "cooldown": 12,
+   "level": 85,
+   "target": "All",
+   "price_gold": 1500000,
+   "description": "Water and earth give life to a field of thorns that tears the enemy and restores you.",
+   "effects": [
+    {
+     "target": "self",
+     "type": "Buff",
+     "effect": "heal",
+     "effect_name": "Heal",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 15,
+     "chance": 100
+    }
+   ]
+  }
+ ]
+}

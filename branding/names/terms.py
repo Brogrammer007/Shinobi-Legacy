@@ -38,6 +38,11 @@ DISPLAY_EXACT = {
     "Byakko", "Ginkotsu", "Covid", "Hanyaoni", "Jyubi", "Genin", "Chunin",
     "Jounin", "Vadar...",
 }
+# glyph texts whose embedded font lacks the letters of the normal replacement:
+# the replacement used there instead (letters must exist in that font)
+GLYPH_FALLBACK = {
+    "Kage Guard": "Castle Guard",   # ArenaVillage, font 16 has no n/z
+}
 # frame labels that game data uses as speaker keys (ConfrontingDeathDialogue
 # panel <-> "npc" in gamedata dialogues); renamed on both sides
 SPEAKERS = {

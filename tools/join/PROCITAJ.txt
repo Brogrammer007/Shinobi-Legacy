@@ -1,0 +1,16 @@
+SHINOBI LEGACY - igranje kod prijatelja
+=======================================
+
+Treba ti samo Google Chrome ili Microsoft Edge.
+
+1. Prijatelj (domaćin) pokrene online.bat i pošalje ti svoju adresu
+   (npr. 192.168.1.20 ako ste na istoj mreži, ili 100.x.y.z preko Tailscale-a).
+2. Dvaput klikni "Join Shinobi Legacy.bat" i upiši tu adresu.
+3. Na ekranu za prijavu napravi nalog (Register) i igraj.
+
+Igra preko interneta (niste u istoj kući):
+- I domaćin i ti instalirate besplatni Tailscale (tailscale.com) i prijavite
+  se u istu mrežu (domaćin te pozove). Domaćinova adresa počinje sa 100.
+
+Napomena: igra se otvara u posebnom profilu pregledača koji se koristi samo
+za igru, jer domaćinov sertifikat nije izdat od zvaničnog izdavača.

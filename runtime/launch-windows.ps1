@@ -1,5 +1,6 @@
 ﻿param(
-  [switch]$NoBrowser
+  [switch]$NoBrowser,
+  [switch]$Online
 )
 
 $ErrorActionPreference = "Stop"
@@ -53,6 +54,52 @@ function Sync-GameEvents {
   }
 }
 
+# Online mode: the HTTPS edge listens on every network interface so friends on
+# the same LAN or Tailscale network can join; the admin panel stays local-only
+# (enforced in proxy.js). The edge is restarted when the mode changes.
+function Set-EdgeMode {
+  $bind = if ($Online) { "0.0.0.0" } else { "127.0.0.1" }
+  $modeFile = Join-Path $script:PidsDir "edge.mode"
+  $current = if (Test-Path -LiteralPath $modeFile) { (Get-Content -LiteralPath $modeFile -Raw).Trim() } else { "127.0.0.1" }
+  if ($current -ne $bind) {
+    $pidValue = Read-PidFile -Name "edge"
+    if ($pidValue -and (Test-ProcessAlive -ProcessId $pidValue)) {
+      Stop-ProcessTree -ProcessId $pidValue
+      Start-Sleep -Milliseconds 600
+    }
+  }
+  $env:EDGE_BIND = $bind
+  if (-not (Test-Path -LiteralPath $script:PidsDir)) { New-Item -ItemType Directory -Force -Path $script:PidsDir | Out-Null }
+  Set-Content -LiteralPath $modeFile -Value $bind -Encoding ASCII
+}
+
+function Show-OnlineInfo {
+  $rule = "Shinobi Legacy (HTTPS $($script:EdgePort))"
+  $hasRule = $false
+  try { $hasRule = [bool](Get-NetFirewallRule -DisplayName $rule -ErrorAction Stop) } catch { $hasRule = $false }
+  if (-not $hasRule) {
+    Write-Warn "Windows Firewall has no rule for port $($script:EdgePort) yet."
+    Write-Host "  Windows will now ask for administrator permission to allow friends to connect." -ForegroundColor Yellow
+    $cmd = "New-NetFirewallRule -DisplayName '$rule' -Direction Inbound -Protocol TCP -LocalPort $($script:EdgePort) -Action Allow -Profile Private,Domain | Out-Null"
+    try {
+      Start-Process powershell.exe -Verb RunAs -Wait -ArgumentList "-NoProfile -Command `"$cmd`"" | Out-Null
+      Write-Ok "Firewall rule added (private networks only)"
+    } catch {
+      Write-Warn "Firewall rule not added. Friends will not be able to connect until it is allowed."
+    }
+  }
+  $ips = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+    Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } |
+    Sort-Object { if ($_.IPAddress -like "100.*") { 0 } else { 1 } })
+  Write-Host ""
+  Write-Host "  ONLINE MODE - friends can join with 'Join Shinobi Legacy.bat' (tools\join)" -ForegroundColor Green
+  foreach ($ip in $ips) {
+    $kind = if ($ip.IPAddress -like "100.*") { "Tailscale" } else { $ip.InterfaceAlias }
+    Write-Host ("    {0,-16} ({1})" -f $ip.IPAddress, $kind) -ForegroundColor Green
+  }
+  Write-Host "  Give your friend one of these addresses. Admin panel stays on this PC only." -ForegroundColor DarkGray
+}
+
 function Open-GameBrowser {
   $browser = Get-ChromeExe
   if (-not $browser) {
@@ -94,7 +141,10 @@ try {
   Start-LocalMariaDb | Out-Null
   Start-LocalLaravel | Out-Null
   Sync-GameEvents
+  Set-EdgeMode
   Start-LocalEdge | Out-Null
+  Remove-Item Env:\EDGE_BIND -ErrorAction SilentlyContinue
+  if ($Online) { Show-OnlineInfo }
 
   Write-Host ""
   Write-Host "  Ready: https://$script:GameHost/play" -ForegroundColor Green
