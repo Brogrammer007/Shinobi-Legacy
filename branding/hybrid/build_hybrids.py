@@ -3,7 +3,8 @@ ns-server/Database/Laragon/ninjasage/database/data/hybrid_skills.json.
 
 For every hybrid skill (idempotent, safe to re-run after editing the JSON):
   1. skills/<id>.swf  - a copy of the base skill's animation whose clip
-     instance is renamed to the new id (the client looks up content[<id>])
+     instance is renamed to the new id (the client looks up content[<id>]),
+     with our own sound effects (branding/sfx/sounds/hybrid/)
   2. game_data/skills.json + skills.bin      - the skill entry
   3. game_data/skill-effect.json + .bin      - its effects
   4. gamedata.json academy list of the primary element (+ gamedata.bin, also
@@ -18,6 +19,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zlib
 from pathlib import Path
@@ -29,6 +31,9 @@ SKILL_SWF = ROOT / "ns-server" / "Custom Client" / "NS Custom Client V1" / "skil
 DEF = LARAVEL / "database" / "data" / "hybrid_skills.json"
 FFDEC = r"C:\Program Files (x86)\FFDec\ffdec-cli.exe"
 MYSQL = ROOT / "runtime" / "bin" / "mariadb" / "bin" / "mysql.exe"
+SFX = ROOT / "branding" / "sfx" / "sounds" / "hybrid"
+sys.path.insert(0, str(ROOT / "branding" / "sfx"))
+import swf_sound as S  # noqa: E402
 ACADEMY_KEY = {1: "wind", 2: "fire", 3: "thunder", 4: "earth", 5: "water"}
 
 
@@ -63,6 +68,16 @@ def clone_swf(base, new_id):
         tmp_swf = Path(tmp) / "out.swf"
         run([FFDEC, "-xml2swf", x2, tmp_swf])
         shutil.copy2(tmp_swf, out)
+    # own sound effects: branding/sfx/sounds/hybrid/<id>_<n>.mp3 (made by branding/sfx/build_sfx.py)
+    sounds = S.extract(out)
+    new = {}
+    for n, snd in enumerate(sounds):
+        mp3 = SFX / f"{new_id}_{n}.mp3"
+        if mp3.exists():
+            frames = S.mp3_frames(mp3.read_bytes())
+            new[snd["key"]] = (b"".join(f for f, _ in frames), 44100, 0, sum(k for _, k in frames))
+    if new:
+        S.replace(out, out, new)
     return out
 
 

@@ -50,6 +50,7 @@ def build(name):
         + (["--labels"] if name in LABEL_PANELS else []))
     run([FFDEC, "-xml2swf", x3, s2])
     out2 = run([sys.executable, "-I", B / "swf" / "abc_strings.py", s2, s3, B / "names" / "names_map.json"])
+    run([sys.executable, "-I", B / "sfx" / "apply_sfx.py", s3, s3])  # own sound effects where provided
     shutil.copy2(s3, PANELS / f"{name}.swf")
     for t in (s1, x1, x2, x3, s2):
         t.unlink(missing_ok=True)

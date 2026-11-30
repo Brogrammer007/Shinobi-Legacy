@@ -65,7 +65,9 @@ def main():
     # one sign-in only: the web login page triggers the in-game Quick Login automatically
     run([sys.executable, "-I", B / "swf" / "autologin_patch.py", WORK / "3_strings.swf", WORK / "3_login.swf"])
     # original domains (ninjasage.id, ns-assets...) -> shinobi.legacy
-    run([sys.executable, "-I", B / "swf" / "domain_patch.py", WORK / "3_login.swf", s3])
+    run([sys.executable, "-I", B / "swf" / "domain_patch.py", WORK / "3_login.swf", WORK / "3_domains.swf"])
+    # our own UI/battle sound effects (branding/sfx/sounds, matched by original hash)
+    run([sys.executable, "-I", B / "sfx" / "apply_sfx.py", WORK / "3_domains.swf", s3])
     for tmp in (x1, x2, x3, x4, x5):
         tmp.unlink(missing_ok=True)
 
