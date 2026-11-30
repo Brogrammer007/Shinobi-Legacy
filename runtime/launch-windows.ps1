@@ -56,6 +56,32 @@ function Sync-GameEvents {
   }
 }
 
+# Speed: PHP's built-in server boots Laravel for every request, one request at
+# a time. Cached routes, events and Filament components cut that from ~300 ms
+# to ~50 ms. Re-cached on every launch so route edits are picked up; after
+# editing routes while the server runs: php artisan route:cache
+function Optimize-Laravel {
+  $php = Get-PhpExe
+  $artisan = Join-Path $script:LaravelDir "artisan"
+  $old = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+  try {
+    Push-Location -LiteralPath $script:LaravelDir
+    $failed = @()
+    foreach ($cmd in "route:cache", "event:cache", "filament:optimize") {
+      & $php $artisan $cmd 2>&1 | Out-Null
+      if ($LASTEXITCODE -ne 0) {
+        $failed += $cmd
+        if ($cmd -eq "route:cache") { & $php $artisan "route:clear" 2>&1 | Out-Null }
+      }
+    }
+    if ($failed.Count) { Write-Warn ("Laravel cache step(s) failed: " + ($failed -join ", ")) } else { Write-Ok "Laravel routes/events cached" }
+  } finally {
+    Pop-Location
+    $ErrorActionPreference = $old
+  }
+}
+
 # Online mode: the HTTPS edge listens on every network interface so friends on
 # the same LAN or Tailscale network can join; the admin panel stays local-only
 # (enforced in proxy.js). The edge is restarted when the mode changes.
@@ -141,6 +167,7 @@ try {
 
   Deploy-GameFiles
   Start-LocalMariaDb | Out-Null
+  Optimize-Laravel
   Start-LocalLaravel | Out-Null
   Sync-GameEvents
   Set-EdgeMode

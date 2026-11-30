@@ -102,6 +102,20 @@ max_execution_time = 120
 date.timezone = UTC
 log_errors = On
 error_reporting = E_ALL
+
+; speed: cache compiled PHP (the built-in server is the CLI SAPI)
+zend_extension=opcache
+opcache.enable=1
+opcache.enable_cli=1
+opcache.memory_consumption=256
+opcache.interned_strings_buffer=32
+opcache.max_accelerated_files=40000
+opcache.validate_timestamps=1
+opcache.revalidate_freq=2
+opcache.jit=tracing
+opcache.jit_buffer_size=64M
+realpath_cache_size=16M
+realpath_cache_ttl=600
 "@
   $utf8 = New-Object System.Text.UTF8Encoding($false)
   [System.IO.File]::WriteAllText($ini, $iniText, $utf8)

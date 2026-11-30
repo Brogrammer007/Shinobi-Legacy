@@ -30,8 +30,7 @@ class AmfController extends Controller
             $amfRequest = new SabreAMF_Message();
             $amfRequest->deserialize($stream);
         } catch (\Exception $e) {
-            Log::error("AMF Deserialization Error: " . $e->getMessage());
-            return response('Invalid AMF Data: ' . $e->getMessage(), 500);
+            Log::error("AMF Deserialization Error: " . $e->getMessage());            return response('Invalid AMF Data: ' . $e->getMessage(), 500);
         }
 
         $amfResponse = new SabreAMF_Message();
@@ -39,8 +38,17 @@ class AmfController extends Controller
         $useAmf3Wrapper = $requestEncoding === SabreAMF_Const::AMF3;
         $amfResponse->setEncoding($useAmf3Wrapper ? SabreAMF_Const::AMF0 : $requestEncoding);
 
+        // Timing of every call (storage/logs/amf-timing.log) to find slow services.
+        $queries = 0;
+        \Illuminate\Support\Facades\DB::listen(function () use (&$queries) { $queries++; });
+        $started = defined('LARAVEL_START') ? LARAVEL_START : microtime(true);
+        $targets = [];
+
         foreach ($amfRequest->getBodies() as $requestBody) {
+            $t0 = microtime(true);
+            $q0 = $queries;
             $responseBody = $this->handleBody($requestBody);
+            $targets[] = sprintf('%s %.0fms %dq', $requestBody['target'], (microtime(true) - $t0) * 1000, $queries - $q0);
             if ($useAmf3Wrapper) {
                 $responseBody['data'] = new SabreAMF_AMF3_Wrapper($this->normalizeAmf3Data($responseBody['data']));
             }
@@ -51,9 +59,21 @@ class AmfController extends Controller
         $outputStream = new SabreAMF_OutputStream();
         $amfResponse->serialize($outputStream);
         $output = $outputStream->getRawData();
+        $this->logTiming($started, $targets, strlen($output));
 
         return response($output)
             ->header('Content-Type', 'application/x-amf');
+    }
+
+    private function logTiming(float $started, array $targets, int $bytes): void
+    {
+        try {
+            $line = sprintf("[%s] total %.0fms %dKB | %s
+", date('H:i:s'), (microtime(true) - $started) * 1000,
+                intdiv($bytes, 1024), implode(' | ', $targets));
+            file_put_contents(storage_path('logs/amf-timing.log'), $line, FILE_APPEND | LOCK_EX);
+        } catch (\Throwable $e) {
+        }
     }
 
     private function handleBody($requestBody)
@@ -74,7 +94,7 @@ class AmfController extends Controller
             }
 
             $result = $this->dispatchService($target, $data);
-            Log::info("AMF Result [$target]: ", ['result' => $result]);
+            Log::debug("AMF Result [$target]: ", ['result' => $result]);
 
             return [
                 'target'   => $responseTarget . '/onResult',
