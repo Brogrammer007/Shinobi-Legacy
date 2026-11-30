@@ -10,6 +10,36 @@ Sve značajne verzije ovog paketa. Projekat koristi jednostavnu šemu
 > je sada `docs/RESAVANJE-PROBLEMA.md`, a `README.en.md` više ne postoji (`README.md` je
 > na engleskom).
 
+## Shinobi Online — 2026-11-30
+
+Radna kopija u folderu `Shinobi Online`.
+
+### Dodato
+
+- **Admin › Characters › lik › Gifts**: max nivo, zlato/tokeni/TP/SS, više itema,
+  veština i ljubimaca odjednom (ljubimci odmah na izabranom nivou).
+- **`backup.bat` / `restore.bat`**: dump baze u `backups/db/` (čuva poslednjih 30) i
+  git commit izmenjenih fajlova; restore prvo napravi sigurnosni backup.
+- **`online.bat`**: igra sa prijateljima u istoj mreži ili preko Tailscale-a. Prijatelji
+  koriste `tools/join/Join Shinobi Legacy.bat` (uputstvo `tools/join/PROCITAJ.txt`).
+  Admin panel ostaje dostupan samo sa računara domaćina.
+- **10 hibridnih veština** (po jedna za svaki par elemenata, npr. Stormcrown Tempest =
+  munja + vetar) u Akademiji; kupuju se samo kad lik ima oba elementa.
+  Definicije: `database/data/hybrid_skills.json`, build: `branding/hybrid/build_hybrids.py`.
+- **Priča „The Ashen Veil”**: 6 misija razreda A za nivoe 62–77 (popunjava prazninu
+  između misija za nivo 60 i 80). Build: `branding/story/build_story.py`.
+- **Weekly Boss Hunt** (Monster Hunter panel): boss i nagrade se menjaju svake nedelje
+  (`php artisan events:weekly-boss`, pokreće se pri svakom startu).
+- **Admin › Game Settings › Progression**: množioci iskustva i zlata za misije
+  (podrazumevano 2× i 1.5×).
+- **Sopstvena muzika** za selo, borbu i zimski event i novi zvuk klika.
+
+### Promenjeno
+
+- Test oprema (Flame Wyrm Star X, Trial Art, Custom Weapon) ne može da se kupi sa
+  običnog naloga (`database/data/admin_only.json`); daje se preko admin panela.
+- Admin rang „Sannin” je sada „Sage”, dodat je rang 9 „Mentor”.
+
 ## v1.0.1 — 2026-10-22
 
 Verzija u kojoj je test nalog spreman za igru bez ograničenja.

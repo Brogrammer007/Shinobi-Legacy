@@ -93,7 +93,7 @@ MS PGothic). Oni nestaju kada se klijent prepiše (plan, stavka A1).
 
 Originalni asseti igre Ninja Saga **i dalje su prisutni** u projektu: klijent i paneli
 (SWF), grafika predmeta, neprijatelja, ljubimaca i NPC-ova, animacije veština, mape
-misija, zvuci i muzika, kao i imena, opisi i priča u `game_data` i seederima. Deo njih
+misija, zvučni efekti u animacijama, kao i imena, opisi i priča u `game_data` i seederima. Deo njih
 je preimenovan ili redizajniran za Shinobi Legacy (`branding/`), ali to ne menja njihovo
 poreklo.
 
@@ -104,3 +104,13 @@ kakve javne objave**. Spisak šta tačno treba zameniti nalazi se u
 imena i priča).
 
 Za svaki novi asset (slika, zvuk, muzika, font) upiši ovde autora, izvor i licencu.
+
+### Sopstveni asseti
+
+| Asset | Autor i izvor | Licenca |
+|---|---|---|
+| Muzika `sounds/bgm.mp3`, `battle.mp3`, `xmas.mp3` i klik `click.mp3` | Shinobi Online, sintetizovano od nule skriptom `branding/audio/make_music.py` (bez semplova i tuđeg zvuka); MP3 pravi ugrađeni Windows enkoder (`branding/audio/to_mp3.ps1`) | Sopstveno delo projekta |
+| Hibridne veštine (imena, opisi, balans) i priča „The Ashen Veil” (6 misija) | Shinobi Online, `database/data/hybrid_skills.json`, `branding/story/build_story.py` | Sopstveno delo projekta (animacije su i dalje originalne) |
+
+Originalni zvučni fajlovi su sačuvani u `branding/backup/sounds/`.
+
