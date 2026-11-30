@@ -27,6 +27,9 @@ class QueryService
 
         $char = Character::find($charId);
         if (!$char) return ['status' => 0, 'error' => 'Character not found'];
+        if (UpgradeService::grantBasics($char)) {
+            $char->save();
+        }
 
         $owned = $this->parseSkills($char->senjutsu_skills);
         $typeMap = $this->getSenjutsuTypeMap();

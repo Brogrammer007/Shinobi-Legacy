@@ -10,6 +10,46 @@ class UpgradeService
 {
     use ValidatesSession;
 
+    /** SS needed to reach each level (also used for the refund on reset). */
+    public const SS_COSTS = [
+        1 => 5, 2 => 10, 3 => 25, 4 => 50, 5 => 100,
+        6 => 200, 7 => 300, 8 => 450, 9 => 600, 10 => 800,
+    ];
+
+    /** Basic Spirit Arts every Spirit Art user has (type "other", one level, not upgradable). */
+    public const BASIC_SKILLS = ['skill_3000', 'skill_3500'];
+
+    /** Adds the basic Spirit Arts to a character that has learned a path. Returns true if changed. */
+    public static function grantBasics(\App\Models\Character $char): bool
+    {
+        if (!$char->senjutsu_type) {
+            return false;
+        }
+        $skills = self::parse($char->senjutsu_skills);
+        $changed = false;
+        foreach (self::BASIC_SKILLS as $id) {
+            if (!isset($skills[$id])) {
+                $skills[$id] = 1;
+                $changed = true;
+            }
+        }
+        if ($changed) {
+            $char->senjutsu_skills = implode(',', array_map(fn ($id, $lv) => "$id:$lv", array_keys($skills), $skills));
+        }
+        return $changed;
+    }
+
+    /** "skill_3101:3,skill_3102:1" -> [id => level] */
+    public static function parse($skillStr): array
+    {
+        $skills = [];
+        foreach (array_filter(explode(',', (string) $skillStr)) as $p) {
+            [$id, $lv] = array_pad(explode(':', $p, 2), 2, 1);
+            $skills[$id] = (int) $lv;
+        }
+        return $skills;
+    }
+
     /**
      * upgradeSkill
      * Params: [charId, sessionKey, baseSkillId, isMax]
@@ -31,6 +71,9 @@ class UpgradeService
         $ownedSenjutsu = $this->parseSkills($char->senjutsu_skills);
         $currentLevel = $ownedSenjutsu[$baseSkillId] ?? 0;
 
+        if (in_array($baseSkillId, self::BASIC_SKILLS, true)) {
+            return ['status' => 2, 'result' => 'This Spirit Art cannot be upgraded.'];
+        }
         if ($currentLevel >= 10) {
             return ['status' => 2, 'result' => 'Already at maximum level!'];
         }
@@ -74,11 +117,7 @@ class UpgradeService
 
     private function getSsCost($level)
     {
-        $costs = [
-            1 => 5, 2 => 10, 3 => 25, 4 => 50, 5 => 100,
-            6 => 200, 7 => 300, 8 => 450, 9 => 600, 10 => 800
-        ];
-        return $costs[$level] ?? 999999;
+        return self::SS_COSTS[$level] ?? 999999;
     }
 
     private function parseSkills($skillStr)

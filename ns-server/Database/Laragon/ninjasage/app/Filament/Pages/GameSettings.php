@@ -30,6 +30,7 @@ class GameSettings extends Page
     // Mission reward multipliers (BattleSystemService\FinishService)
     public float|int|string $xp_multiplier = 2;
     public float|int|string $gold_multiplier = 1.5;
+    public float|int|string $ss_multiplier = 4;
 
     public function mount(): void
     {
@@ -38,6 +39,7 @@ class GameSettings extends Page
         $this->special_deals_visible = (bool) ($saved['special_deals_visible'] ?? false);
         $this->xp_multiplier = (float) ($saved['xp_multiplier'] ?? 2);
         $this->gold_multiplier = (float) ($saved['gold_multiplier'] ?? 1.5);
+        $this->ss_multiplier = (float) ($saved['ss_multiplier'] ?? 4);
     }
 
     public function form(Schema $schema): Schema
@@ -51,7 +53,10 @@ class GameSettings extends Page
                             ->numeric()->minValue(0.1)->maxValue(20)->step(0.1)->required(),
                         Forms\Components\TextInput::make('gold_multiplier')->label('Mission gold multiplier')
                             ->numeric()->minValue(0.1)->maxValue(20)->step(0.1)->required(),
-                    ])->columns(2),
+                        Forms\Components\TextInput::make('ss_multiplier')->label('SS Training reward multiplier')
+                            ->helperText('SS from the SS Training missions (30 SS each at 1x). SS upgrades Spirit Arts.')
+                            ->numeric()->minValue(0.1)->maxValue(20)->step(0.1)->required(),
+                    ])->columns(3),
                 Section::make('Side Panel Icons')
                     ->description(
                         'Controls which shortcut icons appear on the right-hand side of the game HUD. ' .
@@ -107,6 +112,7 @@ class GameSettings extends Page
             'special_deals_visible' => ['boolean'],
             'xp_multiplier' => ['numeric', 'min:0.1', 'max:20'],
             'gold_multiplier' => ['numeric', 'min:0.1', 'max:20'],
+            'ss_multiplier' => ['numeric', 'min:0.1', 'max:20'],
         ]);
 
         $existing = GameConfig::get('game_settings', []);
@@ -115,6 +121,7 @@ class GameSettings extends Page
             'special_deals_visible' => (bool) $this->special_deals_visible,
             'xp_multiplier' => (float) $this->xp_multiplier,
             'gold_multiplier' => (float) $this->gold_multiplier,
+            'ss_multiplier' => (float) $this->ss_multiplier,
         ]));
 
         Notification::make()

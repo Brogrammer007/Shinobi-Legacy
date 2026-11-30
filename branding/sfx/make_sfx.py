@@ -94,7 +94,8 @@ def synth(orig, seed):
         else:                               # darker -> pluck an octave lower
             v = M.pluck(M.midi(note), tail, 0.8)
         out[pos:pos + len(v)] += v * (0.4 + 0.6 * amp)
-    if dur >= 0.3:                          # air/whoosh following loudness and brightness
+    if 0.3 <= dur <= 4:                     # air/whoosh following loudness and brightness
+                                            # (not on long sounds: there it is a constant hiss)
         noise = lowpass_noise(n, cent * 0.8, rng)
         out[:n] += noise * env * 0.35
     if dur > 4:                             # long rolls: a soft rising arpeggio bed

@@ -33,12 +33,16 @@ TARGETS = [ROOT / "branding" / "base" / "client_v1.swf"] + [
 JLAYER = r"C:\Program Files (x86)\FFDec\lib\jlayer-1.0.2.jar"
 WORK = HERE / "_work"
 OUT = HERE / "sounds"
+MUSIC_SECONDS = 4
 
 
 def collect():
     jobs = {}  # name -> mp3 bytes
     for swf in TARGETS:
         for s in S.extract(swf):
+            # long streams are background music loops: they stay original
+            if s["kind"] == "stream" and s["samples"] / s["rate"] > MUSIC_SECONDS:
+                continue
             jobs[hashlib.sha1(s["mp3"]).hexdigest()[:12]] = s["mp3"]
     defs = json.loads((ROOT / "ns-server/Database/Laragon/ninjasage/database/data/hybrid_skills.json")
                       .read_text(encoding="utf-8"))["skills"]
@@ -63,6 +67,8 @@ def main():
                     "-Mode", "encode", "-InDir", str(WORK / "new_wav"), "-OutDir", str(WORK / "new_mp3"),
                     "-Bitrate", "64000", "-Channels", "1"], check=True)
     (OUT / "hybrid").mkdir(parents=True, exist_ok=True)
+    for old in list(OUT.glob("*.mp3")) + list((OUT / "hybrid").glob("*.mp3")):
+        old.unlink()  # drop replacements that are no longer wanted
     for f in (WORK / "new_mp3").glob("*.mp3"):
         if f.stem.startswith("hybrid__"):
             shutil.copy2(f, OUT / "hybrid" / (f.stem[len("hybrid__"):] + ".mp3"))

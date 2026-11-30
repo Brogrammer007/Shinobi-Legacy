@@ -62,6 +62,7 @@ class DiscoverService
         }
 
         $char->senjutsu_type = $type;
+        UpgradeService::grantBasics($char);
         $char->save();
 
         return [

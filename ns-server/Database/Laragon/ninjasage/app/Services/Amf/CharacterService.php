@@ -238,6 +238,24 @@ class CharacterService
     }
 
     /**
+     * resetSenjutsu (Spirit Art reset panel)
+     * Params: [charId, sessionKey, [type]]
+     */
+    public function resetSenjutsu($charId, $sessionKey = null, $selected = [])
+    {
+        return (new \App\Services\Amf\SenjutsuService\ResetService())->resetSenjutsu($charId, $sessionKey, $selected);
+    }
+
+    /**
+     * buySenjutsuEssential (Ninja Seal Gan for the Spirit Art reset)
+     * Params: [sessionKey, charId, quantity]
+     */
+    public function buySenjutsuEssential($sessionKey, $charId, $quantity)
+    {
+        return (new \App\Services\Amf\SenjutsuService\ResetService())->buySenjutsuEssential($sessionKey, $charId, $quantity);
+    }
+
+    /**
      * resetTalents
      */
     public function resetTalents($charIdOrParams, $sessionKey = null, $talents = [])
