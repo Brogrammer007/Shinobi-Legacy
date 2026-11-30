@@ -1,0 +1,1782 @@
+[
+ {
+  "id": "ene_01",
+  "name": "Clone of Shin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_02",
+  "name": "Undead Marionette",
+  "desc": "None."
+ },
+ {
+  "id": "ene_03",
+  "name": "Ninja Spy",
+  "desc": "None."
+ },
+ {
+  "id": "ene_04",
+  "name": "Ninja Bandit",
+  "desc": "None."
+ },
+ {
+  "id": "ene_05",
+  "name": "Female Ninja Bandit",
+  "desc": "None."
+ },
+ {
+  "id": "ene_06",
+  "name": "Desert Clawman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_07",
+  "name": "Samurai",
+  "desc": "None."
+ },
+ {
+  "id": "ene_08",
+  "name": "Ninja Ops",
+  "desc": "None."
+ },
+ {
+  "id": "ene_10",
+  "name": "Captain Ninja Pirate",
+  "desc": "None."
+ },
+ {
+  "id": "ene_11",
+  "name": "Ninja Pirate",
+  "desc": "None."
+ },
+ {
+  "id": "ene_13",
+  "name": "Evil Monk",
+  "desc": "None."
+ },
+ {
+  "id": "ene_14",
+  "name": "Wandering Monk",
+  "desc": "None."
+ },
+ {
+  "id": "ene_16",
+  "name": "Desert Thief",
+  "desc": "None."
+ },
+ {
+  "id": "ene_18",
+  "name": "Desert Master Blader",
+  "desc": "None."
+ },
+ {
+  "id": "ene_19",
+  "name": "Escaped Bandit Criminal",
+  "desc": "None."
+ },
+ {
+  "id": "ene_20",
+  "name": "Escaped Criminal",
+  "desc": "None."
+ },
+ {
+  "id": "ene_21",
+  "name": "Escaped Prisoner",
+  "desc": "None."
+ },
+ {
+  "id": "ene_23",
+  "name": "Blossom Village Genin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_28",
+  "name": "Fierce Cat",
+  "desc": "None."
+ },
+ {
+  "id": "ene_29",
+  "name": "Water Village Genin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_31",
+  "name": "Toxic Village Genin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_33",
+  "name": "Earth Genin Elite",
+  "desc": "None."
+ },
+ {
+  "id": "ene_34",
+  "name": "Lightning Village Genin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_35",
+  "name": "Red Bandit Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_36",
+  "name": "Fierce Evil Cat",
+  "desc": "None."
+ },
+ {
+  "id": "ene_38",
+  "name": "Ninja Assassin Leader",
+  "desc": "None."
+ },
+ {
+  "id": "ene_39",
+  "name": "Phantom Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_40",
+  "name": "Possessed Marionette",
+  "desc": "None."
+ },
+ {
+  "id": "ene_43",
+  "name": "Mist Stalker",
+  "desc": "None."
+ },
+ {
+  "id": "ene_44",
+  "name": "Rain Village Chunin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_45",
+  "name": "Kojima",
+  "desc": "None."
+ },
+ {
+  "id": "ene_46",
+  "name": "Evil Samurai",
+  "desc": "None."
+ },
+ {
+  "id": "ene_47",
+  "name": "Crazy Hooligan",
+  "desc": "None."
+ },
+ {
+  "id": "ene_48",
+  "name": "Female Ninja Rebel",
+  "desc": "None."
+ },
+ {
+  "id": "ene_49",
+  "name": "Male Ninja Rebel",
+  "desc": "None."
+ },
+ {
+  "id": "ene_50",
+  "name": "Rebel Ninja Leader",
+  "desc": "None."
+ },
+ {
+  "id": "ene_51",
+  "name": "Fat Hooligan",
+  "desc": "None."
+ },
+ {
+  "id": "ene_52",
+  "name": "Soil village Chunin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_53",
+  "name": "Soil Ninja Jounin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_54",
+  "name": "Soil Village Genin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_55",
+  "name": "Assassin Leader",
+  "desc": "None."
+ },
+ {
+  "id": "ene_56",
+  "name": "Violent Hooligan",
+  "desc": "None."
+ },
+ {
+  "id": "ene_57",
+  "name": "Synthetic Marionette",
+  "desc": "None."
+ },
+ {
+  "id": "ene_59",
+  "name": "Anaki",
+  "desc": "None."
+ },
+ {
+  "id": "ene_60",
+  "name": "Iron Arm Hooligan",
+  "desc": "None."
+ },
+ {
+  "id": "ene_62",
+  "name": "Female Wind Village Genin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_63",
+  "name": "Shira",
+  "desc": "None."
+ },
+ {
+  "id": "ene_64",
+  "name": "Zuka",
+  "desc": "None."
+ },
+ {
+  "id": "ene_65",
+  "name": "Lok Li",
+  "desc": "None."
+ },
+ {
+  "id": "ene_66",
+  "name": "Sukuri",
+  "desc": "None."
+ },
+ {
+  "id": "ene_67",
+  "name": "Kanku",
+  "desc": "None."
+ },
+ {
+  "id": "ene_68",
+  "name": "Kara",
+  "desc": "None."
+ },
+ {
+  "id": "ene_69",
+  "name": "Battle Dog",
+  "desc": "None."
+ },
+ {
+  "id": "ene_72",
+  "name": "Wind Village Genin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_73",
+  "name": "Undead Skeleton",
+  "desc": "None."
+ },
+ {
+  "id": "ene_75",
+  "name": "Hanjiro",
+  "desc": "None."
+ },
+ {
+  "id": "ene_76",
+  "name": "Violent Hooligan Leader",
+  "desc": "None."
+ },
+ {
+  "id": "ene_77",
+  "name": "Stealth Assassin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_78",
+  "name": "Mountain Brute Bandit",
+  "desc": "None."
+ },
+ {
+  "id": "ene_79",
+  "name": "Mountain Bandit",
+  "desc": "None."
+ },
+ {
+  "id": "ene_81",
+  "name": "Ginkotsu",
+  "desc": "None."
+ },
+ {
+  "id": "ene_82",
+  "name": "Shikigami Yanki",
+  "desc": "None."
+ },
+ {
+  "id": "ene_83",
+  "name": "Gedo Sessho Seki",
+  "desc": "None."
+ },
+ {
+  "id": "ene_84",
+  "name": "Tengu - Fire",
+  "desc": "None."
+ },
+ {
+  "id": "ene_85",
+  "name": "Tengu - Wind",
+  "desc": "None."
+ },
+ {
+  "id": "ene_86",
+  "name": "Byakko",
+  "desc": "None."
+ },
+ {
+  "id": "ene_95",
+  "name": "Kiyoshi",
+  "desc": "None."
+ },
+ {
+  "id": "ene_96",
+  "name": "Sen Ryo",
+  "desc": "None."
+ },
+ {
+  "id": "ene_97",
+  "name": "Takeshi",
+  "desc": "None."
+ },
+ {
+  "id": "ene_98",
+  "name": "Element Shikigami",
+  "desc": "None."
+ },
+ {
+  "id": "ene_99",
+  "name": "Mudo",
+  "desc": "None."
+ },
+ {
+  "id": "ene_100",
+  "name": "Kyotaro",
+  "desc": "None."
+ },
+ {
+  "id": "ene_101",
+  "name": "Yamata no Orochi",
+  "desc": "None."
+ },
+ {
+  "id": "ene_102",
+  "name": "Giant Dummy",
+  "desc": "None."
+ },
+ {
+  "id": "ene_106",
+  "name": "Ape King",
+  "desc": "None."
+ },
+ {
+  "id": "ene_107",
+  "name": "Desert Fanatics",
+  "desc": "None."
+ },
+ {
+  "id": "ene_108",
+  "name": "Desert Swords Master",
+  "desc": "None."
+ },
+ {
+  "id": "ene_109",
+  "name": "Desert Killer",
+  "desc": "None."
+ },
+ {
+  "id": "ene_110",
+  "name": "Soil Jounin Elite",
+  "desc": "None."
+ },
+ {
+  "id": "ene_112",
+  "name": "Mountain Bandit Leader",
+  "desc": "None."
+ },
+ {
+  "id": "ene_113",
+  "name": "Lightning Village Jounin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_114",
+  "name": "Mountain Watchman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_115",
+  "name": "Mountain Guard",
+  "desc": "None."
+ },
+ {
+  "id": "ene_120",
+  "name": "Battle Turtle",
+  "desc": "None."
+ },
+ {
+  "id": "ene_131",
+  "name": "Toxic Village Jounin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_132",
+  "name": "Toxic Village Chunin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_144",
+  "name": "Undead Puppet",
+  "desc": "None."
+ },
+ {
+  "id": "ene_155",
+  "name": "Soul General Mutoh",
+  "desc": "None."
+ },
+ {
+  "id": "ene_180",
+  "name": "Bull Mask",
+  "desc": "None."
+ },
+ {
+  "id": "ene_181",
+  "name": "Kuken",
+  "desc": "None."
+ },
+ {
+  "id": "ene_182",
+  "name": "Ninja Panda",
+  "desc": "None."
+ },
+ {
+  "id": "ene_183",
+  "name": "Akazosu",
+  "desc": "None."
+ },
+ {
+  "id": "ene_184",
+  "name": "Genan",
+  "desc": "None."
+ },
+ {
+  "id": "ene_185",
+  "name": "Butterfly Sage",
+  "desc": "None."
+ },
+ {
+  "id": "ene_186",
+  "name": "Puppet Shin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_187",
+  "name": "Puppet Ryu",
+  "desc": "None."
+ },
+ {
+  "id": "ene_188",
+  "name": "Vadar",
+  "desc": "None."
+ },
+ {
+  "id": "ene_190",
+  "name": "Shikigami Dori",
+  "desc": "None."
+ },
+ {
+  "id": "ene_195",
+  "name": "Yosuzume",
+  "desc": "None."
+ },
+ {
+  "id": "ene_196",
+  "name": "Kari Mori",
+  "desc": "None."
+ },
+ {
+  "id": "ene_200",
+  "name": "Hachibi's Father",
+  "desc": "Hachibi's Father"
+ },
+ {
+  "id": "ene_201",
+  "name": "Nanabi's Father",
+  "desc": "Nanabi's Father"
+ },
+ {
+  "id": "ene_202",
+  "name": "Rokubi's Father",
+  "desc": "Rokubi's Father"
+ },
+ {
+  "id": "ene_203",
+  "name": "Gobi's Father",
+  "desc": "Gobi's Father"
+ },
+ {
+  "id": "ene_210",
+  "name": "Kyubi's Father",
+  "desc": "Kyubi's Father"
+ },
+ {
+  "id": "ene_204",
+  "name": "Fire Village Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_205",
+  "name": "Wind Village Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_206",
+  "name": "Lightning Village Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_207",
+  "name": "Earth Village Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_208",
+  "name": "Water Village Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_274",
+  "name": "Zeus Right Hand",
+  "desc": "None."
+ },
+ {
+  "id": "ene_275",
+  "name": "Zeus Left Hand",
+  "desc": "None."
+ },
+ {
+  "id": "ene_276",
+  "name": "Zeus",
+  "desc": "None."
+ },
+ {
+  "id": "ene_281",
+  "name": "Hanasikukozo",
+  "desc": "None."
+ },
+ {
+  "id": "ene_282",
+  "name": "Kakushi Toridetoko",
+  "desc": "None."
+ },
+ {
+  "id": "ene_283",
+  "name": "Kasikoki",
+  "desc": "None."
+ },
+ {
+  "id": "ene_392",
+  "name": "Demon King",
+  "desc": "None."
+ },
+ {
+  "id": "ene_398",
+  "name": "Moyai Guardian",
+  "desc": "None."
+ },
+ {
+  "id": "ene_460",
+  "name": "Kamaitachi",
+  "desc": "None."
+ },
+ {
+  "id": "ene_461",
+  "name": "Hell Horse",
+  "desc": "None."
+ },
+ {
+  "id": "ene_462",
+  "name": "Kabutomushi Musha",
+  "desc": "None."
+ },
+ {
+  "id": "ene_463",
+  "name": "Kinkaku",
+  "desc": "None."
+ },
+ {
+  "id": "ene_464",
+  "name": "Ginkaku",
+  "desc": "None."
+ },
+ {
+  "id": "ene_465",
+  "name": "Thunder Eagle",
+  "desc": "None."
+ },
+ {
+  "id": "ene_466",
+  "name": "Mammoth King",
+  "desc": "None."
+ },
+ {
+  "id": "ene_467",
+  "name": "Oceans Queen",
+  "desc": "None."
+ },
+ {
+  "id": "ene_468",
+  "name": "Ghost Soldier",
+  "desc": "None."
+ },
+ {
+  "id": "ene_469",
+  "name": "Battle Angel",
+  "desc": "None."
+ },
+ {
+  "id": "ene_470",
+  "name": "Infernal Chimera",
+  "desc": "None."
+ },
+ {
+  "id": "ene_482",
+  "name": "Frozen Grunt",
+  "desc": "None."
+ },
+ {
+  "id": "ene_485",
+  "name": "Frozen Scourge",
+  "desc": "None."
+ },
+ {
+  "id": "ene_488",
+  "name": "Frozen Butcher",
+  "desc": "None."
+ },
+ {
+  "id": "ene_491",
+  "name": "Frozen Skeleton",
+  "desc": "None."
+ },
+ {
+  "id": "ene_494",
+  "name": "Frozen Guardian",
+  "desc": "None."
+ },
+ {
+  "id": "ene_497",
+  "name": "Frozen Giant",
+  "desc": "None."
+ },
+ {
+  "id": "ene_500",
+  "name": "Snow Monster",
+  "desc": "None."
+ },
+ {
+  "id": "ene_509",
+  "name": "Rabbit Martial Artist",
+  "desc": "None."
+ },
+ {
+  "id": "ene_514",
+  "name": "Azure Dragon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_515",
+  "name": "Vermilion Bird",
+  "desc": "None."
+ },
+ {
+  "id": "ene_516",
+  "name": "White Tiger",
+  "desc": "None."
+ },
+ {
+  "id": "ene_517",
+  "name": "Black Turtle",
+  "desc": "None."
+ },
+ {
+  "id": "ene_518",
+  "name": "Kirin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_534",
+  "name": "Furious Zombie",
+  "desc": "None."
+ },
+ {
+  "id": "ene_535",
+  "name": "White Werewolf",
+  "desc": "None."
+ },
+ {
+  "id": "ene_536",
+  "name": "Captain Skeleton",
+  "desc": "None."
+ },
+ {
+  "id": "ene_537",
+  "name": "Golden Joker",
+  "desc": "None."
+ },
+ {
+  "id": "ene_538",
+  "name": "Geisha Ghost",
+  "desc": "None."
+ },
+ {
+  "id": "ene_539",
+  "name": "Awakened Kojima",
+  "desc": "None."
+ },
+ {
+  "id": "ene_562",
+  "name": "Turkey Tengu",
+  "desc": "None."
+ },
+ {
+  "id": "ene_563",
+  "name": "Roasted Turkey Monster",
+  "desc": "None."
+ },
+ {
+  "id": "ene_568",
+  "name": "Easter Giant Rokubi",
+  "desc": "None."
+ },
+ {
+  "id": "ene_569",
+  "name": "Easter Giant Gobi",
+  "desc": "None."
+ },
+ {
+  "id": "ene_1002",
+  "name": "Old Green Ancestor",
+  "desc": "None."
+ },
+ {
+  "id": "ene_1003",
+  "name": "Failed Red Demon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_1004",
+  "name": "Swordmaster Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2005",
+  "name": "Pigun Axeman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2006",
+  "name": "Pigun Spearman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2007",
+  "name": "Pigun Swordman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2008",
+  "name": "Pigun Shuriman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2009",
+  "name": "Elite Pigun Swordsman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2010",
+  "name": "Elite Pigun Bomber",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2011",
+  "name": "Leader Pigun Gunner",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2012",
+  "name": "Ancient Sea Serpent",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2013",
+  "name": "Kariena",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2014",
+  "name": "Seleana",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2015",
+  "name": "Red Blood",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2016",
+  "name": "Blue Blood",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2017",
+  "name": "Green Blood",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2018",
+  "name": "Udin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2019",
+  "name": "Agus",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2020",
+  "name": "Bambang",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2021",
+  "name": "Shirozen",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2022",
+  "name": "Shiromaru",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2023",
+  "name": "Shirotou",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2024",
+  "name": "Empty",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2025",
+  "name": "Bimbo",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2026",
+  "name": "Heracles",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2027",
+  "name": "Jurach",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2028",
+  "name": "General Bunny",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2029",
+  "name": "Flying Head",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2030",
+  "name": "Boogeyman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2031",
+  "name": "Lost Soul",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2032",
+  "name": "Trio Glundung Pringis",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2033",
+  "name": "Salus Guardian",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2034",
+  "name": "Protection Turtle",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2035",
+  "name": "Ice Bird",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2036",
+  "name": "Orc Henchmen",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2037",
+  "name": "Orc Lord",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2038",
+  "name": "Orc Disaster",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2039",
+  "name": "Garuda Worshipper",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2040",
+  "name": "Garuda Guard",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2041",
+  "name": "Garuda Leader",
+  "desc": "None."
+ },
+ {
+  "id": "ene_345",
+  "name": "White Puppet",
+  "desc": "None."
+ },
+ {
+  "id": "ene_346",
+  "name": "Shadow Cerberus",
+  "desc": "None."
+ },
+ {
+  "id": "ene_347",
+  "name": "Purple Giant Bird",
+  "desc": "None."
+ },
+ {
+  "id": "ene_348",
+  "name": "Crimson Armor Centipede",
+  "desc": "None."
+ },
+ {
+  "id": "ene_349",
+  "name": "Rage Bull",
+  "desc": "None."
+ },
+ {
+  "id": "ene_350",
+  "name": "Golden Giant Crab",
+  "desc": "None."
+ },
+ {
+  "id": "ene_351",
+  "name": "Rock Giants",
+  "desc": "None."
+ },
+ {
+  "id": "ene_352",
+  "name": "Flame Snake",
+  "desc": "None."
+ },
+ {
+  "id": "ene_353",
+  "name": "Thunder Bird",
+  "desc": "None."
+ },
+ {
+  "id": "ene_354",
+  "name": "Abyss Conger",
+  "desc": "None."
+ },
+ {
+  "id": "ene_355",
+  "name": "Wind Lady",
+  "desc": "None."
+ },
+ {
+  "id": "ene_356",
+  "name": "Animal Realm",
+  "desc": "None."
+ },
+ {
+  "id": "ene_357",
+  "name": "Asura Realm",
+  "desc": "None."
+ },
+ {
+  "id": "ene_358",
+  "name": "Rage Asura Realm",
+  "desc": "None."
+ },
+ {
+  "id": "ene_359",
+  "name": "Preta Realm",
+  "desc": "None."
+ },
+ {
+  "id": "ene_360",
+  "name": "Human Realm",
+  "desc": "None."
+ },
+ {
+  "id": "ene_361",
+  "name": "Hell Realm",
+  "desc": "None."
+ },
+ {
+  "id": "ene_362",
+  "name": "Deva Realm",
+  "desc": "None."
+ },
+ {
+  "id": "ene_363",
+  "name": "Mantra",
+  "desc": "None."
+ },
+ {
+  "id": "ene_364",
+  "name": "Forest Nymphs",
+  "desc": "None."
+ },
+ {
+  "id": "ene_365",
+  "name": "Holy Unicorn",
+  "desc": "None."
+ },
+ {
+  "id": "ene_366",
+  "name": "Gloomy Unicorn",
+  "desc": "None."
+ },
+ {
+  "id": "ene_374",
+  "name": "Spooky Mech Tyrannzord",
+  "desc": "None."
+ },
+ {
+  "id": "ene_375",
+  "name": "Spooky Mech Tricerzord",
+  "desc": "None."
+ },
+ {
+  "id": "ene_376",
+  "name": "Spooky Mech Sabertooth Tigerzord",
+  "desc": "None."
+ },
+ {
+  "id": "ene_377",
+  "name": "Spooky Mech Mastodonzord",
+  "desc": "None."
+ },
+ {
+  "id": "ene_378",
+  "name": "Spooky Mech Pterodactylzord",
+  "desc": "None."
+ },
+ {
+  "id": "ene_379",
+  "name": "Spooky Batarizord",
+  "desc": "None."
+ },
+ {
+  "id": "ene_403",
+  "name": "Ebisu",
+  "desc": "None."
+ },
+ {
+  "id": "ene_407",
+  "name": "Daikokuten",
+  "desc": "None."
+ },
+ {
+  "id": "ene_411",
+  "name": "Fukurokuju",
+  "desc": "None."
+ },
+ {
+  "id": "ene_415",
+  "name": "Jurojin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_419",
+  "name": "Hotei",
+  "desc": "None."
+ },
+ {
+  "id": "ene_423",
+  "name": "Bishamonten",
+  "desc": "None."
+ },
+ {
+  "id": "ene_427",
+  "name": "Benzaiten",
+  "desc": "None."
+ },
+ {
+  "id": "ene_431",
+  "name": "Taikoman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_440",
+  "name": "Kenta",
+  "desc": "None."
+ },
+ {
+  "id": "ene_441",
+  "name": "Kaguya",
+  "desc": "None."
+ },
+ {
+  "id": "ene_442",
+  "name": "Genjiro",
+  "desc": "None."
+ },
+ {
+  "id": "ene_443",
+  "name": "Kumataro",
+  "desc": "None."
+ },
+ {
+  "id": "ene_444",
+  "name": "Ayako",
+  "desc": "None."
+ },
+ {
+  "id": "ene_549",
+  "name": "Demon General",
+  "desc": "None."
+ },
+ {
+  "id": "ene_557",
+  "name": "Demon Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_338",
+  "name": "Evil Clown Dragon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_339",
+  "name": "Snow Blue Dragon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_340",
+  "name": "Earth Dragon Turtle",
+  "desc": "None."
+ },
+ {
+  "id": "ene_341",
+  "name": "Thunder Triple Dragon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_342",
+  "name": "Inferno Chains Dragon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_309",
+  "name": "Legend Griffin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_310",
+  "name": "Red Griffin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_311",
+  "name": "Yellow Griffin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_266",
+  "name": "Xmas Deer",
+  "desc": "None."
+ },
+ {
+  "id": "ene_510",
+  "name": "Xmas Hippie",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2042",
+  "name": "Xmas Ape King",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2043",
+  "name": "Wood Dragon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2044",
+  "name": "Chocolate Thief Male",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2045",
+  "name": "Chocolate Thief Female",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2046",
+  "name": "Chocolate Thief Commander",
+  "desc": "None."
+ },
+ {
+  "id": "ene_552",
+  "name": "Chika",
+  "desc": "None."
+ },
+ {
+  "id": "ene_553",
+  "name": "Chojuro",
+  "desc": "None."
+ },
+ {
+  "id": "ene_554",
+  "name": "Shinja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_555",
+  "name": "Eiichi",
+  "desc": "None."
+ },
+ {
+  "id": "ene_556",
+  "name": "Osahiko",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2047",
+  "name": "Sarong Master",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2048",
+  "name": "Firecracker Kid",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2049",
+  "name": "The Nuruls",
+  "desc": "None."
+ },
+ {
+  "id": "ene_445",
+  "name": "Thief",
+  "desc": "None."
+ },
+ {
+  "id": "ene_446",
+  "name": "Giant",
+  "desc": "None."
+ },
+ {
+  "id": "ene_447",
+  "name": "Fiend",
+  "desc": "None."
+ },
+ {
+  "id": "ene_448",
+  "name": "Escaped Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_449",
+  "name": "Bobcat",
+  "desc": "None."
+ },
+ {
+  "id": "ene_450",
+  "name": "Strong Warrior",
+  "desc": "None."
+ },
+ {
+  "id": "ene_451",
+  "name": "Gold Wolf",
+  "desc": "None."
+ },
+ {
+  "id": "ene_452",
+  "name": "Rebel Ninja Assistant",
+  "desc": "None."
+ },
+ {
+  "id": "ene_454",
+  "name": "Rebel Ninja Team Leader",
+  "desc": "None."
+ },
+ {
+  "id": "ene_456",
+  "name": "Rebel Ninja Cadre",
+  "desc": "None."
+ },
+ {
+  "id": "ene_457",
+  "name": "Rebel Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_458",
+  "name": "Rebel Ninja Elite",
+  "desc": "None."
+ },
+ {
+  "id": "ene_459",
+  "name": "Rebel Ninja Captain",
+  "desc": "None."
+ },
+ {
+  "id": "ene_318",
+  "name": "Miss Kanata",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2050",
+  "name": "Begal",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2051",
+  "name": "Female Begal",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2052",
+  "name": "Begal Hound",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2053",
+  "name": "Boss Begal",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2054",
+  "name": "Elite Begal",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2055",
+  "name": "Super Elite Begal",
+  "desc": "None."
+ },
+ {
+  "id": "ene_471",
+  "name": "Wyvern",
+  "desc": "A flying dragon with two wings and a long tail. It attacks from the sky with fire and speed. (Special Enemy Crew)"
+ },
+ {
+  "id": "ene_2056",
+  "name": "Black Shark",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2057",
+  "name": "Mongirl Jellyfish",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2059",
+  "name": "Big Red Squid",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2058",
+  "name": "Yellow Seahorse",
+  "desc": "None."
+ },
+ {
+  "id": "ene_317",
+  "name": "Orange Kraken",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2060",
+  "name": "Evil Star Enchanter",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2061",
+  "name": "Hellish Chainer",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2062",
+  "name": "Demonic Treant",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2063",
+  "name": "Chaotic Bull",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2064",
+  "name": "Corrupted Dryad",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2065",
+  "name": "Dark Garuda",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2066",
+  "name": "Atlantean Man",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2067",
+  "name": "Atlantean Woman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2068",
+  "name": "Saint Poseidon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2069",
+  "name": "Poseidon Right Hand",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2070",
+  "name": "Poseidon Left Hand",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2071",
+  "name": "Poseidon",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2072",
+  "name": "Female Kappa",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2073",
+  "name": "Male Kappa",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2074",
+  "name": "King Kappa",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2075",
+  "name": "Manticore",
+  "desc": "A lion-like monster with a tiger body and a scorpion tail. It's cruel and smart, hunting prey for fun. (Special Enemy Crew)"
+ },
+ {
+  "id": "ene_2076",
+  "name": "Basilisk",
+  "desc": "A giant snake with deadly eyes. One look can make enemy shivering. (Special Enemy Crew)"
+ },
+ {
+  "id": "ene_2077",
+  "name": "Dark Santa",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2078",
+  "name": "Pitch Black",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2079",
+  "name": "Darkening Pitch Black",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2080",
+  "name": "Snake God",
+  "desc": "None."
+ },
+ {
+  "id": "ene_432",
+  "name": "Taowu",
+  "desc": "None."
+ },
+ {
+  "id": "ene_433",
+  "name": "Taotie",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2081",
+  "name": "Spade Knight",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2082",
+  "name": "Club Knight",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2083",
+  "name": "Love Knight",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2084",
+  "name": "Diamond Knight",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2085",
+  "name": "Queen of Hearts",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2086",
+  "name": "Ghost Spectre",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2087",
+  "name": "Minotaur",
+  "desc": "A huge bull-headed warrior. It charges with brute force and loses control in battle rage. (Special Enemy Crew)"
+ },
+ {
+  "id": "ene_2088",
+  "name": "Abbys Leviathan",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2089",
+  "name": "Wrestling Gorilla",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2090",
+  "name": "Grand Master Titan",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2091",
+  "name": "Pangolin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2092",
+  "name": "Rodan",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2093",
+  "name": "Mothra",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2094",
+  "name": "Godzilla",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2095",
+  "name": "Lembuswana",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2096",
+  "name": "Besukih",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2097",
+  "name": "Leak",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2098",
+  "name": "Ahool",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2099",
+  "name": "Sembrani",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2100",
+  "name": "White Dragon Yang",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2101",
+  "name": "Black Tiger Yin",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2102",
+  "name": "Cursed Pumpkin King",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2103",
+  "name": "Headless Pumpkin Horseman",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2104",
+  "name": "Pumpkin Minion",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2105",
+  "name": "Skeleton Ninja",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2106",
+  "name": "Zombie Samurai",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2107",
+  "name": "Cerberus",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2108",
+  "name": "Hell Worm",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2109",
+  "name": "Hellish Spirit",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2110",
+  "name": "Hades",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2111",
+  "name": "Hades Left Hand",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2112",
+  "name": "Hades Right Hand",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2113",
+  "name": "Cornfield Bandit",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2114",
+  "name": "Cranberry Mage",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2115",
+  "name": "Grateful Farmer",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2116",
+  "name": "Turkey Champ",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2117",
+  "name": "Yuki Onna Warrior",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2118",
+  "name": "Snow Spirit",
+  "desc": "None."
+ },
+ {
+  "id": "ene_2119",
+  "name": "Yuki Onna",
+  "desc": "None."
+ },
+ {
+  "id": "ene_256",
+  "name": "Kyunoki's Head",
+  "desc": "None."
+ },
+ {
+  "id": "ene_257",
+  "name": "Kyunoki's Left Hand",
+  "desc": "None."
+ },
+ {
+  "id": "ene_258",
+  "name": "Kyunoki's Right Hand",
+  "desc": "None."
+ },
+ {
+  "id": "ene_520",
+  "name": "Dragon Soldier",
+  "desc": "None."
+ },
+ {
+  "id": "ene_522",
+  "name": "Tiger Fighter",
+  "desc": "None."
+ },
+ {
+  "id": "ene_521",
+  "name": "Phoenix Sorcerer",
+  "desc": "None."
+ },
+ {
+  "id": "ene_523",
+  "name": "General Turtle",
+  "desc": "None."
+ },
+ {
+  "id": "ene_524",
+  "name": "Unicorn Knight",
+  "desc": "None."
+ },
+ {
+  "id": "ene_525",
+  "name": "Rock Guardian",
+  "desc": "None."
+ },
+ {
+  "id": "ene_9001",
+  "name": "Training Dummy",
+  "desc": "None."
+ }
+]

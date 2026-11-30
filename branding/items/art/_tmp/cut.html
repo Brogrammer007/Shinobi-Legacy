@@ -1,0 +1,31 @@
+<html><body><pre id=o></pre><script>
+const jobs=[{"src": "file:///C:/Users/Vuk/Desktop/Ninja%20saga%20database/ninja-saga-local/branding/items/art/sheets/weapons_1.png", "cols": 5, "rows": 1, "names": ["dragonfang_odachi", "stormcaller_kunai", "lotus_moon_naginata", "ember_wolf_katana", "void_fang_kunai"], "kind": "weapon"}, {"src": "file:///C:/Users/Vuk/Desktop/Ninja%20saga%20database/ninja-saga-local/branding/items/art/sheets/backs_1.png", "cols": 2, "rows": 2, "names": ["celestial_moth_wings", "phoenix_flame_wings", "twin_moon_blades", "crimson_sage_scroll"], "kind": "back"}, {"src": "file:///C:/Users/Vuk/Desktop/Ninja%20saga%20database/ninja-saga-local/branding/items/art/sheets/swords_2.png", "cols": 6, "rows": 1, "names": ["sharkscale_greatblade", "headsplitter_cleaver", "serpent_grass_chokuto", "twin_thunder_fang", "hollow_needle_blade", "ethereal_seal_blade"], "kind": "weapon"}, {"src": "file:///C:/Users/Vuk/Desktop/Ninja%20saga%20database/ninja-saga-local/branding/items/art/sheets/masks_1.png", "cols": 3, "rows": 1, "names": ["wolf_shadow_mask", "hawk_shadow_mask", "cat_shadow_mask"], "kind": "back"}, {"src": "file:///C:/Users/Vuk/Desktop/Ninja%20saga%20database/ninja-saga-local/branding/items/art/sheets/items_3.png", "cols": 4, "rows": 1, "names": ["trident_seal_kunai", "desert_sand_gourd", "tempest_battle_fan", "grand_summoning_scroll"], "kind": "back"}];
+function load(u){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u;});}
+function key(d,i){const r=d[i],g=d[i+1],b=d[i+2];const m=Math.min(r,b)-g;return m>120?0:(m>40?Math.round(255*(120-m)/80):255);}
+(async()=>{const out={};
+for(const j of jobs){const im=await load(j.src),W=im.naturalWidth,H=im.naturalHeight;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0);
+ const d=x.getImageData(0,0,W,H).data;
+ for(let k=0;k<j.names.length;k++){const col=k%j.cols,row=Math.floor(k/j.cols);
+  const x0=Math.floor(W*col/j.cols),x1=Math.floor(W*(col+1)/j.cols),y0=Math.floor(H*row/j.rows),y1=Math.floor(H*(row+1)/j.rows);
+  // keep only the main object: the run of occupied columns/rows around the busiest column
+  const occC=new Array(x1-x0).fill(0);
+  for(let y=y0;y<y1;y++)for(let xx=x0;xx<x1;xx++){if(key(d,(y*W+xx)*4)>40){occC[xx-x0]++;}}
+  const run=(arr)=>{let best=0;for(let i=1;i<arr.length;i++)if(arr[i]>arr[best])best=i;let lo=best,hi=best;
+    while(lo>0&&arr[lo-1]>0)lo--;while(hi<arr.length-1&&arr[hi+1]>0)hi++;return [lo,hi];};
+  const [cl,ch]=run(occC);const row2=new Array(y1-y0).fill(0);
+  for(let y=y0;y<y1;y++)for(let xx=x0+cl;xx<=x0+ch;xx++){if(key(d,(y*W+xx)*4)>40)row2[y-y0]++;}
+  const [rl,rh]=run(row2);
+  let a=x0+cl,e=x0+ch,b=y0+rl,f=y0+rh;
+  const w=e-a+1,h=f-b+1,o=document.createElement('canvas');o.width=w;o.height=h;const ox=o.getContext('2d'),id=ox.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const si=((y+b)*W+(xx+a))*4,di=(y*w+xx)*4,al=key(d,si);
+   let r=d[si],g=d[si+1],bl=d[si+2];if(al<255&&al>0){const s=Math.min(r,bl)-g;r-=s*0.5;bl-=s*0.5;}
+   id.data[di]=r;id.data[di+1]=g;id.data[di+2]=bl;id.data[di+3]=al;}
+  ox.putImageData(id,0,0);
+  // shop icon 200x200: weapons diagonal, others fitted
+  const ic=document.createElement('canvas');ic.width=200;ic.height=200;const ix=ic.getContext('2d');
+  if(j.kind==='weapon'){ix.translate(100,100);ix.rotate(Math.PI/4);const s=Math.min(250/h,60/w);ix.drawImage(o,-w*s/2,-h*s/2,w*s,h*s);}
+  else{const s=Math.min(184/w,184/h);ix.drawImage(o,(200-w*s)/2,(200-h*s)/2,w*s,h*s);}
+  out[j.names[k]]=[o.toDataURL('image/png'),ic.toDataURL('image/png')];}}
+document.getElementById('o').textContent='JSON:'+JSON.stringify(out)+':END';})();
+</script></body></html>

@@ -1,0 +1,19 @@
+[
+xmin -40
+ymin -40
+xmax 3217
+ymax 1128
+wordwrap 1
+multiline 1
+readonly 1
+noselect 1
+useoutlines 1
+font 21
+height 480
+color #ff1806fe
+align left
+leftmargin 0
+rightmargin 0
+indent 0
+leading 0
+]\[ Shinobi Legacy \]

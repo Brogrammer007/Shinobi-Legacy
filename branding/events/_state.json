@@ -1,0 +1,409 @@
+{
+ "orig_event_node": {
+  "bosses": {
+   "id": {
+    "battle_1": [
+     "ene_2107",
+     "ene_2108",
+     "ene_2109"
+    ],
+    "battle_2": [
+     "ene_2112",
+     "ene_2110",
+     "ene_2111"
+    ]
+   },
+   "name": "Lord of the Underworld - Yomikage",
+   "description": "Lord of the Underworld is the ruler of the underworld. He is the one who controls the dead and the living. He is the one who controls the fate of the world.",
+   "levels": [
+    0,
+    5
+   ],
+   "gold": "level * 2500 / 60",
+   "xp": "level * 2500 / 60",
+   "rewards": [
+    "material_2216",
+    "material_2217",
+    "material_2218",
+    "material_2219",
+    "material_2220"
+   ],
+   "background": [
+    "mission_1061",
+    "mission_1062"
+   ]
+  },
+  "training": [
+   {
+    "id": "skill_2313",
+    "price": [
+     3999,
+     2999
+    ],
+    "name": "Abyssal Beam"
+   },
+   {
+    "id": "skill_2314",
+    "price": [
+     1999,
+     1999
+    ],
+    "name": "Advanced Abyssal Beam"
+   }
+  ],
+  "rewards_preview": {
+   "hair": [
+    "hair_2351_%s",
+    "hair_2352_%s"
+   ],
+   "set": [
+    "set_2391_%s",
+    "set_2392_%s"
+   ],
+   "back": [
+    "back_2384",
+    "back_2385",
+    "back_2386"
+   ],
+   "weapon": [
+    "wpn_2387",
+    "wpn_2388",
+    "wpn_2389"
+   ],
+   "skill": [
+    "skill_2311",
+    "skill_2312"
+   ]
+  },
+  "milestone_battle": [
+   {
+    "id": "gold_100000",
+    "requirement": 10,
+    "quantity": 1
+   },
+   {
+    "id": "material_2219",
+    "requirement": 50,
+    "quantity": 10
+   },
+   {
+    "id": "hair_2350_%s",
+    "requirement": 100,
+    "quantity": 1
+   },
+   {
+    "id": "essential_05",
+    "requirement": 200,
+    "quantity": 5
+   },
+   {
+    "id": "set_2390_%s",
+    "requirement": 300,
+    "quantity": 1
+   },
+   {
+    "id": "tokens_150",
+    "requirement": 400,
+    "quantity": 1
+   },
+   {
+    "id": "back_2383",
+    "requirement": 600,
+    "quantity": 1
+   },
+   {
+    "id": "wpn_2386",
+    "requirement": 750,
+    "quantity": 1
+   }
+  ],
+  "dialogues": {
+   "scene_1": [
+    {
+     "npc": "Fire Anbu",
+     "dialogue": "Kage! The dead are rising and attacking the village!",
+     "position": "left",
+     "scene": "kageroom"
+    },
+    {
+     "npc": "Kage",
+     "dialogue": "What?! Undead… this must be Hades at work. Ninjas, prepare for battle!",
+     "position": "right"
+    },
+    {
+     "npc": "Cerberus",
+     "dialogue": "GRRR... None shall pass! The souls of this village belong to Lord Hades!",
+     "position": "right",
+     "scene": "village"
+    },
+    {
+     "npc": "Undead Soldier A & B",
+     "dialogue": "GRAAAHH!! Souls… feed… Cerberus…",
+     "position": "right"
+    },
+    {
+     "npc": "Fire Anbu",
+     "dialogue": "We won’t let monsters from the underworld destroy our home! Attack!",
+     "position": "left"
+    }
+   ],
+   "scene_2": [
+    {
+     "npc": "Cerberus",
+     "dialogue": "Pathetic mortals… you think defeating me frees you? Hades will unleash true darkness upon you!",
+     "position": "right",
+     "scene": "village"
+    },
+    {
+     "npc": "Kage",
+     "dialogue": "The gate to the underworld is open. Ninjas, we descend and face Hades at his throne!",
+     "position": "left"
+    },
+    {
+     "npc": "Hades",
+     "dialogue": "So you defeated my guardian, Cerberus. Impressive.",
+     "position": "right",
+     "scene": "throne"
+    },
+    {
+     "npc": "Hades",
+     "dialogue": "But you now stand before death itself. Every breath you take, every step you walk… all ends with me.",
+     "position": "right",
+     "scene": "throne"
+    },
+    {
+     "npc": "Hades",
+     "dialogue": "Challenge me, mortals, if you dare!",
+     "position": "right",
+     "scene": "throne"
+    }
+   ],
+   "scene_3": [
+    {
+     "npc": "Hades",
+     "dialogue": "Hah… you resist even death… but nothing lasts… all souls… return to me… eventually…",
+     "position": "right",
+     "scene": "throne"
+    },
+    {
+     "npc": "Kage",
+     "dialogue": "Maybe so, but not today. Today, the living stand victorious.",
+     "position": "left"
+    },
+    {
+     "npc": "Kage",
+     "dialogue": "Ninjas, we’ve conquered death’s domain. It’s time to return home.",
+     "position": "left"
+    }
+   ]
+  }
+ },
+ "orig_enemy_names": {
+  "ene_2110": "Morthane",
+  "ene_2111": "Morthane's Left Hand",
+  "ene_2112": "Morthane's Right Hand"
+ },
+ "deactivated_events": [
+  3
+ ],
+ "orig_event_config": {
+  "bosses": {
+   "id": {
+    "battle_1": [
+     "ene_2107",
+     "ene_2108",
+     "ene_2109"
+    ],
+    "battle_2": [
+     "ene_2112",
+     "ene_2110",
+     "ene_2111"
+    ]
+   },
+   "name": "Lord of the Underworld - Yomikage",
+   "description": "Lord of the Underworld is the ruler of the underworld. He is the one who controls the dead and the living. He is the one who controls the fate of the world.",
+   "levels": [
+    0,
+    5
+   ],
+   "gold": "level * 2500 / 60",
+   "xp": "level * 2500 / 60",
+   "rewards": [
+    "material_2216",
+    "material_2217",
+    "material_2218",
+    "material_2219",
+    "material_2220"
+   ],
+   "background": [
+    "mission_1061",
+    "mission_1062"
+   ]
+  },
+  "training": [
+   {
+    "id": "skill_2313",
+    "price": [
+     3999,
+     2999
+    ],
+    "name": "Abyssal Beam"
+   },
+   {
+    "id": "skill_2314",
+    "price": [
+     1999,
+     1999
+    ],
+    "name": "Advanced Abyssal Beam"
+   }
+  ],
+  "rewards_preview": {
+   "hair": [
+    "hair_2351_%s",
+    "hair_2352_%s"
+   ],
+   "set": [
+    "set_2391_%s",
+    "set_2392_%s"
+   ],
+   "back": [
+    "back_2384",
+    "back_2385",
+    "back_2386"
+   ],
+   "weapon": [
+    "wpn_2387",
+    "wpn_2388",
+    "wpn_2389"
+   ],
+   "skill": [
+    "skill_2311",
+    "skill_2312"
+   ]
+  },
+  "milestone_battle": [
+   {
+    "id": "gold_100000",
+    "requirement": 10,
+    "quantity": 1
+   },
+   {
+    "id": "material_2219",
+    "requirement": 50,
+    "quantity": 10
+   },
+   {
+    "id": "hair_2350_%s",
+    "requirement": 100,
+    "quantity": 1
+   },
+   {
+    "id": "essential_05",
+    "requirement": 200,
+    "quantity": 5
+   },
+   {
+    "id": "set_2390_%s",
+    "requirement": 300,
+    "quantity": 1
+   },
+   {
+    "id": "tokens_150",
+    "requirement": 400,
+    "quantity": 1
+   },
+   {
+    "id": "back_2383",
+    "requirement": 600,
+    "quantity": 1
+   },
+   {
+    "id": "wpn_2386",
+    "requirement": 750,
+    "quantity": 1
+   }
+  ],
+  "dialogues": {
+   "scene_1": [
+    {
+     "npc": "Fire Anbu",
+     "dialogue": "Kage! The dead are rising and attacking the village!",
+     "position": "left",
+     "scene": "kageroom"
+    },
+    {
+     "npc": "Kage",
+     "dialogue": "What?! Undead… this must be Hades at work. Ninjas, prepare for battle!",
+     "position": "right"
+    },
+    {
+     "npc": "Cerberus",
+     "dialogue": "GRRR... None shall pass! The souls of this village belong to Lord Hades!",
+     "position": "right",
+     "scene": "village"
+    },
+    {
+     "npc": "Undead Soldier A & B",
+     "dialogue": "GRAAAHH!! Souls… feed… Cerberus…",
+     "position": "right"
+    },
+    {
+     "npc": "Fire Anbu",
+     "dialogue": "We won’t let monsters from the underworld destroy our home! Attack!",
+     "position": "left"
+    }
+   ],
+   "scene_2": [
+    {
+     "npc": "Cerberus",
+     "dialogue": "Pathetic mortals… you think defeating me frees you? Hades will unleash true darkness upon you!",
+     "position": "right",
+     "scene": "village"
+    },
+    {
+     "npc": "Kage",
+     "dialogue": "The gate to the underworld is open. Ninjas, we descend and face Hades at his throne!",
+     "position": "left"
+    },
+    {
+     "npc": "Hades",
+     "dialogue": "So you defeated my guardian, Cerberus. Impressive.",
+     "position": "right",
+     "scene": "throne"
+    },
+    {
+     "npc": "Hades",
+     "dialogue": "But you now stand before death itself. Every breath you take, every step you walk… all ends with me.",
+     "position": "right",
+     "scene": "throne"
+    },
+    {
+     "npc": "Hades",
+     "dialogue": "Challenge me, mortals, if you dare!",
+     "position": "right",
+     "scene": "throne"
+    }
+   ],
+   "scene_3": [
+    {
+     "npc": "Hades",
+     "dialogue": "Hah… you resist even death… but nothing lasts… all souls… return to me… eventually…",
+     "position": "right",
+     "scene": "throne"
+    },
+    {
+     "npc": "Kage",
+     "dialogue": "Maybe so, but not today. Today, the living stand victorious.",
+     "position": "left"
+    },
+    {
+     "npc": "Kage",
+     "dialogue": "Ninjas, we’ve conquered death’s domain. It’s time to return home.",
+     "position": "left"
+    }
+   ]
+  }
+ },
+ "set_special_deals_visible": true
+}

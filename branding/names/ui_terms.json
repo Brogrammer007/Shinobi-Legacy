@@ -1,0 +1,17 @@
+{
+ "_comment": "System and rank terms from the original game (plan D6). Applied to game data via 1_naruto_flavor.json words, to PHP via php_terms.py, and to client static texts via swf/static_texts.py.",
+ "a Genin": "an Initiate",
+ "a Chunin": "an Adept",
+ "Senjutsu": "Spirit Art",
+ "Hunting House": "Hunting Lodge",
+ "Eudemon": "Mythbeast",
+ "Chunin": "Adept",
+ "Jounin": "Veteran",
+ "Genin": "Initiate",
+ "Tensai": "Prodigy",
+ "Ninja Tutor": "Mentor",
+ "Tailed Beast": "Tailed Spirit",
+ "Kyunoki": "Kyumaki",
+ "Hanyaoni": "Horned Hag",
+ "Divine Tree": "Sacred Tree"
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e2a93a"/><stop offset="1" stop-color="#8a5a12"/></linearGradient>
+ <radialGradient id="shine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="bg" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#2b2156"/><stop offset="1" stop-color="#0d0a24"/></radialGradient>
+ <clipPath id="eyeclip"><path d="M18,100 Q100,30 182,100 Q100,170 18,100 Z"/></clipPath>
+</defs>
+<circle cx="100" cy="100" r="96" fill="#140a05"/>
+<circle cx="100" cy="100" r="92" fill="url(#gold)"/>
+<circle cx="100" cy="100" r="78" fill="#140a05"/>
+<circle cx="100" cy="100" r="75" fill="url(#bg)"/>
+<path d="M18,100 Q100,30 182,100 Q100,170 18,100 Z" fill="#f4f1ff" stroke="#0b0614" stroke-width="5"/><path d="M22,92 q10,-26 30,-30 M178,92 q-10,-26 -30,-30" fill="none" stroke="#ff8a1e" stroke-width="6" stroke-linecap="round"/><g clip-path="url(#eyeclip)"><circle cx="100" cy="100" r="38" fill="#f2b21c" stroke="#1a0606" stroke-width="3"/><ellipse cx="100" cy="100" rx="5" ry="26" fill="#130703"/></g><path d="M18,100 Q100,30 182,100" fill="none" stroke="#0b0614" stroke-width="9" stroke-linecap="round"/><path d="M30,86 l-10,-8 M52,70 l-6,-11 M78,61 l-2,-12" stroke="#0b0614" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="92" fill="url(#shine)"/></svg>

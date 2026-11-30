@@ -1,0 +1,20 @@
+[
+xmin -40
+ymin 2714
+xmax 9442
+ymax 3588
+wordwrap 1
+multiline 1
+readonly 1
+noselect 1
+html 1
+useoutlines 1
+font 21
+height 520
+color #ffffffff
+align left
+leftmargin 0
+rightmargin 0
+indent 0
+leading 40
+]<p align="left"><font face="Franklin Gothic Demi" size="26" color="#ffffff" letterSpacing="0.00" kerning="1">Shinobi Legacy - Global PvP Chat</font></p>

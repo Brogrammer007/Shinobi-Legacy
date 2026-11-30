@@ -1,0 +1,2384 @@
+{
+ "_about": {
+  "what": "Maps every legacy effect key found in skill-effect.json, enemy.json attacks[].effects and pet.json attacks[].effects to a generic family from docs/spec/status-effects.md §6. Data only: our own ids, no names or texts.",
+  "generated": "2026-11-29",
+  "fields": {
+   "family": "status-effects.md §6 id, or null when no §6 family fits (see proposed_family / reason)",
+   "proposed_family": "suggested new generic id for keys with family null; not yet specified",
+   "timing": "turn_start | after_action | permanent | instant. Per key, taken from the legacy timing of that key, so it can differ from the family default (example: silence_elements is turn_start here)",
+   "kind": "buff | debuff (majority of data entries)",
+   "amount_field": "data field holding the main value (usually 'amount'); calc_type on the entry says number or percent",
+   "cp_field": "data field holding the CP part of an HP+CP effect",
+   "reduce_type_field": "field that selects MAX (percent of max) vs current for one-off cuts",
+   "default_amount / default_ratio": "fixed value to use instead of the data value",
+   "also": "extra parts applied together with the main family, same duration and chance; each part may name its own amount_field (default: amount)",
+   "stats": "for combined chance families: which stats move by amount",
+   "skill_type": "cooldown change limited to skills of this type (1 wind .. 5 water)",
+   "variant": "behaviour tweak on the family, explained in note",
+   "flags": "uncleansable / undispellable",
+   "legacy_only": "on an 'also' part: legacy did this; decide whether we keep it",
+   "sources": "which data file uses the key: skill, enemy, pet",
+   "triggers": "list of trigger rules for this key, generic ids and events from triggered-effects.md (§1 model, §2 events, §4 catalogue). The engine runs them at the named event; 'continuous' = a standing condition, not an event",
+   "to_master": "pet effects with target 'master' go to the pet's owner character (see pets.md)"
+  },
+  "counts": {
+   "keys": 171,
+   "mapped": 142,
+   "proposed_new_family": 16,
+   "skill_specific_null": 13,
+   "keys_with_triggers": 21
+  }
+ },
+ "keys": {
+  "add_cooldown": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "note": "2 enemy entries use calc_type percent; meaning unverified, treat amount as turns",
+   "sources": [
+    "enemy"
+   ]
+  },
+  "add_cooldown_player": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "aqua_regia": {
+   "family": "accuracy_up",
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "increase_accuracy",
+   "also": [
+    {
+     "family": "cleanse_up",
+     "amount_field": "increase_purify"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "attacker_bleeding": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "on_hit_inflict",
+   "reason": "trigger: a unit that hits the holder gets the inflicted effect (spec: triggered-effects.md §4)",
+   "inflicts": "dmg_taken_up",
+   "duration_field": "amount_duration",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "retaliate_bleed",
+     "event": "on_hit_resolved",
+     "to": "attacker",
+     "apply": "dmg_taken_up",
+     "amount_field": "amount",
+     "duration_field": "amount_duration",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "attention": {
+   "family": "accuracy_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "blaze": {
+   "family": "dot_burn",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "flags": [
+    "uncleansable"
+   ],
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "bleeding": {
+   "family": "dmg_taken_up",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "note": "legacy 'bleed' raises damage taken; it is not an HP tick. reduce_type on 2 entries is ignored",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "bleeding_on_reduce_wind_cd": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "conditional, tied to one skill combo; spec it with that skill",
+   "timing_note": "no legacy timing entry; defaulted to after_action",
+   "sources": [
+    "skill"
+   ]
+  },
+  "blind": {
+   "family": "accuracy_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "bloodfeed": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "lifesteal",
+   "reason": "holder heals floor(damage_dealt * amount / 100) after each hit (spec: triggered-effects.md §4)",
+   "sources": [
+    "pet",
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "lifesteal",
+     "event": "on_hp_lost",
+     "to": "owner",
+     "instant": "heal",
+     "amount_field": "amount",
+     "percent_of": "damage",
+     "owner_role": "attacker",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "bloodlust": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "proposed_family": "lifesteal_mark",
+   "reason": "units that hit the holder heal floor(damage * amount / 100) (spec: triggered-effects.md §4)",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "lifesteal_mark",
+     "event": "on_hp_lost",
+     "to": "attacker",
+     "instant": "heal",
+     "amount_field": "amount",
+     "percent_of": "damage",
+     "owner_role": "defender",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "boundless": {
+   "family": "free_skills",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "variant": "also_sp_free",
+   "flags": [
+    "undispellable"
+   ],
+   "note": "CP and SP costs are 0 while active",
+   "sources": [
+    "skill"
+   ]
+  },
+  "burn": {
+   "family": "dot_burn",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "burning": {
+   "family": "dot_burn",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "burningX": {
+   "family": "dot_burn",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "flags": [
+    "uncleansable"
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "cannot_reduced_cp": {
+   "family": "cp_lock",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "chaos": {
+   "family": "chaos",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "charge_disable": {
+   "family": "no_charge",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "note": "some skills put it on the caster (target self) as a drawback; still a debuff",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "chill": {
+   "family": "freeze",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "default_amount": 80,
+   "also": [
+    {
+     "family": "dot_bleed_hp",
+     "amount_field": "frostbite_amount"
+    },
+    {
+     "family": "dmg_taken_up",
+     "amount_field": "bleeding_amount"
+    }
+   ],
+   "note": "status-effects §5.3: the legacy extra +80% taken is dropped; only the listed parts remain",
+   "sources": [
+    "skill"
+   ]
+  },
+  "concentration": {
+   "family": "crit_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "crit_dmg_up",
+     "amount_field": "amount",
+     "legacy_only": true
+    }
+   ],
+   "note": "legacy also added amount to crit damage; crit_dmg_up is not a §6 id, decide",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "conduction": {
+   "family": "dodge_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "cp_burn",
+     "trigger": "on_own_attack",
+     "calc": "percent_of_max",
+     "amount_field": "amount"
+    }
+   ],
+   "note": "holder also loses amount% of max CP each time it attacks",
+   "sources": [
+    "enemy",
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "on_attack_cp_loss",
+     "event": "on_own_hit",
+     "to": "owner",
+     "instant": "cp_burn",
+     "amount_field": "amount",
+     "percent_of": "owner_max_cp",
+     "merge_with": "retaliate_cp_loss",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "confinement": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "proposed_family": "self_rebound",
+   "reason": "damage the holder deals with a hit is dealt to the holder instead (spec: triggered-effects.md §4)",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "self_rebound",
+     "event": "on_own_hit",
+     "to": "owner",
+     "redirect": true,
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "cosmic_flame": {
+   "family": "dot_burn",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "counter_effect": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "casts a fixed counter skill when hit; spec with the owning skill",
+   "sources": [
+    "skill"
+   ]
+  },
+  "covid": {
+   "family": "dot_bleed_hp",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "flags": [
+    "uncleansable"
+   ],
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "cp_cost": {
+   "family": "cp_cost_up",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "note": "calc_type added_percent: cost + floor(cost*amount/100). calc_type percent: legacy multiplied cost by amount (2, 2.5, 3, 3.5 = x2..x3.5); keep as variant multiplier",
+   "variant_by_calc": {
+    "added_percent": "percent",
+    "percent": "multiplier",
+    "number": "flat"
+   },
+   "sources": [
+    "skill"
+   ]
+  },
+  "cp_drain": {
+   "family": "cp_burn",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "drain",
+   "reduce_type_field": "reduce_type",
+   "note": "caster gains what the target loses",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "cp_shield": {
+   "family": "damage_to_cp",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "ratio_field": "amount",
+   "note": "CP spent = floor(damage / amount); if the holder has that much CP the hit does 0 HP damage",
+   "sources": [
+    "skill"
+   ]
+  },
+  "cp_shield_and_increase_purify": {
+   "family": "damage_to_cp",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "default_ratio": 2,
+   "also": [
+    {
+     "family": "cleanse_up",
+     "default_amount": 100,
+     "condition": "current_cp <= max_cp / 2"
+    }
+   ],
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "conditional_cleanse_up",
+     "event": "continuous",
+     "to": "owner",
+     "stat": "cleanse",
+     "default_amount": 100,
+     "condition": "current_cp <= max_cp / 2"
+    }
+   ]
+  },
+  "critical_buff_n_received_stun": {
+   "family": "crit_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "note": "legacy also raised crit damage by amount and had a stun trigger whose target is unclear [unverified]; implement crit_up only",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "retaliate_stun",
+     "event": "on_hit_resolved",
+     "to": "attacker",
+     "apply": "stun",
+     "default_duration": 1,
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "critical_on_heavy_voltage": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "forces a crit while a specific self mode is active",
+   "timing_note": "no legacy timing entry; defaulted to after_action",
+   "sources": [
+    "skill"
+   ]
+  },
+  "current_cp_drain": {
+   "family": "cp_burn",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "drain",
+   "reduce_type_field": "reduce_type",
+   "sources": [
+    "skill"
+   ]
+  },
+  "current_hp_drain": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "drain",
+   "reduce_type_field": "reduce_type",
+   "sources": [
+    "skill"
+   ]
+  },
+  "damage_absorption": {
+   "family": "dmg_taken_down",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "variant": "heal_absorbed",
+   "note": "the prevented part heals the holder",
+   "sources": [
+    "skill"
+   ]
+  },
+  "dark_curse": {
+   "family": "dmg_dealt_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "dodge_down"
+    },
+    {
+     "family": "crit_down"
+    }
+   ],
+   "note": "all parts use amount",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "darkness": {
+   "family": "accuracy_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "dodge_down"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "debuff_clear": {
+   "family": "cleanse",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet"
+   ]
+  },
+  "debuff_resist": {
+   "family": "debuff_immune",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "dec_cp_attacker": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "on_hit_inflict",
+   "reason": "a unit that hits the holder loses floor(its max CP * amount / 100) CP (spec: triggered-effects.md §4)",
+   "inflicts": "cp_burn",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "retaliate_cp_loss",
+     "event": "on_hp_lost",
+     "to": "attacker",
+     "instant": "cp_burn",
+     "amount_field": "amount",
+     "percent_of": "attacker_max_cp",
+     "merge_with": "on_attack_cp_loss",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "decrease_charge": {
+   "family": "charge_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "decrease_combustion_chance": {
+   "family": "overheat_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "decrease_purify_active": {
+   "family": "cleanse_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "demonic_curse": {
+   "family": "dot_burn",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "dismantle": {
+   "family": "disarm",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "disorient": {
+   "family": "all_chances_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "stats": [
+    "dodge",
+    "crit",
+    "overheat",
+    "cleanse",
+    "counter"
+   ],
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "disperse": {
+   "family": "dispel",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "distract": {
+   "family": "crit_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "pet",
+    "skill"
+   ]
+  },
+  "domain_expansion": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "flags": [
+    "undispellable"
+   ],
+   "also": [
+    {
+     "family": "max_hp_up",
+     "amount_field": "amount_hp"
+    },
+    {
+     "family": "max_cp_up",
+     "amount_field": "amount_cp"
+    },
+    {
+     "family": "no_cp_gain"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "double_cp_consumption": {
+   "family": "cp_cost_up",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "multiplier",
+   "note": "legacy converts it into the cp_cost debuff on apply; amount 2 = double cost",
+   "sources": [
+    "enemy",
+    "pet"
+   ]
+  },
+  "drain_HpCp": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "drain",
+   "reduce_type_field": "reduce_type",
+   "also": [
+    {
+     "family": "cp_burn",
+     "variant": "drain",
+     "amount_field": "amount"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "ecstasy": {
+   "family": "silence_elements",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "dmg_dealt_down"
+    }
+   ],
+   "note": "element skills blocked and damage dealt lowered by amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "emberstep_demonic": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "special self mode with skill-specific rules (also lowers damage taken)",
+   "sources": [
+    "skill"
+   ]
+  },
+  "embrace": {
+   "family": "dmg_dealt_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "dodge_down"
+    },
+    {
+     "family": "cleanse_down"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "energize": {
+   "family": "all_chances_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "stats": [
+    "dodge",
+    "crit",
+    "overheat",
+    "cleanse"
+   ],
+   "note": "no counter part",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "excitation": {
+   "family": "free_skills",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "expose_defence": {
+   "family": "dmg_taken_up",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy"
+   ]
+  },
+  "fear": {
+   "family": "fear",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "fire_wall": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "on_hit_inflict",
+   "reason": "a unit that hits the holder gets a burn (spec: triggered-effects.md §4)",
+   "inflicts": "dot_burn",
+   "duration_field": "amount_duration",
+   "sources": [
+    "pet",
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "retaliate_burn",
+     "event": "on_hit_resolved",
+     "to": "attacker",
+     "apply": "dot_burn",
+     "amount_field": "amount",
+     "duration_field": "amount_duration",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "flaming": {
+   "family": "dot_hp_cp",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "flexible": {
+   "family": "dodge_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet"
+   ]
+  },
+  "frozen": {
+   "family": "freeze",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "default_amount": 80,
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "guard": {
+   "family": "guard",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "note": "damage taken -100% (status-effects §6.3); pets usually put it on their master",
+   "sources": [
+    "pet"
+   ]
+  },
+  "hanyaoni": {
+   "family": "heal_block",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "flags": [
+    "uncleansable"
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "heal": {
+   "family": "heal",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "note": "one class-skill entry carries a level formula; see skills.md §6.3 (amount*L - 3200)",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "heavy_voltage": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "self mode: the holder's lightning skills add a stun of amount turns",
+   "sources": [
+    "skill"
+   ]
+  },
+  "hp_drain": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "drain",
+   "reduce_type_field": "reduce_type",
+   "sources": [
+    "enemy"
+   ]
+  },
+  "hpcp_up": {
+   "family": "heal",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "cp_restore",
+     "amount_field": "amount"
+    }
+   ],
+   "note": "percent uses max HP and max CP",
+   "sources": [
+    "skill"
+   ]
+  },
+  "increase_agility": {
+   "family": "agility_up",
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "pet",
+    "skill"
+   ]
+  },
+  "increase_buff_duration": {
+   "family": "extend_buffs",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "increase_charge_master": {
+   "family": "charge_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "increase_earth_cd": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "skill_type": 4,
+   "sources": [
+    "skill"
+   ]
+  },
+  "increase_fire_cd": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "skill_type": 2,
+   "sources": [
+    "skill"
+   ]
+  },
+  "increase_lightning_cd": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "skill_type": 3,
+   "sources": [
+    "skill"
+   ]
+  },
+  "increase_water_cd": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "skill_type": 5,
+   "sources": [
+    "skill"
+   ]
+  },
+  "increase_wind_cd": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "skill_type": 1,
+   "sources": [
+    "skill"
+   ]
+  },
+  "inquisitor": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "dot_bleed_hp",
+     "amount_field": "amount_reduce",
+     "on": "holder"
+    }
+   ],
+   "note": "holder loses amount_reduce% max HP per turn while active",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "holder_tick",
+     "event": "turn_start",
+     "to": "owner",
+     "apply": "dot_bleed_hp",
+     "amount_field": "amount_reduce"
+    }
+   ]
+  },
+  "insta_consume_all_cp": {
+   "family": "cp_burn",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "variant": "self_all",
+   "note": "caster loses all CP (100% of max)",
+   "sources": [
+    "skill"
+   ]
+  },
+  "insta_reduce_max_cp": {
+   "family": "cp_burn",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "reduce_type_field": "reduce_type",
+   "note": "despite the key, it cuts current CP (by % of max when reduce_type = MAX); max CP is unchanged",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "insta_reduce_max_hp": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "reduce_type_field": "reduce_type",
+   "note": "despite the key, it cuts current HP; max HP is unchanged",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "insta_reduce_max_hpcp": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "reduce_type_field": "reduce_type",
+   "also": [
+    {
+     "family": "cp_burn",
+     "amount_field": "amount"
+    }
+   ],
+   "note": "cuts current HP and CP by the same amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "instant_cp_recover": {
+   "family": "cp_restore",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "note": "percent uses max CP of the receiver",
+   "sources": [
+    "pet"
+   ]
+  },
+  "instant_kill": {
+   "family": "execute",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "instant_reduce_cp": {
+   "family": "cp_burn",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "reduce_type_field": "reduce_type",
+   "note": "CP amount = max(amount, amount_cp)",
+   "sources": [
+    "enemy",
+    "pet"
+   ]
+  },
+  "instant_reduce_hp": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "reduce_type_field": "reduce_type",
+   "sources": [
+    "pet",
+    "skill"
+   ]
+  },
+  "instant_reduce_hp_attacker": {
+   "family": null,
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "on_hit_inflict",
+   "reason": "a unit that hits the holder loses a flat amount of HP (spec: triggered-effects.md §4)",
+   "inflicts": "hp_cut",
+   "duration_field": "amount_duration",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "retaliate_hp_loss",
+     "event": "on_hp_lost",
+     "to": "attacker",
+     "instant": "hp_cut",
+     "amount_field": "amount",
+     "percent_of": "attacker_max_hp",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "internal_injury": {
+   "family": "heal_block",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "internal_injury_on_plus_protection": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "conditional on another active buff",
+   "timing_note": "no legacy timing entry; defaulted to after_action",
+   "sources": [
+    "skill"
+   ]
+  },
+  "invincible": {
+   "family": "fortify",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "accuracy_up"
+    },
+    {
+     "family": "dodge_up"
+    }
+   ],
+   "note": "all parts use amount",
+   "sources": [
+    "enemy"
+   ]
+  },
+  "kekkai": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "proposed_family": "on_hit_self_loss",
+   "reason": "each time the holder is hit it loses floor(max * amount / 100) HP and CP (spec: triggered-effects.md §4)",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "on_hit_self_loss",
+     "event": "on_hp_lost",
+     "to": "owner",
+     "instant": [
+      "hp_cut",
+      "cp_burn"
+     ],
+     "amount_field": "amount",
+     "percent_of": "owner_max",
+     "attack_types": [
+      "weapon"
+     ]
+    }
+   ]
+  },
+  "kira_kuin": {
+   "family": "heal",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "kyubi_cloak": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": null,
+     "proposed_family": "lifesteal",
+     "amount_field": "amount_bloodfeed"
+    }
+   ],
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "lifesteal",
+     "event": "on_hp_lost",
+     "to": "owner",
+     "instant": "heal",
+     "amount_field": "amount_bloodfeed",
+     "percent_of": "damage",
+     "owner_role": "attacker",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "lightning_armor": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "accuracy_up"
+    },
+    {
+     "family": "crit_up"
+    }
+   ],
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "liquidation_armor": {
+   "family": "dmg_taken_down",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "variant": "heal_absorbed",
+   "flags": [
+    "undispellable"
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "lock": {
+   "family": "lock",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "note": "status-effects §6.8 conditional: target HP >= ceil(max/2) -> dmg_dealt_down by amount, else stun",
+   "sources": [
+    "skill"
+   ]
+  },
+  "meditation": {
+   "family": "regen_hp",
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "dodge_up",
+     "amount_field": "amount_dodge"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "meridian_cut_off": {
+   "family": "max_cp_down",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "meridian_injury": {
+   "family": "no_cp_gain",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "meridian_seal": {
+   "family": "seal",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "muddy": {
+   "family": "cleanse_down",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "pet",
+    "skill"
+   ]
+  },
+  "negate": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "proposed_family": "cleanse_block",
+   "reason": "the holder cannot be cleansed (a class-skill full cleanse still works) (spec: triggered-effects.md §4)",
+   "sources": [
+    "enemy",
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "cleanse_block",
+     "event": "continuous",
+     "to": "owner",
+     "exception": "class_full_cleanse"
+    }
+   ]
+  },
+  "numb": {
+   "family": "dodge_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "oblivion": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "random_one",
+   "note": "one random skill of the target gets +amount cooldown",
+   "sources": [
+    "pet"
+   ]
+  },
+  "overload": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "special self mode with skill-specific rules",
+   "sources": [
+    "skill"
+   ]
+  },
+  "overwhelm": {
+   "family": "dodge_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "peace": {
+   "family": "regen_cp",
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "scope": "whole_side",
+   "also": [
+    {
+     "family": "dodge_up",
+     "amount_field": "amount"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "pet_burn": {
+   "family": "dot_burn",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet"
+   ]
+  },
+  "pet_cp_drain": {
+   "family": "cp_burn",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "drain",
+   "reduce_type_field": "reduce_type",
+   "note": "the pet's master gains what the target loses",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_drain_HpCp": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "drain",
+   "reduce_type_field": "reduce_type",
+   "also": [
+    {
+     "family": "cp_burn",
+     "variant": "drain",
+     "amount_field": "amount"
+    }
+   ],
+   "note": "the pet's master gains it",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_flame_eater": {
+   "family": null,
+   "timing": "instant",
+   "kind": "debuff",
+   "reason": "pet-specific special; spec with that pet",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_frenzy": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "crit_up",
+     "amount_field": "amount_cp"
+    }
+   ],
+   "sources": [
+    "enemy",
+    "pet"
+   ]
+  },
+  "pet_heal": {
+   "family": "heal",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_hp_drain": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "drain",
+   "reduce_type_field": "reduce_type",
+   "note": "the pet's master gains it",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_mortal": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "crit_dmg_up",
+   "reason": "critical hits deal +amount% more damage while active",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_ocean_atmosphere": {
+   "family": "cp_cost_down",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_oil_bottle": {
+   "family": "cooldown_down",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "variant": "reset_one_random",
+   "note": "one random skill cooldown of the pet goes to 0",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_reduce_cd": {
+   "family": "cooldown_down",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_reduce_cd_random": {
+   "family": "cooldown_down",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "variant": "random_one",
+   "note": "one random skill on cooldown loses amount (min 0)",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_sleep": {
+   "family": "sleep",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "pet_stubborn_recover_cp": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "cp_from_damage_taken",
+   "reason": "when the master is hit, it restores CP equal to amount% of the damage taken [unverified]",
+   "triggers": [
+    {
+     "id": "cp_from_damage_taken",
+     "event": "on_hp_lost",
+     "to": "owner",
+     "instant": "cp_restore",
+     "amount_field": "amount",
+     "percent_of": "damage",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ],
+   "sources": [
+    "pet"
+   ]
+  },
+  "petrify": {
+   "family": "petrify",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "default_amount": 100,
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "plus_extra_hp": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "heal_received_up",
+   "reason": "heals on the holder are raised by floor(heal * amount / 100) (spec: triggered-effects.md §4)",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "heal_received_up",
+     "event": "continuous",
+     "to": "owner",
+     "amount_field": "amount"
+    }
+   ]
+  },
+  "plus_protection": {
+   "family": "dmg_taken_down",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "note": "legacy only counted it after an earth skill set its value to 100 [unverified]; use amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "poison": {
+   "family": "dot_poison",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "power_up": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "preservation": {
+   "family": "dmg_taken_down",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "flags": [
+    "undispellable"
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "prison": {
+   "family": "confine",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "protection": {
+   "family": "dmg_taken_down",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "purify": {
+   "family": "cleanse",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "rage": {
+   "family": "berserk",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "note": "legacy also made each attacker of the holder take the damage it dealt [unverified intent]",
+   "sources": [
+    "pet",
+    "skill"
+   ]
+  },
+  "random_add_cooldown": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "random_one",
+   "sources": [
+    "pet"
+   ]
+  },
+  "random_debuff": {
+   "family": null,
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "on_hit_inflict",
+   "reason": "a unit that hits the holder gets one random control effect (spec: triggered-effects.md §4)",
+   "inflicts_one_of": [
+    "stun",
+    "silence_elements",
+    "seal",
+    "sleep"
+   ],
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "retaliate_random_control",
+     "event": "on_hit_received",
+     "to": "attacker",
+     "apply_one_of": [
+      "stun",
+      "silence_elements",
+      "seal",
+      "sleep"
+     ],
+     "duration_field": "amount",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ],
+     "skip_if": [
+      "pet_attacker",
+      "self_skill"
+     ]
+    }
+   ]
+  },
+  "random_s16": {
+   "family": null,
+   "timing": "permanent",
+   "kind": "debuff",
+   "reason": "skill-specific random effect",
+   "sources": [
+    "skill"
+   ]
+  },
+  "rapid_cooldown": {
+   "family": "cooldown_down",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "reactive_force": {
+   "family": "counter_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "counter_pct_field": "amount_reactive",
+   "note": "amount adds to counter chance; amount_reactive sets counter damage P%",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "reduce_cp": {
+   "family": "dot_cp",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "sources": [
+    "skill"
+   ]
+  },
+  "reduce_hp": {
+   "family": "dot_bleed_hp",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "note": "reduce_type ignored: per-turn ticks use max HP",
+   "sources": [
+    "pet",
+    "skill"
+   ]
+  },
+  "reduce_hp_as_damage": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "as_damage",
+   "reduce_type_field": "reduce_type",
+   "note": "shown as hit damage; skips absorb/convert effects",
+   "sources": [
+    "skill"
+   ]
+  },
+  "reduce_hp_cp": {
+   "family": "dot_hp_cp",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "reduce_hp_on_attention": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "conditional on another active buff",
+   "timing_note": "no legacy timing entry; defaulted to after_action",
+   "sources": [
+    "skill"
+   ]
+  },
+  "reduce_wind_cd": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "on_hit_self_cooldown_down",
+   "reason": "when the holder is hit, its wind (type 1) skill cooldowns drop by amount (spec: triggered-effects.md §4)",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "on_hit_cooldown_down",
+     "event": "on_hp_lost",
+     "to": "owner",
+     "instant": "cooldown_down",
+     "amount_field": "amount",
+     "skill_type": 1,
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "reduceCP": {
+   "family": "dot_cp",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "reduceHP": {
+   "family": "dot_bleed_hp",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "note": "reduce_type ignored: per-turn ticks use max HP",
+   "sources": [
+    "enemy"
+   ]
+  },
+  "reflexes": {
+   "family": "dodge_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "crit_dmg_up",
+     "amount_field": "amount",
+     "legacy_only": true
+    }
+   ],
+   "note": "legacy also added amount to crit damage; decide",
+   "sources": [
+    "enemy",
+    "skill"
+   ]
+  },
+  "regeneration": {
+   "family": "regen_hp",
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet"
+   ]
+  },
+  "regenHP": {
+   "family": "regen_hp",
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "restoration": {
+   "family": "regen_cp",
+   "timing": "turn_start",
+   "kind": "buff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "sources": [
+    "skill"
+   ]
+  },
+  "restriction": {
+   "family": "silence_elements",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "sacrifice_self_health": {
+   "family": "hp_cut",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "variant": "self_to_one",
+   "note": "caster's HP becomes 1",
+   "sources": [
+    "skill"
+   ]
+  },
+  "sacrifice_self_health_chance": {
+   "family": null,
+   "timing": "instant",
+   "kind": "buff",
+   "reason": "skill-specific gamble with its own damage roll",
+   "sources": [
+    "skill"
+   ]
+  },
+  "self_love": {
+   "family": "dmg_taken_down",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "flags": [
+    "undispellable"
+   ],
+   "also": [
+    {
+     "family": "max_hp_up",
+     "amount_field": "amount_hp"
+    },
+    {
+     "family": "max_cp_up",
+     "amount_field": "amount_cp"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "senju_mark": {
+   "family": "shield",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "sensation": {
+   "family": "cleanse",
+   "timing": "instant",
+   "kind": "buff",
+   "amount_field": "amount",
+   "variant": "ignores_cleanse_block",
+   "sources": [
+    "skill"
+   ]
+  },
+  "serene_mind": {
+   "family": "reflect_all",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "set_all_cooldown": {
+   "family": "cooldown_up",
+   "timing": "instant",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "variant": "set_to_amount",
+   "note": "every skill cooldown of the target becomes amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "shadow": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "debuff",
+   "reason": "no client logic found for this key",
+   "timing_note": "no legacy timing entry; defaulted to after_action",
+   "sources": [
+    "skill"
+   ]
+  },
+  "shukaku_blessing": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "sleep": {
+   "family": "sleep",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "slow": {
+   "family": "slow",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "slow_attacker": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "proposed_family": "on_hit_inflict",
+   "reason": "a unit that hits the holder gets slowed (spec: triggered-effects.md §4)",
+   "inflicts": "slow",
+   "duration_field": "amount_duration",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "retaliate_slow",
+     "event": "on_hit_resolved",
+     "to": "attacker",
+     "apply": "slow",
+     "apply_timing": "turn_start",
+     "amount_field": "amount",
+     "duration_field": "amount_duration",
+     "chance_field": "chance",
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "stealth": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "dmg_taken_down",
+     "amount_field": "amount_protection",
+     "first_hit_only": true
+    }
+   ],
+   "sources": [
+    "enemy",
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "first_hit_shield",
+     "event": "on_hit_resolved",
+     "to": "owner",
+     "part": "dmg_taken_down",
+     "amount_field": "amount_protection",
+     "consume_after_first": true,
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "strengthen": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy"
+   ]
+  },
+  "strengthen_special": {
+   "family": "dmg_dealt_up",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "note": "class skill C4 (skills.md §6.3)",
+   "sources": [
+    "skill"
+   ]
+  },
+  "stun": {
+   "family": "stun",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "suffocate": {
+   "family": "dot_hp_cp",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "cp_field": "amount_cp",
+   "also": [
+    {
+     "family": "heal_block"
+    }
+   ],
+   "sources": [
+    "skill"
+   ]
+  },
+  "theft": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "proposed_family": "hp_tax_on_attack",
+   "reason": "on each hit the holder makes, roll chance; the holder loses amount (or amount% of its max HP) and its target gains it (spec: triggered-effects.md §4)",
+   "sources": [
+    "skill"
+   ],
+   "triggers": [
+    {
+     "id": "hp_tax_on_attack",
+     "event": "on_own_hit",
+     "to": "owner",
+     "amount_field": "amount",
+     "percent_of": "owner_max_hp_if_percent",
+     "chance_field": "chance",
+     "once_per_attack": true,
+     "target_gains": true,
+     "attack_types": [
+      "weapon",
+      "skill",
+      "talent",
+      "sage",
+      "class"
+     ]
+    }
+   ]
+  },
+  "time_stop": {
+   "family": "time_stop",
+   "timing": "turn_start",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "pet"
+   ]
+  },
+  "tolerance": {
+   "family": "fortify",
+   "timing": "after_action",
+   "kind": "buff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "vulnerable": {
+   "family": "dmg_taken_up",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "also": [
+    {
+     "family": "dmg_dealt_down"
+    }
+   ],
+   "note": "legacy counted it on both sides",
+   "sources": [
+    "skill"
+   ]
+  },
+  "weak_body": {
+   "family": "counter_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "skill"
+   ]
+  },
+  "weaken": {
+   "family": "dmg_dealt_down",
+   "timing": "after_action",
+   "kind": "debuff",
+   "amount_field": "amount",
+   "sources": [
+    "enemy",
+    "pet",
+    "skill"
+   ]
+  },
+  "weaken_on_plus_extra_hp": {
+   "family": null,
+   "timing": "after_action",
+   "kind": "buff",
+   "reason": "conditional on another active buff",
+   "timing_note": "no legacy timing entry; defaulted to after_action",
+   "sources": [
+    "skill"
+   ]
+  }
+ }
+}

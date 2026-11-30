@@ -1,0 +1,2501 @@
+{
+ "npc": [
+  {
+   "id": "npc_1",
+   "name": "Genzu",
+   "desc": "None."
+  },
+  {
+   "id": "npc_2",
+   "name": "Shin",
+   "desc": "None."
+  },
+  {
+   "id": "npc_3",
+   "name": "Ryuma",
+   "desc": "None."
+  },
+  {
+   "id": "npc_4",
+   "name": "Gekko",
+   "desc": "None."
+  },
+  {
+   "id": "npc_5",
+   "name": "Shuji",
+   "desc": "None."
+  },
+  {
+   "id": "npc_6",
+   "name": "Kazuya",
+   "desc": "None."
+  },
+  {
+   "id": "npc_7",
+   "name": "Masaki",
+   "desc": "None."
+  },
+  {
+   "id": "npc_8",
+   "name": "Keisuke",
+   "desc": "None."
+  },
+  {
+   "id": "npc_101",
+   "name": "Pak Ustadz",
+   "desc": "None."
+  },
+  {
+   "id": "npc_9",
+   "name": "Mabuki",
+   "desc": "None."
+  },
+  {
+   "id": "npc_10",
+   "name": "Hiroshi",
+   "desc": "None."
+  },
+  {
+   "id": "npc_102",
+   "name": "Kojima",
+   "desc": "None."
+  },
+  {
+   "id": "npc_103",
+   "name": "Santa",
+   "desc": "None."
+  },
+  {
+   "id": "npc_104",
+   "name": "Ancient Hero",
+   "desc": "None."
+  },
+  {
+   "id": "npc_105",
+   "name": "Mad Hatter",
+   "desc": "None."
+  },
+  {
+   "id": "npc_106",
+   "name": "Chesire Cat",
+   "desc": "None."
+  },
+  {
+   "id": "npc_107",
+   "name": "Garuda",
+   "desc": "None."
+  }
+ ],
+ "pet": [
+  {
+   "id": "pet_jyubi",
+   "name": "Jyubi",
+   "desc": "Jyubi is a red-orange and orange ten-tailed bird and it uses Fire Release Ninjutsu, and blocking attacks received by the master."
+  },
+  {
+   "id": "pet_griffin",
+   "name": "Griffin",
+   "desc": "Pet kepin"
+  },
+  {
+   "id": "pet_kyubi",
+   "name": "Kyubi",
+   "desc": "The Legendary Nine-Tailed Demon Fox Who is Good at Using Fire Release & Gedo Cannon."
+  },
+  {
+   "id": "pet_leiko",
+   "name": "Leiko",
+   "desc": "An arrogant snake that might betray its master."
+  },
+  {
+   "id": "pet_chiko",
+   "name": "Chiko",
+   "desc": "A quick aerial pet specializes in wind type element."
+  },
+  {
+   "id": "pet_eriko",
+   "name": "Eriko",
+   "desc": "A trained hound dog specializes in hunting."
+  },
+  {
+   "id": "pet_suzu",
+   "name": "Suzu",
+   "desc": "A cute charming kitten posseses ferocious battle capabilities."
+  },
+  {
+   "id": "pet_suki",
+   "name": "Suki",
+   "desc": "A loving pig that protects its master from harm."
+  },
+  {
+   "id": "pet_inokuchi",
+   "name": "Inokuchi",
+   "desc": "Inokuchi has received tough training and can move very fast!"
+  },
+  {
+   "id": "pet_yamaru",
+   "name": "Yamaru",
+   "desc": "Yamaru is a bat that possess the spirit of a vampire."
+  },
+  {
+   "id": "pet_easa",
+   "name": "Easa",
+   "desc": "A bunny...with a sword...it's dangerous, watch out!"
+  },
+  {
+   "id": "pet_tomaru",
+   "name": "Tomaru",
+   "desc": "Active at the volcano area, Tomaru can emit fireball from its mouth."
+  },
+  {
+   "id": "pet_keiko",
+   "name": "Keiko",
+   "desc": "A toad skilled in fighting and specializes fire element"
+  },
+  {
+   "id": "pet_raita",
+   "name": "Raita",
+   "desc": "A dog who helps its master to fight the enemy."
+  },
+  {
+   "id": "pet_kumanosuke",
+   "name": "Kumanosuke",
+   "desc": "Kumanosuke is a Teddy Bear that Supposed to be Valentine Gift."
+  },
+  {
+   "id": "pet_moyai",
+   "name": "Moyai",
+   "desc": "Moyai is a Stone Spirit from Moyai Island."
+  },
+  {
+   "id": "pet_shikigami",
+   "name": "Shikigami Elements",
+   "desc": "The Shikigami Elements are elemental demons that appears in Jounin. These Demons are Sealed by (pemenang lelang)"
+  },
+  {
+   "id": "pet_zaearth",
+   "name": "Za Earth",
+   "desc": "Za Earth true power, as its name suggests, is to reign supreme over the entire world!"
+  },
+  {
+   "id": "pet_hachibi",
+   "name": "Hachibi",
+   "desc": "The Legendary Eight-Tailed Purple Snake With Eight Tails with Heads on Its Body and It Uses Lightning Release Ninjutsu."
+  },
+  {
+   "id": "pet_panda",
+   "name": "Origami Panda",
+   "desc": "Panda"
+  },
+  {
+   "id": "pet_ponpoco",
+   "name": "Ponpoco",
+   "desc": "Ponpoco"
+  },
+  {
+   "id": "pet_tanuki",
+   "name": "Tanuki",
+   "desc": "Tanuki"
+  },
+  {
+   "id": "pet_tori",
+   "name": "Sakura Tori",
+   "desc": "Tori"
+  },
+  {
+   "id": "pet_eastergobi",
+   "name": "Easter Gobi",
+   "desc": "Easter Gobi"
+  },
+  {
+   "id": "pet_easterrokubi",
+   "name": "Easter Rokubi",
+   "desc": "Easter Rokubi"
+  },
+  {
+   "id": "pet_zenitsu",
+   "name": "Zenitsu",
+   "desc": "Zenitsu"
+  },
+  {
+   "id": "pet_zen",
+   "name": "Zen",
+   "desc": "Zen is a rabbit pet with darker fur."
+  },
+  {
+   "id": "pet_nanabi",
+   "name": "Nanabi",
+   "desc": "The Legendary Seven-Tailed Ferret Who is Good at Using Earth Release Combo."
+  },
+  {
+   "id": "pet_demideer",
+   "name": "Demi Deer",
+   "desc": "Special Pet from Pirate Package."
+  },
+  {
+   "id": "pet_miniking",
+   "name": "Mini King",
+   "desc": "Special Pet from Pirate Package."
+  },
+  {
+   "id": "pet_easteregg",
+   "name": "Easter Egg",
+   "desc": "Special Pet from Easter Egg"
+  },
+  {
+   "id": "pet_ketupatsoul",
+   "name": "Ketupat Soul",
+   "desc": "Special Pet For celebrates Eid Mubarak 1443 H"
+  },
+  {
+   "id": "pet_katsura",
+   "name": "Katsura",
+   "desc": "A cute little pig that has high loyalty. It can assist its master in many ways during battles!"
+  },
+  {
+   "id": "pet_majesticcat",
+   "name": "Majestic Cat",
+   "desc": "A little Known that this thing actually can destroy the whole world. Get it From Pet Shop !"
+  },
+  {
+   "id": "pet_zoshi",
+   "name": "Zoshi",
+   "desc": "It's Shinobi Legacy Anniversary Carnival!"
+  },
+  {
+   "id": "pet_rokubi",
+   "name": "Rokubi",
+   "desc": "The Legendary Six-Tailed Yellow Spiky Squirrel With Six Tails on Its Body and It Uses Wind and Lightning Release Ninjutsu."
+  },
+  {
+   "id": "pet_sharkninja",
+   "name": "Shark Ninja",
+   "desc": "Limited Pet From Limited Pirate Event Package"
+  },
+  {
+   "id": "pet_piratebird",
+   "name": "Pirate Bird",
+   "desc": "Limited Pet From Limited Pirate Event"
+  },
+  {
+   "id": "pet_itikura",
+   "name": "Itikura",
+   "desc": "Limited Pet From Limited Pirate Event"
+  },
+  {
+   "id": "pet_rakura",
+   "name": "Rakura",
+   "desc": "Limited Pet From Limited Pirate Event"
+  },
+  {
+   "id": "pet_earthturtle",
+   "name": "Earth Turtle",
+   "desc": "Limited Pet From Limited Pirate Event"
+  },
+  {
+   "id": "pet_sonicbunny",
+   "name": "Sonic Bunny",
+   "desc": "Limited Pet From Limited Pirate Event"
+  },
+  {
+   "id": "pet_gobi",
+   "name": "Gobi",
+   "desc": "Gobi is a dog with five white tails with black ends. The Gobi specializes in all five basic elements."
+  },
+  {
+   "id": "pet_dragonking",
+   "name": "Dragon King",
+   "desc": "Special Pet from Fighter Package."
+  },
+  {
+   "id": "pet_dragonemperor",
+   "name": "Dragon Emperor",
+   "desc": "Special Pet from Fighter Package."
+  },
+  {
+   "id": "pet_kame",
+   "name": "Kame",
+   "desc": "Special pet for someone who has good friends!"
+  },
+  {
+   "id": "pet_yobi",
+   "name": "Yobi",
+   "desc": "Yobi is a bird with four feathery dark tails. This pet uses dark chakra similar to Vadar. It uses it's eyes on its tails to attack the enemy"
+  },
+  {
+   "id": "pet_takoyakimaster",
+   "name": "Takoyaki Master",
+   "desc": "Special Pet from Summer Event 2022"
+  },
+  {
+   "id": "pet_littlegreen",
+   "name": "Little Green",
+   "desc": "Special Pet from Fighter Event 2022"
+  },
+  {
+   "id": "pet_littlered",
+   "name": "Little Red",
+   "desc": "Special Pet from Fighter Event 2022"
+  },
+  {
+   "id": "pet_sanbi",
+   "name": "Sanbi",
+   "desc": "Sanbi is a turtle with crab-like shell. The Sanbi specializes in using Water ninjutsu to attack the target and defend the master"
+  },
+  {
+   "id": "pet_pumpkinraider",
+   "name": "Pumpkin Raider",
+   "desc": "Special Pet from Halloween Event 2022"
+  },
+  {
+   "id": "pet_kon",
+   "name": "Kon",
+   "desc": "Special Pet from Afterlife Package 2022"
+  },
+  {
+   "id": "pet_littleniel",
+   "name": "Little Niel",
+   "desc": "Special Pet from Afterlife Package 2022"
+  },
+  {
+   "id": "pet_minipumpkin",
+   "name": "Mini Pumpkin",
+   "desc": "Special Pet from Halloween Event 2022"
+  },
+  {
+   "id": "pet_shadowhand",
+   "name": "Shadow Hand",
+   "desc": "Special Pet from Thousand Years Package 2022"
+  },
+  {
+   "id": "pet_whitehand",
+   "name": "White Hand",
+   "desc": "Special Pet from Thousand Years Package 2022"
+  },
+  {
+   "id": "pet_karasutengu",
+   "name": "Karasu Tengu",
+   "desc": "Special Pet from Thanksgiving Event 2022"
+  },
+  {
+   "id": "pet_maplefox",
+   "name": "Maple Fox",
+   "desc": "Special Pet from Thanksgiving Event 2022"
+  },
+  {
+   "id": "pet_nibi",
+   "name": "Nibi",
+   "desc": "Nibi is a little purple cat engulfed with flames around its neck. Specialize in controlling dark energy to attack enemies and to protect its"
+  },
+  {
+   "id": "pet_acestriker",
+   "name": "Ace Striker",
+   "desc": "Special Pet from World Cup Event 2022"
+  },
+  {
+   "id": "pet_strikerwolf",
+   "name": "Striker Wolf",
+   "desc": "Special Pet from World Cup Event 2022"
+  },
+  {
+   "id": "pet_madeintime",
+   "name": "Made in Time",
+   "desc": "The 'Made in Time'. It has finally arrived..."
+  },
+  {
+   "id": "pet_littlebimbo",
+   "name": "Little Bimbo",
+   "desc": "Special Pet from Thousand Years Event 2022"
+  },
+  {
+   "id": "pet_christmaskyubi",
+   "name": "Christmas Kyubi",
+   "desc": "The Legendary Nine-Tailed Demon Fox Who is Good at Using Ice Release & Gedo Cannon. Special Pet from Christmas Event 2022"
+  },
+  {
+   "id": "pet_snowwolf",
+   "name": "Snow Wolf",
+   "desc": "Special Pet from Christmas Event 2022"
+  },
+  {
+   "id": "pet_snowshika",
+   "name": "Snow Shika",
+   "desc": "Special Pet from Christmas Event 2022"
+  },
+  {
+   "id": "pet_hamura",
+   "name": "Hamura",
+   "desc": "Special Pet from Dev to Player"
+  },
+  {
+   "id": "pet_laeeb",
+   "name": "La'eeb",
+   "desc": "Special Pet from World Cup 2022"
+  },
+  {
+   "id": "pet_kinton",
+   "name": "Kinton",
+   "desc": "Special Pet from Master In Highschool Package 2023"
+  },
+  {
+   "id": "pet_ichibi",
+   "name": "Ichibi",
+   "desc": "The Legendary Gentle Rabbit With a Blue Crystal at the End of Its Tail That be Launch as a Spearhead and It Uses Lightning Release Ninjutsu."
+  },
+  {
+   "id": "pet_dorimaru",
+   "name": "Dorimaru",
+   "desc": "Anniversary 1 Year"
+  },
+  {
+   "id": "pet_mikocat",
+   "name": "Miko Cat",
+   "desc": "Anniversary 1 Year"
+  },
+  {
+   "id": "pet_kunti",
+   "name": "Kuntilani",
+   "desc": "The Ghost From Urban Legend Indonesia Kuntilanak."
+  },
+  {
+   "id": "pet_mutatedpanda",
+   "name": "Mutated Panda",
+   "desc": "This was not an actual Panda, He was a Mutated panda."
+  },
+  {
+   "id": "pet_syrup",
+   "name": "Syrup",
+   "desc": "This Little Turtle was one of mythical beasts and decided to be your companion."
+  },
+  {
+   "id": "pet_jazeon",
+   "name": "Jazeon",
+   "desc": "Jazeon is one of Storm Dragon's strongest underlings."
+  },
+  {
+   "id": "pet_minicart",
+   "name": "Mini Cart",
+   "desc": "Minicart is ...."
+  },
+  {
+   "id": "pet_evilshadow",
+   "name": "Evil Shadow",
+   "desc": "Evil Shadow"
+  },
+  {
+   "id": "pet_lightshadow",
+   "name": "Light Shadow",
+   "desc": "Light Shadow"
+  },
+  {
+   "id": "pet_redgriffin",
+   "name": "Red Griffin",
+   "desc": "Red Griffin"
+  },
+  {
+   "id": "pet_nemesis",
+   "name": "Nemesis",
+   "desc": "Nemesis is a member of the Special Forces who has been resurrected."
+  },
+  {
+   "id": "pet_gnome",
+   "name": "Gnome",
+   "desc": "Gnome."
+  },
+  {
+   "id": "pet_christmashachibi",
+   "name": "Christmas Hachibi",
+   "desc": "The Legendary Eight-Tailed Purple Snake With Eight Tails with Heads on Its Body and It Uses Lightning Release Ninjutsu."
+  },
+  {
+   "id": "pet_christmasnanabi",
+   "name": "Christmas Nanabi",
+   "desc": "The Legendary Seven-Tailed Ferret Who is Good at Using Earth Release Combo."
+  },
+  {
+   "id": "pet_divinewolf",
+   "name": "Divine Wolf",
+   "desc": "Pet Divine Wolf Description."
+  },
+  {
+   "id": "pet_silvermonkeyking",
+   "name": "Silver Monkey King",
+   "desc": "Pet Silver Monkey King."
+  },
+  {
+   "id": "pet_bananacat",
+   "name": "Banana Cat",
+   "desc": "Pet Banana Cat."
+  },
+  {
+   "id": "pet_soulofholybeast",
+   "name": "Soul of Holy Beast",
+   "desc": "Pet Soul of Holy Beast."
+  },
+  {
+   "id": "pet_clowndragon",
+   "name": "Clown Dragon (I)",
+   "desc": "Pet Clown Dragon (I)."
+  },
+  {
+   "id": "pet_littlebluedragon",
+   "name": "Little Blue Dragon (I)",
+   "desc": "Little Blue Dragon (I)."
+  },
+  {
+   "id": "pet_fossildragon",
+   "name": "Fossil Dragon (I)",
+   "desc": "Fossil Dragon (I)."
+  },
+  {
+   "id": "pet_goldentripledragon",
+   "name": "Golden Triple Dragon (I)",
+   "desc": "Golden Triple Dragon (I)."
+  },
+  {
+   "id": "pet_windstormdragonturtle",
+   "name": "WindStorm Dragon Turtle (I)",
+   "desc": "WindStorm Dragon Turtle (I)."
+  },
+  {
+   "id": "pet_goldclowndragon",
+   "name": "Gold Clown Dragon (II)",
+   "desc": "Gold Clown Dragon (II)"
+  },
+  {
+   "id": "pet_goldenskeletal",
+   "name": "Golden Skeletal Dragon (III)",
+   "desc": "Golden Skeletal Dragon (III)"
+  },
+  {
+   "id": "pet_minidarkkirin",
+   "name": "Mini Dark Kirin (III)",
+   "desc": "Mini Dark Kirin (III)"
+  },
+  {
+   "id": "pet_celebrationclowndragon",
+   "name": "Celebration Clown Dragon (II)",
+   "desc": "Celebration Clown Dragon (II)"
+  },
+  {
+   "id": "pet_darkclowndragon",
+   "name": "Dark Clown Dragon (III)",
+   "desc": "Dark Clown Dragon (III)"
+  },
+  {
+   "id": "pet_icebluedragon",
+   "name": "Ice Blue Dragon (II)",
+   "desc": "Ice Blue Dragon (II)"
+  },
+  {
+   "id": "pet_lightningdrake",
+   "name": "Lightning Drake (II)",
+   "desc": "Lightning Drake (II)"
+  },
+  {
+   "id": "pet_undeadchaindragon",
+   "name": "Undead Chain Dragon (II)",
+   "desc": "Undead Chain Dragon (II)"
+  },
+  {
+   "id": "pet_darkthundertripledragon",
+   "name": "Dark Thunder Triple Dragon (II)",
+   "desc": "Dark Thunder Triple Dragon (II)"
+  },
+  {
+   "id": "pet_dualcannontripledragon",
+   "name": "Dual Cannon Triple Dragon (II)",
+   "desc": "Dual Cannon Triple Dragon (II)"
+  },
+  {
+   "id": "pet_minikirin",
+   "name": "Mini Kirin (II)",
+   "desc": "Mini Kirin (II)"
+  },
+  {
+   "id": "pet_flaredragon",
+   "name": "Flare Dragon (III)",
+   "desc": "Flare Dragon (III)"
+  },
+  {
+   "id": "pet_shadowdragon",
+   "name": "Shadow Dragon (III)",
+   "desc": "Shadow Dragon (III)"
+  },
+  {
+   "id": "pet_helianthusdragon",
+   "name": "Helianthus Dragon (III)",
+   "desc": "Helianthus Dragon (III)"
+  },
+  {
+   "id": "pet_ultimatekirin",
+   "name": "Ultimate Kirin (IV)",
+   "desc": "Ultimate Kirin (IV)"
+  },
+  {
+   "id": "pet_earthlavadragonturtle",
+   "name": "Earth Lava Dragon Turtle (II)",
+   "desc": "Earth Lava Dragon Turtle (II)"
+  },
+  {
+   "id": "pet_goldwardragon",
+   "name": "Gold War Dragon (IV)",
+   "desc": "Gold War Dragon (IV)"
+  },
+  {
+   "id": "pet_jadecosmic",
+   "name": "Jade Cosmic (IV)",
+   "desc": "Jade Cosmic (IV)"
+  },
+  {
+   "id": "pet_pitou",
+   "name": "Pitou",
+   "desc": "This Chimera Species was one of most deadly creature and decided to be your servant."
+  },
+  {
+   "id": "pet_minitreant",
+   "name": "Mini Treant",
+   "desc": "Mini Treant."
+  },
+  {
+   "id": "pet_darkgaruda",
+   "name": "Dark Garuda",
+   "desc": "Limited pet from Dark Garuda Independence 2024 event."
+  },
+  {
+   "id": "pet_kagamimochi",
+   "name": "Kagami Mochi",
+   "desc": "This pet who resembles mochi will help the master to fight the enemy."
+  },
+  {
+   "id": "pet_bluecybot",
+   "name": "Blue Cybot",
+   "desc": "Blue Cybot."
+  },
+  {
+   "id": "pet_intel_tricerzord",
+   "name": "Chibi Intel Tricerzord",
+   "desc": "Chibi Intel Tricerzord."
+  },
+  {
+   "id": "pet_intel_sabertooth_tigerzord",
+   "name": "Chibi Intel Sabertooth Tigerzord",
+   "desc": "Chibi Intel Sabertooth Tigerzord."
+  },
+  {
+   "id": "pet_intel_mastodonzord",
+   "name": "Chibi Intel Mastodonzord",
+   "desc": "Chibi Intel Mastodonzord."
+  },
+  {
+   "id": "pet_intel_pterodactylzord",
+   "name": "Chibi Intel Pterodactylzord",
+   "desc": "Chibi Intel Pterodactylzord."
+  },
+  {
+   "id": "pet_intel_tyrannzord",
+   "name": "Chibi Intel Tyrannzord",
+   "desc": "Chibi Intel Tyrannzord."
+  },
+  {
+   "id": "pet_minikappa",
+   "name": "Mini Kappa",
+   "desc": "Mini Kappa."
+  },
+  {
+   "id": "pet_mimic",
+   "name": "Mimic",
+   "desc": "A mischievous creature that disguise itself as treasure chest. Don't be fooled by its innocent appearance!"
+  },
+  {
+   "id": "pet_christmasdragon",
+   "name": "Christmas Dragon (III)",
+   "desc": "Christmas Dragon (III)."
+  },
+  {
+   "id": "pet_holysnakeinfant",
+   "name": "Holy Snake Infant",
+   "desc": "Holy Snake Infant."
+  },
+  {
+   "id": "pet_holysnaketeen",
+   "name": "Holy Snake Teen",
+   "desc": "Holy Snake Teen."
+  },
+  {
+   "id": "pet_holysnake",
+   "name": "Holy Snake",
+   "desc": "Holy Snake."
+  },
+  {
+   "id": "pet_sacredlion",
+   "name": "Sacred Lion",
+   "desc": "Sacred Lion."
+  },
+  {
+   "id": "pet_inarifox",
+   "name": "Inari Fox",
+   "desc": "Inari Fox"
+  },
+  {
+   "id": "pet_minitaiko",
+   "name": "Mini Taiko",
+   "desc": "Mini Taiko"
+  },
+  {
+   "id": "pet_goat",
+   "name": "Goat",
+   "desc": "Goat."
+  },
+  {
+   "id": "pet_minitree",
+   "name": "Mini Tree",
+   "desc": "Mini Tree"
+  },
+  {
+   "id": "pet_tree",
+   "name": "Tree",
+   "desc": "Tree"
+  },
+  {
+   "id": "pet_sixheaddragon",
+   "name": "Six Head Dragon (III)",
+   "desc": "Six Head Dragon (III)"
+  },
+  {
+   "id": "pet_mimi",
+   "name": "Mimi",
+   "desc": "Mimi is a cute and loyal companion who follows you on all your adventures, squeaking happily and cheering you on!"
+  },
+  {
+   "id": "pet_minityrant",
+   "name": "Mini Tyrant",
+   "desc": "Once who rule the world."
+  },
+  {
+   "id": "pet_leak",
+   "name": "Leak",
+   "desc": "A miniature version of floating demonic head with tusks, a crown of red jewels, and wild hair. It is feared as a harbinger of misfortune.."
+  },
+  {
+   "id": "pet_yinyangdragon",
+   "name": "Yin Yang Dragon (III)",
+   "desc": "Yin Yang Dragon (III)"
+  },
+  {
+   "id": "pet_ancientgolem",
+   "name": "Ancient Golem",
+   "desc": "Ancient Golem"
+  },
+  {
+   "id": "pet_christmaspenguin",
+   "name": "Christmas Penguin",
+   "desc": "Christmas Penguin"
+  },
+  {
+   "id": "pet_crystaldragon",
+   "name": "Crystal Dragon",
+   "desc": "Crystal Dragon"
+  },
+  {
+   "id": "pet_redhare",
+   "name": "Red Hare",
+   "desc": "Red Hare"
+  },
+  {
+   "id": "pet_littlejyubi",
+   "name": "Little Jyubi",
+   "desc": "Little Jyubi"
+  },
+  {
+   "id": "pet_liondance",
+   "name": "Lion Dance",
+   "desc": "Lion Dance"
+  }
+ ],
+ "senjutsu": [
+  {
+   "id": "skill_3500:1",
+   "name": "Senjutsu: Super Charges",
+   "desc": "Recover HP and CP 25%. If player use this skill in Sage Mode, the recovery amount will increase by 15%."
+  },
+  {
+   "id": "skill_3000:1",
+   "name": "Senjutsu: Sage Mode",
+   "desc": "When Sage mode is activated, all Ninjutsu, Taijutsu, Talent and Senjutsu will cast an extra 5% damage without costing any SP but SP generati"
+  },
+  {
+   "id": "skill_3001:1",
+   "name": "Senjutsu: Mountains Flavor",
+   "desc": "Increase Max HP by 5% and All attack damage increase by 5%."
+  },
+  {
+   "id": "skill_3002:1",
+   "name": "Senjutsu: Toad Oil",
+   "desc": "Decrease target 30% Agility for 2 turns."
+  },
+  {
+   "id": "skill_3003:1",
+   "name": "Senjutsu: Toad Fire Curse",
+   "desc": "Burn target 5% of the maximum HP & CP, if target got 'Oil' debuff, damage increases to 10%. (Oil debuff will be removed if using this skill)"
+  },
+  {
+   "id": "skill_3004:1",
+   "name": "Senjutsu: Shield of Toad",
+   "desc": "Create a shield to offset 500 damage, the effect will cancel until the the damage quota used up."
+  },
+  {
+   "id": "skill_3005:1",
+   "name": "Senjutsu: Ishikawa Goemon",
+   "desc": "Randomly use a skill from the target and put it in cooldown for 2 turns (PvP Jutsu) (Not applicable on Talent skill and Senjutsu)"
+  },
+  {
+   "id": "skill_3006:1",
+   "name": "Senjutsu: Toad Spirit",
+   "desc": "When player's HP is below 15%, increase 10% of critical rate and accuracy by 20%."
+  },
+  {
+   "id": "skill_3007:1",
+   "name": "Senjutsu: Special Pipe",
+   "desc": "33% of making target to skip the next action time for 1 turn."
+  },
+  {
+   "id": "skill_3008:1",
+   "name": "Senjutsu: Secret Sake of Toad",
+   "desc": "In the following 1 turn, all attack damage increased 20% of maximum SP."
+  },
+  {
+   "id": "skill_3009:1",
+   "name": "Senjutsu: Power of Toad",
+   "desc": "Cause 5% damage of the user HP to target."
+  },
+  {
+   "id": "skill_3010:1",
+   "name": "Senjutsu: Pneuma Toad Bomb",
+   "desc": "Drain 10% of all targets' maximum SP. (Targets' SP : Player's SP = 2:1) (PvP Jutsu)"
+  },
+  {
+   "id": "skill_3101:1",
+   "name": "Senjutsu: Earth Flavor",
+   "desc": "All skills use 15% less CP. Cooldown of skills decrease by 1 when the skill is first used."
+  },
+  {
+   "id": "skill_3102:1",
+   "name": "Senjutsu: Toxic Fangs",
+   "desc": "Petrify and poison target, then reduce 3% HP for 1 turn. (Petrified target cannot take any actions but will receive no damage, except damage"
+  },
+  {
+   "id": "skill_3103:1",
+   "name": "Senjutsu: Snake Swallow",
+   "desc": "Decrease the target's CP limit by 30% for 1 turn, if target got 'Toxic Tooth' debuff, the amount change to 40% for 1 turn (when the effect e"
+  },
+  {
+   "id": "skill_3104:1",
+   "name": "Senjutsu: Seven Snake Attack",
+   "desc": "This Senjutsu ignore target's 50% dodge rate."
+  },
+  {
+   "id": "skill_3105:1",
+   "name": "Senjutsu: Snake Mark",
+   "desc": "Target cannot use Talent and Senjutsu for 1 turn."
+  },
+  {
+   "id": "skill_3106:1",
+   "name": "Senjutsu: Special Snake Scales",
+   "desc": "Inflict 'Venom Spread' on user for 1 turn. (Reduce Target's 2% HP,CP,SP during target's attack)"
+  },
+  {
+   "id": "skill_3107:1",
+   "name": "Senjutsu: Shedding",
+   "desc": "When current SP reaches to 95% or above, player have 1% chance ignore all damage."
+  },
+  {
+   "id": "skill_3108:1",
+   "name": "Senjutsu: Psychedelic Sound",
+   "desc": "Player teases target for 1 turn. While being teased, targets are forced to use weapon attack only. (PvP Jutsu)"
+  },
+  {
+   "id": "skill_3109:1",
+   "name": "Senjutsu: Snakes Shadow",
+   "desc": "Target will go into chaos for 1 times in first, third and fifth turn. (If target removes the debuff, only the first turn will be remove)"
+  },
+  {
+   "id": "skill_3110:1",
+   "name": "Senjutsu: Dragon Sublimation",
+   "desc": "Absorb target 6% HP and convert to SP (Target's HP : Player's SP = 2:1) (PvP Jutsu)"
+  }
+ ],
+ "talent_skill": [
+  {
+   "id": "skill_1046:1",
+   "name": "Saint Physique",
+   "desc": "Recover 150 HP every turn if current HP is less than 40%. Increase maximum HP by 100."
+  },
+  {
+   "id": "skill_1041:1",
+   "name": "Secret Lava: Lava Spirits",
+   "desc": "5% Chance to inflict 3% 'Burn' for 2 turns"
+  },
+  {
+   "id": "skill_1043:1",
+   "name": "Secret Icy Crystal: Hakukage Horo",
+   "desc": "Reduce damage taken by 1% (1 turns)\nReduce Target's 1% CP during target's attack"
+  },
+  {
+   "id": "skill_1103:1",
+   "name": "Puppet Stab",
+   "desc": "Summon puppet and stab enemy for multiple times. Bleeding enemy by 50% for 3 turns and poison enemy by 2% for 1 turn."
+  },
+  {
+   "id": "skill_1045:1",
+   "name": "Saint Soul",
+   "desc": "Recover HP by 120 every turn. Increase healing power of scrolls by 50%."
+  },
+  {
+   "id": "skill_1055:1",
+   "name": "Ultimate Evolution",
+   "desc": "Increases all attack damage by 5% of the user's max CP."
+  },
+  {
+   "id": "skill_1014:1",
+   "name": "Soul of Onmyouji",
+   "desc": "Reduce damage taken by 1%. 1% chance to resist stun."
+  },
+  {
+   "id": "skill_1011:1",
+   "name": "Acupuncture: Meridians Destruction",
+   "desc": "Restrict target (cannot use skills) (1 turn). 30% chance to clear all buff of target."
+  },
+  {
+   "id": "skill_1105:1",
+   "name": "Puppet Mode",
+   "desc": "Purify instantly, gain Anti Internal injury for 2 turns. (This effect cannot be dispersed)"
+  },
+  {
+   "id": "skill_1026:1",
+   "name": "Snake Summoning Technique",
+   "desc": "With the help of the summoned snake, poison the enemy by 1% for 1 turn."
+  },
+  {
+   "id": "skill_1001:1",
+   "name": "Eight Extremities",
+   "desc": "Increases attack damage of taijutsu skill type by 1%. Reduce HP deduction from taijutsu skill type by 10%."
+  },
+  {
+   "id": "skill_1030:1",
+   "name": "Demon Song",
+   "desc": "5% chance to reduce target's damage by 1% (3 turns)"
+  },
+  {
+   "id": "skill_1015:1",
+   "name": "Soul of Samurai",
+   "desc": "1% chance to rebound 3% damage taken."
+  },
+  {
+   "id": "skill_1008:1",
+   "name": "Acupuncture: Meridian Anesthesia",
+   "desc": "Reduce damage taken by 1% (1 turns). Recover HP by 1% each turn (1 turns).User is not allowed to charge (1 turns)."
+  },
+  {
+   "id": "skill_1013:1",
+   "name": "Samurai: One Sword",
+   "desc": "Expose target defence for 10% (3 turns). Reduce target's dodge chance by 10% (3 turns)."
+  },
+  {
+   "id": "skill_1053:1",
+   "name": "Pestilence",
+   "desc": "Drains 12% of the target's CP. If the target's CP turns to 0 after drain, stuns the target for 1 turns."
+  },
+  {
+   "id": "skill_1029:1",
+   "name": "The Circle of Transmigration",
+   "desc": "Revive your teammates with 2% HP/CP by sacrificing 70% of your current health. This ability can only be used once. You can no longer use tal"
+  },
+  {
+   "id": "skill_1032:1",
+   "name": "Demon Song: Song of Fantasia",
+   "desc": "Put target's 1 random skill into cooldown for 3 turns (PvP Jutsu)"
+  },
+  {
+   "id": "skill_1034:1",
+   "name": "Secret Enraged Forest: Smothering Bind",
+   "desc": "Stun target (1 turn)"
+  },
+  {
+   "id": "skill_1017:1",
+   "name": "Divine Wind of Onmyousamurai",
+   "desc": "Convert damage caused by this jutsu to HP by 5%."
+  },
+  {
+   "id": "skill_1018:1",
+   "name": "Eye of Mirror",
+   "desc": "After enemy used a skill in battle, there is 1% chance you can automatically copy and use that skill immediately. Not effective when CP is n"
+  },
+  {
+   "id": "skill_1047:1",
+   "name": "Saint Fist",
+   "desc": "25% chance to clear all target positive status"
+  },
+  {
+   "id": "skill_1012:1",
+   "name": "Onmyouji: Wondrous Doors",
+   "desc": "Convert 5% of taken damage to HP positively (2 turns)."
+  },
+  {
+   "id": "skill_1038:1",
+   "name": "Secret Silhouette: Extinguish",
+   "desc": "Restrict target (1 turn)\nIncrease Silhouette chance by 1%"
+  },
+  {
+   "id": "skill_1036:1",
+   "name": "Silhouette Capture",
+   "desc": "1% chance to inflict Capture on target (Reduce target's dodge chance by 1% for 3 turns)"
+  },
+  {
+   "id": "skill_1050:1",
+   "name": "Unyielding Saint",
+   "desc": "Maintaining 1 HP and get 'Unyielding' status when HP is below 0. (2 turns) (This effect can only be used once) 'Unyielding' status cannot be"
+  },
+  {
+   "id": "skill_1019:1",
+   "name": "Crescent Eye of Mirror",
+   "desc": "1% chance to rebound Genjutsu (Talent skills will not be affected)"
+  },
+  {
+   "id": "skill_1051:1",
+   "name": "Beetle Carapace",
+   "desc": "Reduce damage taken by 1%. Increase purify chance by 1% purify chance on every 1100 max CP."
+  },
+  {
+   "id": "skill_1040:1",
+   "name": "Secret Lava: Lava Shield",
+   "desc": "Lava Shield (6 Turns)\nInflict 'Lava' on target (target receives extra 2% damage from fire, earth ninjutsu and Secret Lava: Lava Spirits)2 tu"
+  },
+  {
+   "id": "skill_1020:1",
+   "name": "Mirror of Passion",
+   "desc": "Reduce target HP by 1% for 1 turn."
+  },
+  {
+   "id": "skill_1023:1",
+   "name": "Mirror of Freedom",
+   "desc": "Recover HP and CP by 2% when HP is below 0 for once. User cannot use Eye of Mirror skills again in the same battle."
+  },
+  {
+   "id": "skill_1000:1",
+   "name": "Soul Punch",
+   "desc": ""
+  },
+  {
+   "id": "skill_1044:1",
+   "name": "Secret Icy Crystal: Icy Kaleidoscope",
+   "desc": "Target receives extra 1% damage from wind, water ninjutsu (1 turns)"
+  },
+  {
+   "id": "skill_1102:1",
+   "name": "Perfect Control Marionette",
+   "desc": "Increase max damage by 6%, increase purify chance by 1% every 1100 max HP."
+  },
+  {
+   "id": "skill_1042:1",
+   "name": "Absolute Zero Zone",
+   "desc": "1% chance to freeze target (1 turn)"
+  },
+  {
+   "id": "skill_1028:1",
+   "name": "Orochi's Roar",
+   "desc": "Strike fear with the Orochi's Roar for 1 turn."
+  },
+  {
+   "id": "skill_1022:1",
+   "name": "Mirror of Strength",
+   "desc": "Activate titan attack per action damage from base weapon/skill (100% damage of character level) (2 turns). Successful Titan Attack has 20% c"
+  },
+  {
+   "id": "skill_1048:1",
+   "name": "Saint Light",
+   "desc": "Instant recover 1400 HP for team."
+  },
+  {
+   "id": "skill_1104:1",
+   "name": "Poison Thrust",
+   "desc": "Summon puppet and inject enemy with special poison for multiple times. Put 1 random skill into cooldown for 3 turns and poison enemy by 3% f"
+  },
+  {
+   "id": "skill_1025:1",
+   "name": "Orochi's Blessing",
+   "desc": "Granted immunity to poison and 2% chance to recover HP when attacking (60% of damage dealt)"
+  },
+  {
+   "id": "skill_1007:1",
+   "name": "Meridian Kekkai",
+   "desc": "Whenever your CP was absorbed or reduced, attacker will receive 13% of the absorbed/reduced CP as damage and has a 5% chance of getting stun"
+  },
+  {
+   "id": "skill_1021:1",
+   "name": "Mirror of Grace",
+   "desc": "100% chance to inflict Chaos & Restriction on target (cannot control character and use jutsu) (1 turns). Reduce target damage by 100% for 3 "
+  },
+  {
+   "id": "skill_1106:1",
+   "name": "Performance of a Hundred Puppet",
+   "desc": "Damage all enemies. User gain 55% protection againts any damage for 2 turns."
+  },
+  {
+   "id": "skill_1054:1",
+   "name": "Medial Evolution",
+   "desc": "Has 25% chance to recover 350 HP whenever the user uses direct CP reduction and drain attacks."
+  },
+  {
+   "id": "skill_1016:1",
+   "name": "Burial of Dead Bone",
+   "desc": "All enemies cannot use weapon, jutsu and talent to attack (1 turn)."
+  },
+  {
+   "id": "skill_1031:1",
+   "name": "Demon Song: Phantom Wave",
+   "desc": "Reduce target's accuracy - extra 5% dodge rate during target's attack (3 turns). \nReduce target's critical chance by 5% (3 turns)"
+  },
+  {
+   "id": "skill_1005:1",
+   "name": "Ultimate Dance",
+   "desc": "Must be in Extreme Mode. 15% chance to + CP Cost of target for 3 turns."
+  },
+  {
+   "id": "skill_1010:1",
+   "name": "Meridian Strengthen",
+   "desc": "Increases maximum CP by 2%. Recover CP by extra 3% per charge"
+  },
+  {
+   "id": "skill_1004:1",
+   "name": "Extreme Mode",
+   "desc": "Increases attack damage of all taijutsu by 5% (3 turns). User cannot be healed (3 turns)."
+  },
+  {
+   "id": "skill_1003:1",
+   "name": "Eight Extremities Strengthen",
+   "desc": "Increases agility by 1%. Increases maximum HP by 1%."
+  },
+  {
+   "id": "skill_1033:1",
+   "name": "Nature Power",
+   "desc": "1% chance to recover 1% HP & CP when using water and Earth skills"
+  },
+  {
+   "id": "skill_1035:1",
+   "name": "Secret Enraged Forest: Matsuri",
+   "desc": "Entwine target with explosion of giant branches of a tree."
+  },
+  {
+   "id": "skill_1037:1",
+   "name": "Secret Silhouette: Strangle",
+   "desc": "User and target get 'Stun' 3 Turns, Target reduce 1% HP each 3 turns\nIncrease Silhouette chance by 1%"
+  },
+  {
+   "id": "skill_1101:1",
+   "name": "Ultimate String",
+   "desc": "18% chance to inflict chaos everytime the user poison the enemy for 1 turn, recover 200 HP instantly."
+  },
+  {
+   "id": "skill_1027:1",
+   "name": "Snake Binding Technique",
+   "desc": "Use your advanced snake technique to make your target vulnerable (takes 5% extra damage and has their damage reduced by 5% for 1 turn) "
+  },
+  {
+   "id": "skill_1052:1",
+   "name": "Primal Evolution",
+   "desc": "Increase max HP by 5% of the user's max CP and recovers 2% CP every turn if CP is less than 50%."
+  },
+  {
+   "id": "skill_1024:1",
+   "name": "Orochi's Scales",
+   "desc": "Reduce damage taken by 1% and recover 1% HP when your current HP is below 50%."
+  },
+  {
+   "id": "skill_1039:1",
+   "name": "Explosive Lava",
+   "desc": "Increase fire-earth ninjutsu damage by 1%"
+  },
+  {
+   "id": "skill_1056:1",
+   "name": "Holocaust",
+   "desc": "Reduce the target's CP by 15% and inflict negative status 'Restriction' for 2 turns. If the target's CP turn to 0 after the attacks, the tar"
+  },
+  {
+   "id": "skill_1002:1",
+   "name": "Eight Extremities Fist",
+   "desc": "5% chance to reduce target's CP by 40%."
+  },
+  {
+   "id": "skill_1049:1",
+   "name": "Saint Blessing",
+   "desc": "Recover HP by 500 every turn (2 Turns)"
+  },
+  {
+   "id": "skill_1009:1",
+   "name": "Meridian Search",
+   "desc": "Increase critical chance by 1%. Increase critical damage by 1%."
+  },
+  {
+   "id": "skill_1006:1",
+   "name": "Dark Eye",
+   "desc": "Increase accuracy by 1%. Increase dodge chance by 1%"
+  },
+  {
+   "id": "skill_1107:1",
+   "name": "Metallic Control",
+   "desc": "If the user receives more than 1250 damage in a single turn, they have a 10% chance to gain 75% protection (Buff: Wolfram) for the next turn"
+  },
+  {
+   "id": "skill_1108:1",
+   "name": "Secret Iron Sand: Aegis Shield",
+   "desc": "Clear all debuffs. Reduce damage taken by 40% for 2 turns."
+  },
+  {
+   "id": "skill_1109:1",
+   "name": "Secret Iron Sand: Ferrous Barrage",
+   "desc": "Enemy's CP is reduced by 600 instantly, and the enemy become vulnerable, receiving 25% more damage and weaken it for the next 1 turn."
+  },
+  {
+   "id": "skill_1110:1",
+   "name": "Crystal Mastery",
+   "desc": "1% chance to resist all debuff."
+  },
+  {
+   "id": "skill_1111:1",
+   "name": "Secret: Crystal Summoner's Art",
+   "desc": "Reduce enemy HP and CP by 375."
+  },
+  {
+   "id": "skill_1112:1",
+   "name": "Secret: Crystal Rain Conjuration",
+   "desc": "All enemies inflicted by internal injury and bleeding for 2 turns. (15% amount bleeding)"
+  },
+  {
+   "id": "skill_1057:1",
+   "name": "Future Vision",
+   "desc": "35% chance to use skill without CP (Talent is not effected). For the first time the skill is used, has 15% chance to cut the cooldown in hal"
+  },
+  {
+   "id": "skill_1058:1",
+   "name": "Chakra Convergence",
+   "desc": "If future vision is activated (use skill without CP). Convert 10% of that skill's CP cost to increase damage of that turn."
+  },
+  {
+   "id": "skill_1059:1",
+   "name": "Time Manipulation",
+   "desc": "Instantly remove all buffs and debuffs from user also recover HP & CP by 10%. It can be used either in stun, restriction or chaos condition,"
+  },
+  {
+   "id": "skill_1060:1",
+   "name": "Chronos Seal",
+   "desc": "Put target's 1 random skill into cooldown for 4 turns. 62% chance to clear enemy buff."
+  },
+  {
+   "id": "skill_1061:1",
+   "name": "Tailed Beast absorption",
+   "desc": "Increase purify chance and max cp by 1%."
+  },
+  {
+   "id": "skill_1062:1",
+   "name": "Eternal Slumber",
+   "desc": "Use the power of the time illusions to put your target in a state of slumber, inflict debuff sleep for 1 turn. (This skill have high chance "
+  },
+  {
+   "id": "skill_1113:1",
+   "name": "Light Heart",
+   "desc": "1% chance to apply Internal Injury for 2 turns after dealing damage."
+  },
+  {
+   "id": "skill_1114:1",
+   "name": "Secret: Secret: Light of Courage",
+   "desc": "Increase accuracy and damage by 30% for 3 turns (Solar Might)."
+  },
+  {
+   "id": "skill_1115:1",
+   "name": "Secret: Ray of Light",
+   "desc": "Deal damage to one enemy, this skill can be used frequently. (This skill is high accurate)."
+  },
+  {
+   "id": "skill_1116:1",
+   "name": "Dark Heart",
+   "desc": "1% chance to apply disable enemy weapon effect for 2 turns upon damaging the enemy."
+  },
+  {
+   "id": "skill_1117:1",
+   "name": "Secret: Oblivion Surge",
+   "desc": "Gain immunity to bleeding effect for 1 turn."
+  },
+  {
+   "id": "skill_1118:1",
+   "name": "Secret: Dark Phantom Assasinate",
+   "desc": "Inflict 'Blind' to target by 10% for 1 turn."
+  },
+  {
+   "id": "skill_1119:1",
+   "name": "Knowledge of the Age",
+   "desc": "For every 900 max HP, increase agility by 1."
+  },
+  {
+   "id": "skill_1120:1",
+   "name": "Essence of Time",
+   "desc": "For every 17 Agility points, increase all attack damage by 1%."
+  },
+  {
+   "id": "skill_1121:1",
+   "name": "Garden of Wisdom",
+   "desc": "Increase all active buff duration by 1 turn."
+  },
+  {
+   "id": "skill_1122:1",
+   "name": "Future Sentence",
+   "desc": "Stores all damage dealt to the enemy for 1 turn. After the duration ends, the total stored damage is applied as an effect. This damage ignor"
+  },
+  {
+   "id": "skill_1123:1",
+   "name": "Heaven Judgement",
+   "desc": "Inflicts Chaos on all enemies, preventing them from moving for 1 turn."
+  },
+  {
+   "id": "skill_1124:1",
+   "name": "Holy Pillar",
+   "desc": "Reduces the enemy's CP by 20% and inflicts Internal Injury for 1 turn."
+  }
+ ],
+ "mission": [
+  {
+   "id": "msn_1",
+   "name": "Hardworking Ninja",
+   "desc": "Shin is the tutor of Academy. He probably can show you some moves if he sees potential."
+  },
+  {
+   "id": "msn_2",
+   "name": "Blacksmith's Request",
+   "desc": "Retrieve Kenta's precious weapon that was stolen by Ninja Bandits."
+  },
+  {
+   "id": "msn_3",
+   "name": "Confidential Document",
+   "desc": "Deliver the document to the destination. Beware of assassins."
+  },
+  {
+   "id": "msn_4",
+   "name": "Weaver's Request",
+   "desc": "Retrieve Mai's Golden Silk taken by Female Ninja Bandits."
+  },
+  {
+   "id": "msn_5",
+   "name": "Conflicts with the Samurai",
+   "desc": "Ninja and samurai have been rivals for a long time. Recently, the confrontation has meet its climax!"
+  },
+  {
+   "id": "msn_6",
+   "name": "Michi's Request",
+   "desc": "Deliver Michi's medical supplies to the neighboring town."
+  },
+  {
+   "id": "msn_7",
+   "name": "Yuna's Request",
+   "desc": "Deliver some Sweet Dangos."
+  },
+  {
+   "id": "msn_8",
+   "name": "Find the Antidote",
+   "desc": "Defeat the enemies and get the antidote from them."
+  },
+  {
+   "id": "msn_9",
+   "name": "Grandmother's Gift",
+   "desc": "Help Aiko's grandmother buy a gift for her."
+  },
+  {
+   "id": "msn_10",
+   "name": "Fake Worshippers",
+   "desc": "Save the White Monk's temple from the Wandering Monks."
+  },
+  {
+   "id": "msn_11",
+   "name": "Attack from Ninja Pirates",
+   "desc": "Protect the Merchant Ships"
+  },
+  {
+   "id": "msn_12",
+   "name": "Kusuma's Request",
+   "desc": "Kusuma is extorted by hooligans. He wants you to defeat them."
+  },
+  {
+   "id": "msn_13",
+   "name": "Kage's Son",
+   "desc": "Save Norobi from the kidnappers."
+  },
+  {
+   "id": "msn_14",
+   "name": "It's the Samurai Again",
+   "desc": "Oldest Ninja rivals, the samurais are disturbing our villagers again!"
+  },
+  {
+   "id": "msn_15",
+   "name": "Assassinate the Ninja Spy Leader",
+   "desc": "Assassinate the Ninja Spy Leader who wants to attack our village."
+  },
+  {
+   "id": "msn_16",
+   "name": "Undead Marionette",
+   "desc": "Three undead Marionette have appeared in the street! Hokage wants you to eliminate them... wait, why are the Marionette there?"
+  },
+  {
+   "id": "msn_17",
+   "name": "Kenta's Favor",
+   "desc": "Kenta wants you to get him a special white stone. The function of the stone is still a secret."
+  },
+  {
+   "id": "msn_18",
+   "name": "Trouble from Hooligans",
+   "desc": "Yuna's restaurant is disturbed by hooligans. Help her to expel the villians."
+  },
+  {
+   "id": "msn_19",
+   "name": "Clear Main Artery",
+   "desc": "The ninja thieves are blocking the main artery. Cast them away."
+  },
+  {
+   "id": "msn_20",
+   "name": "Troublesome Water Ninja",
+   "desc": "The young Water Ninja always disturb the ships on the port. Fight against them!"
+  },
+  {
+   "id": "msn_21",
+   "name": "Where are the Hooligans?",
+   "desc": "Shin found the hiding place of the hooligans. Help him catch the bad guys!"
+  },
+  {
+   "id": "msn_22",
+   "name": "Night Rebellion",
+   "desc": "In the world of ninja, night is not for rest, but fights!"
+  },
+  {
+   "id": "msn_23",
+   "name": "Canine Tooth Collection",
+   "desc": "Help Blacksmith Kenta collect canine tooth from beasts in the forest."
+  },
+  {
+   "id": "msn_24",
+   "name": "Phantom Ninja",
+   "desc": "Pursuit with the Phantom Ninja."
+  },
+  {
+   "id": "msn_25",
+   "name": "War with Samurai",
+   "desc": "The samurai has declared war on us."
+  },
+  {
+   "id": "msn_26",
+   "name": "The Ninja Assassinates",
+   "desc": "Assassination problem is serious. Look for the leader."
+  },
+  {
+   "id": "msn_27",
+   "name": "Zuka's Request",
+   "desc": "Zuka, the bloodline user from the Snow Village needs your help!"
+  },
+  {
+   "id": "msn_28",
+   "name": "Toxic Crisis",
+   "desc": "Toxic ninja are planning to hurt the villagers!"
+  },
+  {
+   "id": "msn_29",
+   "name": "Medicine Research",
+   "desc": "Michi is requesting for a sample of Wind Village's new medicine."
+  },
+  {
+   "id": "msn_30",
+   "name": "Crazy Marionette",
+   "desc": "Marionettes appear in the village again! It must be Ken's great job!"
+  },
+  {
+   "id": "msn_31",
+   "name": "The Secret Package from Yuna",
+   "desc": "Yuna has a secret package for Mizukage... what could that be?"
+  },
+  {
+   "id": "msn_32",
+   "name": "Help the Snow Village",
+   "desc": "Yuna has a secret package for Mizukage... what could that be?"
+  },
+  {
+   "id": "msn_33",
+   "name": "The Skeletons",
+   "desc": "It's time to clean up mess for Ken again!"
+  },
+  {
+   "id": "msn_34",
+   "name": "Escaped Prisoner - Hanjiro",
+   "desc": "Catch the escaped Hanjiro."
+  },
+  {
+   "id": "msn_35",
+   "name": "Escort Kaiza",
+   "desc": "Kaiza needs a ninja to escort him to the Village of Water."
+  },
+  {
+   "id": "msn_36",
+   "name": "Wind Village Defend",
+   "desc": "Wind village is under attack! However, Kazekage is having a meeting in Lightning Village."
+  },
+  {
+   "id": "msn_37",
+   "name": "Urgent Request from Michi",
+   "desc": "Deliver Michi's medicines to the injured black ops."
+  },
+  {
+   "id": "msn_38",
+   "name": "Violent Hooligans",
+   "desc": "Violent hooligans are destroying the village! Please stop them."
+  },
+  {
+   "id": "msn_39",
+   "name": "Merchant Assassination",
+   "desc": "Capture the unsuccessful assassin who was ordered to assassinate Kaiza"
+  },
+  {
+   "id": "msn_40",
+   "name": "Mountain Bandits",
+   "desc": "An Intel reports that a group of mountain bandits harass passerby."
+  },
+  {
+   "id": "msn_41",
+   "name": "Concern of Norobi",
+   "desc": "As the son of Hokage, Norobi's life is full of 'surprises'!"
+  },
+  {
+   "id": "msn_42",
+   "name": "Guard the land of Hisao !",
+   "desc": "As the son of Hokage, Norobi's life is full of 'surprises'!"
+  },
+  {
+   "id": "msn_43",
+   "name": "The Antique Vase",
+   "desc": "Villains are going to break into Kaiza's Mansion to steal an invaluable antique vase!"
+  },
+  {
+   "id": "msn_44",
+   "name": "The Fire-Thunder Alliance",
+   "desc": "Eliminate the Mountain Bandits who are active at the boundary between the Village of Fire & Thunder."
+  },
+  {
+   "id": "msn_45",
+   "name": "The Mysterious Mist",
+   "desc": "Strange mist in the forest... what is going on?"
+  },
+  {
+   "id": "msn_46",
+   "name": "Blacksmith's Trouble",
+   "desc": "Help Kenta drive battle dogs away from his place"
+  },
+  {
+   "id": "msn_47",
+   "name": "Assassin's Plot",
+   "desc": "Catch the assassins before they can mess up the village!"
+  },
+  {
+   "id": "msn_48",
+   "name": "The Criminal Gathering",
+   "desc": "Find out the criminals' plan!"
+  },
+  {
+   "id": "msn_49",
+   "name": "Kinjutsu: Marionette Control",
+   "desc": "The Scroll of Kinjutsu is stolen from Ken!"
+  },
+  {
+   "id": "msn_50",
+   "name": "Fierce Cats Gone Wild",
+   "desc": "There are too many of them!"
+  },
+  {
+   "id": "msn_51",
+   "name": "Hunt the Rebel",
+   "desc": "Disunite the rebels before they could do anything."
+  },
+  {
+   "id": "msn_52",
+   "name": "The Dessert Ronins",
+   "desc": "A group of ronins are messing around in the dessert!"
+  },
+  {
+   "id": "msn_53",
+   "name": "The Soil Intruders",
+   "desc": "Intel reports existence of intruders!"
+  },
+  {
+   "id": "msn_54",
+   "name": "Fight back for the mining field!",
+   "desc": "The mining field is occupied, go and get it back!"
+  },
+  {
+   "id": "msn_55",
+   "name": "Save the temple!",
+   "desc": "A group of evil monks have occupied a temple, you have to save the temple!"
+  },
+  {
+   "id": "msn_56",
+   "name": "Return the valuables",
+   "desc": "Return the wrong delivery"
+  },
+  {
+   "id": "msn_58",
+   "name": "Mystery Shadow",
+   "desc": "There are many Soil Ninja working on something in the forest, go and investigate them!  "
+  },
+  {
+   "id": "msn_59",
+   "name": "The Legendary Weapon",
+   "desc": "Kaiza heard a rumor about the legendary weapon, he is asking you to come with him. Is this a trap?"
+  },
+  {
+   "id": "msn_60",
+   "name": "The Bandit All Stars",
+   "desc": "There is a rumor about the bandit gathering, is this some kind of worst plan?"
+  },
+  {
+   "id": "msn_101",
+   "name": "Moyai Island",
+   "desc": "Find the Hidden Treasure in Moyai Island!"
+  },
+  {
+   "id": "msn_102",
+   "name": "Loot Gathering 1",
+   "desc": "Gather All the Gold!"
+  },
+  {
+   "id": "msn_103",
+   "name": "Loot Gathering 2",
+   "desc": "Gather All the Gold!"
+  },
+  {
+   "id": "msn_104",
+   "name": "Loot Gathering 3",
+   "desc": "Gather All the Gold!"
+  },
+  {
+   "id": "msn_105",
+   "name": "Forest Campers 1",
+   "desc": "Experienced Assassin Who Lurking in the Forest!"
+  },
+  {
+   "id": "msn_106",
+   "name": "Forest Campers 2",
+   "desc": "Experienced Assassin Who Lurking in the Forest!"
+  },
+  {
+   "id": "msn_107",
+   "name": "Forest Campers 3",
+   "desc": "Experienced Assassin Who Lurking in the Forest!"
+  },
+  {
+   "id": "msn_108",
+   "name": "Twins Unicorn",
+   "desc": "Go to challenge the Patron Saint of the forest"
+  },
+  {
+   "id": "msn_109",
+   "name": "Sage Power Seal",
+   "desc": "Unseal the scroll and obtain SS."
+  },
+  {
+   "id": "msn_110",
+   "name": "Balance Control",
+   "desc": "Make the counter balance to earn SS."
+  },
+  {
+   "id": "msn_111",
+   "name": "Sage Sealed Boxes",
+   "desc": "Unseal the boxes seal to get more SS."
+  },
+  {
+   "id": "msn_112",
+   "name": "Grade S - Stage 1",
+   "desc": "Story intro: master and genin pre-fight, master need to know those genin ability."
+  },
+  {
+   "id": "msn_113",
+   "name": "Grade S - Stage 2",
+   "desc": "Story intro: master leads genins for mission."
+  },
+  {
+   "id": "msn_114",
+   "name": "Grade S - Stage 3",
+   "desc": "Story intro: run around and look for the missing genin."
+  },
+  {
+   "id": "msn_115",
+   "name": "Grade S - Stage 4",
+   "desc": "Story intro: Little Mang want to be strong, He went to train by himself, but got caught by rebels."
+  },
+  {
+   "id": "msn_116",
+   "name": "Grade S - Stage 5",
+   "desc": "Story intro: get into enemy cave and get back the Antidote."
+  },
+  {
+   "id": "msn_117",
+   "name": "Forest Guardians",
+   "desc": "Strong beings inhabit this forest, be cautious."
+  },
+  {
+   "id": "stage2_1",
+   "name": "Stage 2 Battle 1",
+   "desc": "Stage 2 Battle 1"
+  },
+  {
+   "id": "stage2_2",
+   "name": "Stage 2 Battle 2",
+   "desc": "Stage 2 Battle 2"
+  },
+  {
+   "id": "stage3",
+   "name": "Stage 3",
+   "desc": "Stage 3"
+  },
+  {
+   "id": "stage4",
+   "name": "Stage 4",
+   "desc": "Stage 4"
+  },
+  {
+   "id": "stage5",
+   "name": "Stage 5",
+   "desc": "Stage 5"
+  },
+  {
+   "id": "jounin_stage2_1",
+   "name": "Stage 2",
+   "desc": "Stage 2"
+  },
+  {
+   "id": "temen_berantem",
+   "name": "Challenge Friend",
+   "desc": "Challenge Friend"
+  }
+ ],
+ "animation": [
+  {
+   "id": "ani_1",
+   "name": "Dodge",
+   "desc": ""
+  },
+  {
+   "id": "ani_2",
+   "name": "Dodge Snowman",
+   "desc": ""
+  },
+  {
+   "id": "ani_3",
+   "name": "Dead",
+   "desc": ""
+  },
+  {
+   "id": "ani_4",
+   "name": "Halloween Dead",
+   "desc": ""
+  },
+  {
+   "id": "ani_5",
+   "name": "Standby",
+   "desc": ""
+  },
+  {
+   "id": "ani_6",
+   "name": "Halloween Standby",
+   "desc": ""
+  },
+  {
+   "id": "ani_7",
+   "name": "Win",
+   "desc": ""
+  },
+  {
+   "id": "ani_8",
+   "name": "Firework",
+   "desc": ""
+  },
+  {
+   "id": "ani_9",
+   "name": "Charge",
+   "desc": ""
+  },
+  {
+   "id": "ani_10",
+   "name": "Hit",
+   "desc": ""
+  },
+  {
+   "id": "ani_11",
+   "name": "Run",
+   "desc": ""
+  },
+  {
+   "id": "ani_12",
+   "name": "Standby Rebel",
+   "desc": ""
+  },
+  {
+   "id": "ani_13",
+   "name": "Dodge Bat",
+   "desc": ""
+  },
+  {
+   "id": "ani_14",
+   "name": "Standby Mekkorvath",
+   "desc": ""
+  },
+  {
+   "id": "ani_15",
+   "name": "Standby Dual",
+   "desc": ""
+  }
+ ],
+ "gamedata_other": [
+  {
+   "name": "Kinkaku & Ginkaku",
+   "section": "eudemon"
+  },
+  {
+   "name": "Ocean Queen",
+   "section": "eudemon"
+  },
+  {
+   "name": "Taowu & Taotie",
+   "section": "eudemon"
+  },
+  {
+   "name": "Deadly Performance",
+   "section": "talent_info"
+  },
+  {
+   "name": "Orochi's Rage",
+   "section": "talent_info"
+  },
+  {
+   "name": "Soul Marionette",
+   "section": "talent_info"
+  },
+  {
+   "name": "Saint Power",
+   "section": "talent_info"
+  },
+  {
+   "name": "Insect Symbiosis",
+   "section": "talent_info"
+  },
+  {
+   "name": "Demon Sound",
+   "section": "talent_info"
+  },
+  {
+   "name": "Enraged Forest",
+   "section": "talent_info"
+  },
+  {
+   "name": "Hidden Silhouette",
+   "section": "talent_info"
+  },
+  {
+   "name": "Icy Crystal",
+   "section": "talent_info"
+  },
+  {
+   "name": "Iron Sand",
+   "section": "talent_info"
+  },
+  {
+   "name": "Crystal Manifestation",
+   "section": "talent_info"
+  },
+  {
+   "name": "Eye of Creation",
+   "section": "talent_info"
+  },
+  {
+   "name": "Light Matter",
+   "section": "talent_info"
+  },
+  {
+   "name": "Dark Matter",
+   "section": "talent_info"
+  },
+  {
+   "name": "Knowledge of Time",
+   "section": "talent_info"
+  },
+  {
+   "name": "Performance of a Hundred Puppets",
+   "section": "talent_description"
+  },
+  {
+   "name": "Dark Phantom Assasinate",
+   "section": "talent_description"
+  },
+  {
+   "name": "Fast Forward",
+   "section": "talent_description"
+  },
+  {
+   "name": "Strengthen",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Protection",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Attention",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Energize",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "CP Shield",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Excitation",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Fire Wall",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Flexible",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Lightning Armor",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Peace",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Rapid Cooldown",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Purify",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Rage",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Serene Mind",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Recover HP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Recover CP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Regeneration",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Stealth",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Titan Mode",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Lava Shield",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Inquisitor",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Overwhelm",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Damage Absorb to HP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Damage Absorb to CP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Accuracy",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Catalytic",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Debuff Resist",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Ocean Armor",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Kira Kuin",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Alter Reality",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Self Love",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Meditation",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Overload",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "CP Guard",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Wolfram",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Shield of Senju",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Kurama Cloak",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Preservtion",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Reflective Strike",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Aqua Regia",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Burn",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Pet Burn",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Flaming",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Blaze",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Poison",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Covid",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Bleeding",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Stun",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Blind",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Restriction",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Sleep",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Chaos",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Disoriented",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Numb",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Disperse",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Reduce Max HP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Reduce Current HP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Reduce Max CP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Reduce Current CP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Chill",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Frostbite",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Green Javelin",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Conduction",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Add Cooldown",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Oblivion",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Dismantle",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Muddy",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Embrace",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Weaken",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Drain Max HP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Drain Current HP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Drain Max CP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Drain Current CP",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Slow",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Dark Curse",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Internal Injury",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Meridian Seal",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Capture",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Kekkai",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Fear",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Prison",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Fire Faint",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Water Faint",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Earth Faint",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Wind Faint",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Expose Defense",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Increase CP Cost",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Transform",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Theft",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Barrier",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Anesthesia",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Frozen",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Petrify",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Darkness",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Distract",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Calm",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Lock",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Suffocate",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Disable Weapon Effect",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Buff Negate",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Skip Turn",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Oil",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Snake Mark",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Teases",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Vulnerable ",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Confinement",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Demonic Curse",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Cosmic Flames",
+   "section": "encyclopedia"
+  },
+  {
+   "name": "Classic NPC",
+   "section": "recruit"
+  },
+  {
+   "name": "Extreme NPC",
+   "section": "recruit"
+  },
+  {
+   "name": "Tea House",
+   "section": "crew"
+  },
+  {
+   "name": "Training Centre",
+   "section": "crew"
+  },
+  {
+   "name": "Bath House",
+   "section": "crew"
+  },
+  {
+   "name": "Kushi Dango",
+   "section": "crew"
+  },
+  {
+   "name": "Heart Knight",
+   "section": "valentine2025"
+  },
+  {
+   "name": "Vermillion Bird",
+   "section": "easter2025"
+  },
+  {
+   "name": "Kinjutsu: Kirin Dash",
+   "section": "easter2025"
+  },
+  {
+   "name": "Kinjutsu: Twin Kirin Dash",
+   "section": "easter2025"
+  },
+  {
+   "name": "Adventurer Starter Kit",
+   "section": "shangri-la"
+  },
+  {
+   "name": "Vorpal Legacy",
+   "section": "shangri-la"
+  },
+  {
+   "name": "Bilac Mastercraft",
+   "section": "shangri-la"
+  },
+  {
+   "name": "Crystalline Dominion",
+   "section": "shangri-la"
+  },
+  {
+   "name": "Lord of the Underworld - Hades",
+   "section": "confrontingdeath2025"
+  },
+  {
+   "name": "Erebos Beam",
+   "section": "confrontingdeath2025"
+  },
+  {
+   "name": "Advance Erebos Beam",
+   "section": "confrontingdeath2025"
+  },
+  {
+   "name": "Thanksgiving Package",
+   "section": "thanksgiving2025"
+  },
+  {
+   "name": "Ruby Applewood",
+   "section": "divinetree"
+  },
+  {
+   "name": "Heartberry Evergreen",
+   "section": "divinetree"
+  },
+  {
+   "name": "Moonshade Blossom",
+   "section": "divinetree"
+  },
+  {
+   "name": "Rosethorn Sentinel",
+   "section": "divinetree"
+  },
+  {
+   "name": "Nightpine Berrycrest",
+   "section": "divinetree"
+  },
+  {
+   "name": "Twilight Bloomspire",
+   "section": "divinetree"
+  },
+  {
+   "name": "XP & Gold 0%",
+   "section": "divinetree"
+  },
+  {
+   "name": "XP & Gold 2%",
+   "section": "divinetree"
+  },
+  {
+   "name": "XP & Gold 5%",
+   "section": "divinetree"
+  },
+  {
+   "name": "Phantom Kyunoki",
+   "section": "phantomkyunoki2026"
+  },
+  {
+   "name": "Valentine Package",
+   "section": "valentine2026"
+  },
+  {
+   "name": "Turtle Warrior",
+   "section": "anniv2026"
+  },
+  {
+   "name": "Ramadhan Package",
+   "section": "ramadhan2026"
+  }
+ ]
+}

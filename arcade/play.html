@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shinobi Legacy</title>
+<link rel="icon" type="image/png" href="/arcade/logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a1f">
+<style>
+  :root {
+    --night-0: #05040f;
+    --night-1: #0b0a1f;
+    --night-2: #16123a;
+    --violet: #3b2a6b;
+    --gold: #f3c35a;
+    --gold-hi: #ffe7a6;
+    --gold-lo: #b9801f;
+    --crimson: #c0392b;
+    --crimson-hi: #ff6b5b;
+    --glass: rgba(18, 15, 44, .58);
+    --glass-line: rgba(243, 195, 90, .28);
+    --text: #f4f1ff;
+    --muted: #a9a3c9;
+    --field: rgba(8, 7, 24, .62);
+    --field-line: rgba(255, 255, 255, .12);
+    --ok: #6fd3a0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--night-0); color: var(--text); overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; color: inherit; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; }
+  #stage ruffle-player { width: 100%; height: 100%; }
+
+  /* ---------- cover ---------- */
+  #cover {
+    position: fixed; inset: 0; z-index: 20; overflow-y: auto; overflow-x: hidden;
+    display: flex; align-items: center; justify-content: center; padding: 28px 16px;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 10%, rgba(91, 61, 170, .35), transparent 70%),
+      linear-gradient(180deg, rgba(11, 10, 31, .70) 0%, rgba(22, 18, 58, .78) 45%, rgba(5, 4, 15, .96) 100%),
+      url("/arcade/bg.png") center / cover no-repeat,
+      var(--night-1);
+    transition: opacity .5s ease, visibility .5s ease;
+  }
+  #cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  #cover::before {
+    /* moon glow */
+    content: ""; position: fixed; width: 520px; height: 520px; left: 50%; top: -220px; transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(243, 195, 90, .22), rgba(243, 195, 90, 0) 65%);
+    pointer-events: none; animation: breathe 7s ease-in-out infinite;
+  }
+  #cover::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 0 35%, rgba(3, 2, 10, .7) 100%);
+  }
+  @keyframes breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+
+  #petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal {
+    position: absolute; top: -40px; width: 14px; height: 10px; border-radius: 80% 0 80% 0;
+    background: linear-gradient(135deg, #ffd1dc, #e98aa4 60%, #b9516f);
+    opacity: .0; filter: drop-shadow(0 0 4px rgba(255, 160, 190, .35));
+    animation: fall linear infinite;
+  }
+  .petal.gold { background: linear-gradient(135deg, var(--gold-hi), var(--gold) 60%, var(--gold-lo)); filter: drop-shadow(0 0 6px rgba(243, 195, 90, .55)); }
+  @keyframes fall {
+    0%   { transform: translate3d(0, -40px, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: .85; }
+    90%  { opacity: .7; }
+    100% { transform: translate3d(var(--drift, 80px), 110vh, 0) rotate(var(--spin, 540deg)); opacity: 0; }
+  }
+
+  .shell { position: relative; z-index: 1; width: min(440px, 100%); margin: auto; }
+  .logo {
+    display: block; width: min(360px, 82%); height: auto; margin: 0 auto -18px; position: relative; z-index: 2;
+    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, .7)) drop-shadow(0 0 22px rgba(243, 195, 90, .18));
+  }
+  .card {
+    position: relative; padding: 34px 30px 24px;
+    background: var(--glass);
+    border: 1px solid var(--glass-line); border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(0, 0, 0, .25);
+    -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+    animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .card::before {
+    /* gold hairline glow on the top edge */
+    content: ""; position: absolute; left: 12%; right: 12%; top: -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    box-shadow: 0 0 14px rgba(243, 195, 90, .8);
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+
+  .tagline { margin: 0 0 18px; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+  .tabs {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 20px;
+    padding: 4px; border-radius: 12px; background: rgba(5, 4, 15, .55); border: 1px solid var(--field-line);
+  }
+  .tab {
+    position: relative; z-index: 1; padding: 10px 0; border: 0; background: none; cursor: pointer;
+    font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    transition: color .2s ease;
+  }
+  .tab[aria-selected="true"] { color: #241606; }
+  .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 9px; }
+  .tab-ink {
+    position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 9px;
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, #dc9a32);
+    box-shadow: 0 4px 16px rgba(243, 195, 90, .35);
+    transition: transform .3s cubic-bezier(.3, .9, .3, 1);
+  }
+  .tabs[data-active="register"] .tab-ink { transform: translateX(100%); }
+
+  form { display: none; }
+  form.active { display: block; animation: fade .3s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; margin: 0 0 6px 2px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #cfc8ef; }
+  .control { position: relative; }
+  .control input {
+    width: 100%; padding: 12px 14px; border-radius: 11px; outline: none;
+    background: var(--field); border: 1px solid var(--field-line); color: var(--text); font-size: 15px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .control input::placeholder { color: #6f6a92; }
+  .control input:focus { border-color: rgba(243, 195, 90, .75); box-shadow: 0 0 0 3px rgba(243, 195, 90, .16); background: rgba(10, 9, 30, .8); }
+  .control input[aria-invalid="true"] { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(192, 57, 43, .18); }
+  .control input.has-toggle { padding-right: 64px; }
+  .reveal {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    padding: 6px 9px; border: 0; border-radius: 8px; cursor: pointer; background: transparent;
+    font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .reveal:hover, .reveal:focus-visible { color: var(--gold); outline: none; background: rgba(243, 195, 90, .08); }
+  .err { min-height: 0; margin: 6px 2px 0; font-size: 12.5px; color: var(--crimson-hi); display: none; }
+  .err.show { display: block; animation: fade .2s ease both; }
+  .hintline { margin: 6px 2px 0; font-size: 12px; color: #7f79a3; }
+
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 16px; }
+  .check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #cfc8ef; cursor: pointer; user-select: none; }
+  .check input { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+
+  .alert {
+    display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45;
+    background: rgba(192, 57, 43, .14); border: 1px solid rgba(192, 57, 43, .55); color: #ffc9c2;
+  }
+  .alert.show { display: block; animation: shake .35s ease both; }
+  .alert.ok { background: rgba(111, 211, 160, .12); border-color: rgba(111, 211, 160, .5); color: #c8f3dc; animation: fade .3s ease both; }
+  @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  .primary {
+    position: relative; overflow: hidden; width: 100%; padding: 14px 18px; cursor: pointer;
+    font-weight: 800; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: #241606;
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, #d8902a);
+    border: 1px solid #ffe7a6; border-radius: 12px;
+    box-shadow: 0 6px 0 #7a4c10, 0 14px 30px rgba(243, 195, 90, .25);
+    transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  }
+  .primary::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+    animation: sheen 3.6s ease-in-out infinite;
+  }
+  @keyframes sheen { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .primary:hover { filter: brightness(1.06); }
+  .primary:active { transform: translateY(4px); box-shadow: 0 2px 0 #7a4c10, 0 8px 18px rgba(243, 195, 90, .2); }
+  .primary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .primary[disabled] { cursor: wait; filter: saturate(.6) brightness(.9); }
+  .primary .spin {
+    display: none; width: 16px; height: 16px; margin-right: 10px; vertical-align: -3px; border-radius: 50%;
+    border: 2px solid rgba(36, 22, 6, .3); border-top-color: #241606; animation: spin .8s linear infinite;
+  }
+  .primary[disabled] .spin { display: inline-block; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 18px 0 12px; color: #6f6a92; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .14), transparent); }
+  .ghost {
+    width: 100%; padding: 11px 16px; cursor: pointer; border-radius: 12px;
+    background: rgba(255, 255, 255, .03); border: 1px solid rgba(243, 195, 90, .35); color: var(--gold);
+    font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .ghost:hover, .ghost:focus-visible { background: rgba(243, 195, 90, .08); border-color: var(--gold); outline: none; }
+  .switch { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+  .link { border: 0; background: none; padding: 0; cursor: pointer; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(243, 195, 90, .4); }
+  .link:hover { text-decoration-color: var(--gold); }
+  .foot { margin: 16px 0 0; text-align: center; font-size: 11px; color: #6a6590; letter-spacing: .06em; }
+  .foot span { color: var(--crimson-hi); }
+
+  /* ---------- loading ---------- */
+  #loading {
+    position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; padding: 16px; text-align: center;
+    background: radial-gradient(ellipse at 50% 40%, var(--night-2), var(--night-0) 70%);
+    transition: opacity .4s ease, visibility .4s ease;
+  }
+  #loading.hidden { opacity: 0; visibility: hidden; }
+  #loading img { width: min(260px, 60vw); height: auto; filter: drop-shadow(0 0 24px rgba(243, 195, 90, .2)); animation: breathe 3s ease-in-out infinite; }
+  .spinner { width: 46px; height: 46px; border-radius: 50%; border: 3px solid rgba(243, 195, 90, .16); border-top-color: var(--gold); border-right-color: var(--crimson); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #loading .t { font-weight: 700; font-size: 13px; letter-spacing: .24em; color: var(--gold); text-transform: uppercase; }
+  #loading .s { font-size: 12.5px; color: var(--muted); }
+
+  #error {
+    position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center;
+    background: rgba(5, 4, 15, .94); padding: 16px;
+  }
+  #error.show { display: flex; }
+  #error .box { max-width: 560px; padding: 26px; border: 1px solid rgba(192, 57, 43, .6); border-radius: 16px; background: linear-gradient(180deg, #1b1030, #120b20); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+  #error h2 { margin: 0 0 10px; color: var(--crimson-hi); font-size: 20px; }
+  #error p { color: #dcd6f0; font-size: 13.5px; line-height: 1.6; }
+  #error code { color: var(--gold); word-break: break-all; font-size: 12px; }
+
+  /* ---------- in-game chrome ---------- */
+  #chrome { position: fixed; top: 10px; right: 10px; z-index: 12; display: flex; gap: 6px; opacity: .22; transition: opacity .2s ease; }
+  #chrome:hover { opacity: .95; }
+  #chrome button {
+    width: 34px; height: 34px; border-radius: 9px; cursor: pointer;
+    color: #efeaff; background: rgba(11, 10, 31, .78); border: 1px solid rgba(243, 195, 90, .25);
+    font-size: 16px; line-height: 1; display: grid; place-items: center;
+  }
+  #chrome button:hover { border-color: var(--gold); color: var(--gold); }
+  #toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(16px);
+    z-index: 25; max-width: min(560px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 14px;
+    font-size: 13px; line-height: 1.45; text-align: center; color: var(--text);
+    background: rgba(16, 13, 40, .92); border: 1px solid var(--glass-line);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .55), 0 0 20px rgba(243, 195, 90, .12);
+    opacity: 0; visibility: hidden; transition: all .3s ease; pointer-events: none;
+  }
+  #toast b { color: var(--gold); }
+  #toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 480px) {
+    .card { padding: 30px 18px 20px; border-radius: 18px; }
+    .logo { margin-bottom: -12px; }
+  }
+  @media (max-height: 700px) { .tagline { display: none; } .logo { width: min(280px, 70%); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    #petals { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="cover">
+  <div id="petals" aria-hidden="true"></div>
+  <main class="shell">
+    <img class="logo" src="/arcade/logo.png" alt="Shinobi Legacy">
+    <section class="card" aria-label="Sign in">
+      <p class="tagline">Train your ninja, master powerful jutsu and forge your own legend.</p>
+
+      <div class="tabs" role="tablist" data-active="login">
+        <span class="tab-ink" aria-hidden="true"></span>
+        <button class="tab" role="tab" id="tab-login" aria-controls="loginForm" aria-selected="true" data-tab="login">Login</button>
+        <button class="tab" role="tab" id="tab-register" aria-controls="registerForm" aria-selected="false" data-tab="register" tabindex="-1">Register</button>
+      </div>
+
+      <!-- Login -->
+      <form id="loginForm" class="active" role="tabpanel" aria-labelledby="tab-login" novalidate autocomplete="on">
+        <div class="alert" role="alert"></div>
+        <div class="field">
+          <label for="li-user">Username</label>
+          <div class="control"><input id="li-user" name="username" autocomplete="username" placeholder="Your ninja name" spellcheck="false" autocapitalize="off" maxlength="255"></div>
+          <p class="err" data-for="username"></p>
+        </div>
+        <div class="field">
+          <label for="li-pass">Password</label>
+          <div class="control">
+            <input id="li-pass" name="password" type="password" class="has-toggle" autocomplete="current-password" placeholder="••••••••" maxlength="255">
+            <button type="button" class="reveal" aria-label="Show password">Show</button>
+          </div>
+          <p class="err" data-for="password"></p>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="remember" checked> Remember me on this device</label>
+        </div>
+        <button class="primary" type="submit"><span class="spin"></span><span class="label">Enter the village</span></button>
+        <div class="divider">or</div>
+        <button class="ghost" type="button" id="skipBtn">Play without signing in</button>
+        <p class="switch">New to the village? <button type="button" class="link" data-goto="register">Create an account</button></p>
+      </form>
+
+      <!-- Register -->
+      <form id="registerForm" role="tabpanel" aria-labelledby="tab-register" novalidate autocomplete="on">
+        <div class="alert" role="alert"></div>
+        <div class="field">
+          <label for="re-user">Username</label>
+          <div class="control"><input id="re-user" name="username" autocomplete="username" placeholder="Choose a ninja name" spellcheck="false" autocapitalize="off" maxlength="255"></div>
+          <p class="err" data-for="username"></p>
+        </div>
+        <div class="field">
+          <label for="re-mail">Email</label>
+          <div class="control"><input id="re-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" spellcheck="false" autocapitalize="off" maxlength="255"></div>
+          <p class="err" data-for="email"></p>
+        </div>
+        <div class="field">
+          <label for="re-pass">Password</label>
+          <div class="control">
+            <input id="re-pass" name="password" type="password" class="has-toggle" autocomplete="new-password" placeholder="At least 6 symbols" maxlength="255">
+            <button type="button" class="reveal" aria-label="Show password">Show</button>
+          </div>
+          <p class="err" data-for="password"></p>
+        </div>
+        <div class="field">
+          <label for="re-pass2">Repeat password</label>
+          <div class="control">
+            <input id="re-pass2" name="password_confirmation" type="password" class="has-toggle" autocomplete="new-password" placeholder="Type it again" maxlength="255">
+            <button type="button" class="reveal" aria-label="Show password">Show</button>
+          </div>
+          <p class="err" data-for="password_confirmation"></p>
+        </div>
+        <button class="primary" type="submit"><span class="spin"></span><span class="label">Create account</span></button>
+        <p class="switch">Already a ninja? <button type="button" class="link" data-goto="login">Log in</button></p>
+      </form>
+
+      <p class="foot">Shinobi Legacy &middot; Night &amp; Gold <span>&#10022;</span> local edition</p>
+    </section>
+  </main>
+</div>
+
+<div id="loading" class="hidden">
+  <img src="/arcade/logo.png" alt="">
+  <div class="spinner"></div>
+  <div class="t">Loading Shinobi Legacy</div>
+  <div class="s" id="loadStatus">Preparing the game player…</div>
+</div>
+
+<div id="error">
+  <div class="box">
+    <h2>The game could not start</h2>
+    <p id="errorText">Make sure the local server is running.</p>
+    <p><code id="errorDetail"></code></p>
+    <p style="color:#8d87ad;font-size:12px;margin-bottom:0">Run <b>launch.bat</b> (Windows) or <b>launch.command</b> (macOS) again and reload this page.</p>
+  </div>
+</div>
+
+<div id="chrome">
+  <button id="fsBtn" title="Fullscreen (F11)">⛶</button>
+  <button id="reloadBtn" title="Back to the front page">↻</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/tools/ruffle-web/ruffle.js"></script>
+<script>
+(() => {
+  const SWF_URL = "/client/NinjaSage.swf";
+  const params = new URLSearchParams(location.search);
+  const renderer = params.get("renderer"); // e.g. ?renderer=canvas
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const stage = $("#stage");
+  const cover = $("#cover");
+  const loading = $("#loading");
+  const loadStatus = $("#loadStatus");
+  const errorBox = $("#error");
+  const toastEl = $("#toast");
+  let player = null;
+  let loaded = false;
+
+  const toast = (html, ms = 2600) => {
+    toastEl.innerHTML = html;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toastEl.classList.remove("show"), ms);
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ======================================================================
+   * Saved login for the in-game "Quick Login" button.
+   *
+   * The client keeps it in SharedObject.getLocal("ninja_sage") as
+   * data.login_username / data.login_password (plain strings).  Ruffle
+   * stores each SharedObject in localStorage under
+   *   "<host>/<swf path without leading slash>/<name>"
+   * as base64 of a standard .sol file.  We read the existing one (so game
+   * options like sound and quality survive), set the two login fields and
+   * write it back before the player starts.
+   * ==================================================================== */
+  const SavedLogin = (() => {
+    const SO_NAME = "ninja_sage";
+    const key = () => {
+      const u = new URL(SWF_URL, location.href);
+      const path = u.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+      return `${u.hostname}/${path}/${SO_NAME}`;
+    };
+    const te = new TextEncoder();
+    const td = new TextDecoder();
+
+    // ---- reader (AMF0 + AMF3 scalars; anything else aborts the merge) ----
+    function parse(bytes) {
+      const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      let p = 0;
+      const u8 = () => dv.getUint8(p++);
+      const u16 = () => { const v = dv.getUint16(p); p += 2; return v; };
+      const u32 = () => { const v = dv.getUint32(p); p += 4; return v; };
+      const f64 = () => { const v = dv.getFloat64(p); p += 8; return v; };
+      const raw = (n) => { const s = td.decode(bytes.subarray(p, p + n)); p += n; return s; };
+      if (u16() !== 0x00bf) throw new Error("bad header");
+      u32(); // length
+      if (raw(4) !== "TCSO") throw new Error("bad signature");
+      p += 6;
+      raw(u16()); // name
+      const version = u32() & 0xff;
+      const out = [];
+      if (version === 3) {
+        const strs = [];
+        const u29 = () => {
+          let v = 0;
+          for (let i = 0; i < 4; i++) {
+            const b = u8();
+            if (i < 3) { v = (v << 7) | (b & 0x7f); if (!(b & 0x80)) return v; }
+            else return (v << 8) | b;
+          }
+          return v;
+        };
+        const str3 = () => {
+          const h = u29();
+          if (!(h & 1)) return strs[h >> 1];
+          const s = raw(h >> 1);
+          if (s.length) strs.push(s);
+          return s;
+        };
+        const val3 = () => {
+          const t = u8();
+          switch (t) {
+            case 0x00: return undefined;
+            case 0x01: return null;
+            case 0x02: return false;
+            case 0x03: return true;
+            case 0x04: { let i = u29(); if (i & 0x10000000) i -= 0x20000000; return i; }
+            case 0x05: return f64();
+            case 0x06: return str3();
+            default: throw new Error("unsupported AMF3 type " + t);
+          }
+        };
+        while (p < bytes.length) { const k = str3(); const v = val3(); out.push([k, v]); p++; }
+      } else {
+        const val0 = () => {
+          const t = u8();
+          switch (t) {
+            case 0x00: return f64();
+            case 0x01: return u8() !== 0;
+            case 0x02: return raw(u16());
+            case 0x05: return null;
+            case 0x06: return undefined;
+            default: throw new Error("unsupported AMF0 type " + t);
+          }
+        };
+        while (p < bytes.length) { const k = raw(u16()); const v = val0(); out.push([k, v]); p++; }
+      }
+      return out;
+    }
+
+    // ---- writer (AMF3 body, inline strings, numbers as doubles) ----
+    function build(entries) {
+      const b = [];
+      const u29 = (n) => {
+        n &= 0x1fffffff;
+        if (n < 0x80) b.push(n);
+        else if (n < 0x4000) b.push(((n >> 7) & 0x7f) | 0x80, n & 0x7f);
+        else if (n < 0x200000) b.push(((n >> 14) & 0x7f) | 0x80, ((n >> 7) & 0x7f) | 0x80, n & 0x7f);
+        else b.push(((n >> 22) & 0x7f) | 0x80, ((n >> 15) & 0x7f) | 0x80, ((n >> 8) & 0x7f) | 0x80, n & 0xff);
+      };
+      const str3 = (s) => { const e = te.encode(s); u29((e.length << 1) | 1); b.push(...e); };
+      const val3 = (v) => {
+        if (v === undefined) b.push(0x00);
+        else if (v === null) b.push(0x01);
+        else if (v === false) b.push(0x02);
+        else if (v === true) b.push(0x03);
+        else if (typeof v === "number") { b.push(0x05); const t = new DataView(new ArrayBuffer(8)); t.setFloat64(0, v); for (let i = 0; i < 8; i++) b.push(t.getUint8(i)); }
+        else { b.push(0x06); str3(String(v)); }
+      };
+      const name = te.encode(SO_NAME);
+      b.push(0x54, 0x43, 0x53, 0x4f, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, (name.length >> 8) & 0xff, name.length & 0xff, ...name, 0, 0, 0, 3);
+      for (const [k, v] of entries) { str3(k); val3(v); b.push(0x00); }
+      const n = b.length;
+      const all = new Uint8Array(6 + n);
+      all.set([0x00, 0xbf, (n >>> 24) & 0xff, (n >>> 16) & 0xff, (n >>> 8) & 0xff, n & 0xff]);
+      all.set(b, 6);
+      return all;
+    }
+
+    const toB64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+    const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+    function save(username, password) {
+      try {
+        const k = key();
+        const existing = localStorage.getItem(k);
+        let entries = [];
+        if (existing) entries = parse(fromB64(existing)); // throws on anything unexpected -> leave it alone
+        entries = entries.filter(([name]) => name !== "login_username" && name !== "login_password" && name !== "sl_autologin");
+        // sl_autologin: one-shot flag; the patched client logs in by itself and clears it,
+        // so the player signs in only once (on this page), never again on the in-game screen.
+        entries.push(["login_username", username], ["login_password", password], ["sl_autologin", true]);
+        localStorage.setItem(k, toB64(build(entries)));
+        return true;
+      } catch (e) {
+        console.warn("[Shinobi Legacy] could not prefill the saved login:", e);
+        return false;
+      }
+    }
+    return { save, key, parse, build, fromB64, toB64 };
+  })();
+  window.ShinobiSavedLogin = SavedLogin; // handy for debugging from the console
+
+  /* ======================================================================
+   * Ruffle player
+   * ==================================================================== */
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = {
+    autoplay: "on",
+    unmuteOverlay: "hidden",
+    splashScreen: false,
+    letterbox: "on",
+    scale: "showAll",
+    quality: "high",
+    warnOnUnsupportedContent: false,
+    logLevel: "warn",
+    contextMenu: "on",
+    allowScriptAccess: true,
+    salign: "tl",
+    base: null,
+    openUrlMode: "allow",
+    favorFlash: true,
+    preferredRenderer: renderer || null,
+    playerRuntime: "flashPlayer",
+    // Only freely licensed fonts ship with the game (Noto Sans, SIL OFL 1.1).
+    // Device-font requests the client makes (Arial, Verdana, Franklin Gothic...)
+    // fall back to these defaults.
+    fontSources: [
+      "/fonts/NotoSans.ttf"
+    ],
+    defaultFonts: { sans: ["Noto Sans"], serif: ["Noto Sans"], typewriter: ["Noto Sans"], japaneseGothic: ["Noto Sans"] }
+  };
+
+  // Ruffle shows a hardware-acceleration warning as a modal.  It can block
+  // clicks when Chrome is using software rendering, so tuck it away.
+  function suppressRuffleWarnings() {
+    if (!player) return;
+    const root = player.shadowRoot;
+    if (!root) return;
+    if (!root.querySelector("#ns-hide-mods")) {
+      const style = document.createElement("style");
+      style.id = "ns-hide-mods";
+      style.textContent = `
+        .modal, .modal-area, .modal.hidden, .message-overlay { display: none !important; }
+        .toast-container { max-width: 420px !important; }
+      `;
+      root.appendChild(style);
+    }
+    // Some builds render the warning outside .modal; hide any visible node
+    // containing the warning text.
+    root.querySelectorAll("div, span").forEach((el) => {
+      if (el.childElementCount === 0 && /hardware acceleration/i.test(el.textContent || "")) {
+        let p = el;
+        for (let i = 0; i < 4 && p && p !== root; i++) p = p.parentElement;
+        if (p) p.style.display = "none";
+      }
+    });
+  }
+
+  function showError(err) {
+    errorBox.classList.add("show");
+    $("#errorText").textContent = "The game player ran into a problem.";
+    $("#errorDetail").textContent = String(err && err.message ? err.message : err);
+    loading.classList.add("hidden");
+  }
+
+  // readyMessage: HTML for the toast once the client has loaded.
+  async function start(readyMessage) {
+    if (loaded) return;
+    loaded = true;
+    petals.stop();
+    cover.classList.add("hidden");
+    loading.classList.remove("hidden");
+    loadStatus.textContent = "Preparing the game player…";
+
+    setTimeout(() => {
+      if (!loading.classList.contains("hidden")) {
+        loadStatus.textContent = "Loading the Shinobi Legacy client (9 MB)…";
+      }
+    }, 4000);
+
+    try {
+      const ruffle = window.RufflePlayer.newest();
+      player = ruffle.createPlayer();
+      player.style.width = "100%";
+      player.style.height = "100%";
+      player.id = "ruffle";
+      stage.appendChild(player);
+
+      suppressRuffleWarnings();
+      if (player.shadowRoot) {
+        const obs = new MutationObserver(() => suppressRuffleWarnings());
+        obs.observe(player.shadowRoot, { childList: true, subtree: true });
+      }
+      setInterval(suppressRuffleWarnings, 1500);
+
+      await player.ruffle().load({
+        url: SWF_URL,
+        autoplay: true,
+        allowScriptAccess: true,
+        scale: "showAll",
+        quality: "high",
+        base: null,
+        salign: "tl",
+        preferredRenderer: renderer || null
+      });
+      loading.classList.add("hidden");
+      suppressRuffleWarnings();
+      toast(readyMessage || "Ready. Log in to enter the village.", readyMessage ? 9000 : 2600);
+    } catch (err) {
+      console.error(err);
+      showError(err);
+    }
+  }
+
+  /* ======================================================================
+   * Front page: tabs, validation, submit
+   * ==================================================================== */
+  const tabs = $(".tabs");
+  const forms = { login: $("#loginForm"), register: $("#registerForm") };
+
+  function selectTab(name, focus = true) {
+    tabs.dataset.active = name;
+    $$(".tab", tabs).forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.entries(forms).forEach(([k, f]) => f.classList.toggle("active", k === name));
+    if (focus) { const first = forms[name].querySelector("input"); if (first) first.focus({ preventScroll: true }); }
+    try { history.replaceState(null, "", name === "register" ? "#register" : location.pathname + location.search); } catch (e) {}
+  }
+  $$(".tab", tabs).forEach((t) => t.addEventListener("click", () => selectTab(t.dataset.tab)));
+  tabs.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      selectTab(tabs.dataset.active === "login" ? "register" : "login");
+      $(`.tab[data-tab="${tabs.dataset.active}"]`).focus();
+    }
+  });
+  $$("[data-goto]").forEach((b) => b.addEventListener("click", () => selectTab(b.dataset.goto)));
+
+  $$(".reveal").forEach((btn) => btn.addEventListener("click", () => {
+    const input = btn.parentElement.querySelector("input");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    btn.textContent = show ? "Hide" : "Show";
+    btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  }));
+
+  function setFieldError(form, name, msg) {
+    const input = form.querySelector(`[name="${name}"]`);
+    const err = form.querySelector(`.err[data-for="${name}"]`);
+    if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (err) { err.textContent = msg || ""; err.classList.toggle("show", !!msg); }
+  }
+  function setAlert(form, msg, ok = false) {
+    const a = form.querySelector(".alert");
+    a.classList.remove("show", "ok");
+    void a.offsetWidth; // restart the animation
+    a.textContent = msg || "";
+    if (msg) a.classList.add("show");
+    if (ok) a.classList.add("ok");
+  }
+  function clearErrors(form) {
+    form.querySelectorAll("input[name]").forEach((i) => setFieldError(form, i.name, ""));
+    setAlert(form, "");
+  }
+
+  // Same rules as the in-game screens (see AuthPageController).
+  const rules = {
+    login: (v) => ({
+      username: v.username === "" ? "Username can't be empty!" : "",
+      password: v.password === "" ? "Password can't be empty!" : "",
+    }),
+    register: (v) => ({
+      username: v.username.trim() === "" ? "Username can't be empty!" : "",
+      email: v.email.trim() === "" ? "Email can't be empty!" : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()) ? "" : "Please enter a valid email address."),
+      password: v.password === "" ? "Password can't be empty!" : (v.password.length < 6 ? "Password should contain at least 6 symbols!" : ""),
+      password_confirmation: v.password_confirmation !== v.password ? "Passwords don't match!" : "",
+    }),
+  };
+  const values = (form) => Object.fromEntries(Array.from(form.querySelectorAll("input[name]")).map((i) => [i.name, i.value]));
+
+  // Live feedback once a field has been touched.
+  Object.entries(forms).forEach(([kind, form]) => {
+    form.querySelectorAll("input[name]").forEach((input) => {
+      input.addEventListener("blur", () => { if (input.value !== "") input.dataset.touched = "1"; validateField(kind, form, input.name); });
+      input.addEventListener("input", () => validateField(kind, form, input.name));
+    });
+  });
+  function validateField(kind, form, name) {
+    const input = form.querySelector(`[name="${name}"]`);
+    if (!input.dataset.touched) return;
+    const errs = rules[kind](values(form));
+    setFieldError(form, name, errs[name]);
+    const confirm = form.querySelector('[name="password_confirmation"]');
+    if (name === "password" && confirm && confirm.dataset.touched) setFieldError(form, "password_confirmation", errs.password_confirmation);
+  }
+
+  async function post(url, data) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data),
+      credentials: "same-origin",
+    });
+    let body = null;
+    try { body = await res.json(); } catch (e) {}
+    if (res.status === 429) return { ok: false, message: "Too many attempts. Please wait a minute and try again." };
+    if (!body || typeof body.ok !== "boolean") return { ok: false, message: `The server answered unexpectedly (HTTP ${res.status}).` };
+    return body;
+  }
+
+  function busy(form, on) {
+    const btn = form.querySelector(".primary");
+    btn.disabled = on;
+    form.querySelectorAll("input, .ghost, .link").forEach((el) => (el.disabled = on));
+  }
+
+  function enterGame(username, password, remember) {
+    const prefilled = remember && SavedLogin.save(username, password);
+    const name = `<b>${esc(username)}</b>`;
+    const msg = prefilled
+      ? `Signed in as ${name}. Press <b>Quick Login</b> in the game to enter the village.`
+      : `Signed in as ${name}. Use the in-game <b>Login</b> with the same username and password.`;
+    start(msg);
+  }
+
+  async function submit(kind, e) {
+    e.preventDefault();
+    const form = forms[kind];
+    clearErrors(form);
+    form.querySelectorAll("input[name]").forEach((i) => (i.dataset.touched = "1"));
+    const v = values(form);
+    const errs = rules[kind](v);
+    const bad = Object.entries(errs).filter(([, m]) => m);
+    if (bad.length) {
+      bad.forEach(([n, m]) => setFieldError(form, n, m));
+      form.querySelector(`[name="${bad[0][0]}"]`).focus();
+      return;
+    }
+    busy(form, true);
+    try {
+      const url = kind === "login" ? "/api/auth/check" : "/api/auth/register";
+      const payload = kind === "login" ? { username: v.username, password: v.password } : { username: v.username.trim(), email: v.email.trim(), password: v.password, password_confirmation: v.password_confirmation };
+      const r = await post(url, payload);
+      if (!r.ok) {
+        if (r.errors && typeof r.errors === "object") {
+          Object.entries(r.errors).forEach(([n, list]) => setFieldError(form, n, Array.isArray(list) ? list[0] : String(list)));
+        }
+        setAlert(form, r.message || "Something went wrong.");
+        busy(form, false);
+        return;
+      }
+      setAlert(form, r.message, true);
+      const remember = kind === "register" ? true : $("#remember").checked;
+      setTimeout(() => enterGame(payload.username, payload.password, remember), 650);
+    } catch (err) {
+      console.error(err);
+      setAlert(form, "Can't reach the game server. Make sure it is running and try again.");
+      busy(form, false);
+    }
+  }
+  forms.login.addEventListener("submit", (e) => submit("login", e));
+  forms.register.addEventListener("submit", (e) => submit("register", e));
+  $("#skipBtn").addEventListener("click", () => start());
+
+  /* ---------- petals ---------- */
+  const petals = (() => {
+    const box = $("#petals");
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return { stop() {} };
+    const count = Math.round(Math.min(26, Math.max(10, innerWidth / 60)));
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "petal" + (i % 4 === 0 ? " gold" : "");
+      const size = 8 + Math.random() * 10;
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.width = size + "px";
+      p.style.height = size * .72 + "px";
+      p.style.animationDuration = 9 + Math.random() * 10 + "s";
+      p.style.animationDelay = -Math.random() * 18 + "s";
+      p.style.setProperty("--drift", (Math.random() * 200 - 60).toFixed(0) + "px");
+      p.style.setProperty("--spin", (Math.random() * 720 - 360).toFixed(0) + "deg");
+      box.appendChild(p);
+    }
+    return { stop() { box.replaceChildren(); } };
+  })();
+
+  /* ---------- chrome ---------- */
+  $("#reloadBtn").addEventListener("click", () => { location.href = location.pathname; });
+  $("#fsBtn").addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (e) { toast("The browser blocked fullscreen"); }
+  });
+  // F11 works too (handled by Chrome); Esc exits fullscreen.
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "F11") {
+      e.preventDefault();
+      $("#fsBtn").click();
+    }
+  });
+
+  if (location.hash === "#register") selectTab("register", false);
+
+  // If opened with ?autostart=1, skip the front page and go straight in.
+  if (params.get("autostart") === "1") {
+    setTimeout(() => start(), 250);
+  } else {
+    setTimeout(() => { const f = forms[tabs.dataset.active].querySelector("input"); if (f && innerWidth > 640) f.focus({ preventScroll: true }); }, 400);
+  }
+})();
+</script>
+</body>
+</html>

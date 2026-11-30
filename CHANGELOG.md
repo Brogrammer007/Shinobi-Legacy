@@ -1,0 +1,108 @@
+# Changelog
+
+Sve značajne verzije ovog paketa. Projekat koristi jednostavnu šemu
+`MAJOR.MINOR.PATCH`.
+
+> **Napomena:** unosi ispod opisuju stanje u trenutku izdanja, kada je paket bio lokalna
+> preservacija igre Ninja Saga. Igra se sada zove **Shinobi Legacy**, a lokalni host je
+> `shinobi.legacy` (ranije `ninjasage.test`). Dokumentacija je prevedena na srpski:
+> `docs/ARQUITECTURA.md` je sada `docs/ARHITEKTURA.md`, `docs/SOLUCION_DE_PROBLEMAS.md`
+> je sada `docs/RESAVANJE-PROBLEMA.md`, a `README.en.md` više ne postoji (`README.md` je
+> na engleskom).
+
+## v1.0.1 — 2026-10-22
+
+Verzija u kojoj je test nalog spreman za igru bez ograničenja.
+
+### Dodato
+
+- **Premium** test nalog: `macninja` / `ninja1234` se pravi sa
+  `account_type = 1` i **1.000.000 tokena**.
+- Migracija `2026_10_22_000001_upgrade_demo_account_to_premium`: ažurira nalog
+  `macninja` iz instalacije v1.0.0 bez menjanja lozinke i likova.
+- Windows smoke test proverava tip naloga i tokene test igrača, pored broja
+  predmeta, veština, neprijatelja i korisnika.
+
+### Promenjeno
+
+- `README.md`, `README.en.md`, `docs/WINDOWS.md` i `docs/ARHITEKTURA.md` dokumentuju
+  Premium nalog i njegove pristupne podatke.
+- Poruke u `setup.bat` i `launch.bat` prikazuju „Premium nalog”.
+
+## v1.0.0 — 2026-10-22
+
+Prva verzija objavljena kao samostalan paket za Windows i macOS.
+
+### Dodato
+
+- Instalater `setup.bat` za Windows 10/11 x64:
+  - portabl PHP 8.4 NTS x64;
+  - portabl MariaDB 11.4.8 x64;
+  - portabl Node.js 22.23.4 x64;
+  - SHA-256 provera za MariaDB i Node.js;
+  - inicijalizacija baze, migracije i seederi;
+  - instalacija bez administratora i bez Windows servisa.
+- Launcher `launch.bat` i zaustavljanje `stop.bat` za Windows.
+- `runtime/launch-windows.ps1`, `runtime/setup-windows.ps1`,
+  `runtime/windows-common.ps1` i `runtime/stop-windows.ps1`.
+- Test nalog `macninja` / `ninja1234` preko `DemoUserSeeder`.
+- Self-signed TLS sertifikat koji se automatski generiše pri prvom pokretanju;
+  repozitorijum ne sadrži nijedan privatni ključ.
+- Dokumentacija na španskom (sada prevedena na srpski):
+  - `README.md`
+  - `docs/WINDOWS.md`
+  - `docs/ARHITEKTURA.md`
+  - `docs/RESAVANJE-PROBLEMA.md`
+  - `NOTICE.md`
+- Kratko uputstvo na engleskom: `README.en.md`.
+- MIT licenca za sopstveni kod.
+
+### Promenjeno
+
+- `runtime/proxy.js` sada direktno servira statičke assete iz `public/` (predmeti,
+  zvukovi, game_data, Ruffle, fontovi…) sa ispravnim MIME tipovima, CORS-om i
+  podrškom za `Range`. PHP ostaje slobodan za `/amf`.
+- `runtime/launch.py` je višeplatformski: pronalazi binarne fajlove, pravi junction-e na
+  Windowsu, koristi Chrome/Edge, koristi `taskkill` i ne koristi socket na Windowsu.
+- `GameDataSeeder` čita `public/game_data` direktno, bez oslanjanja na link u
+  `storage/`.
+- `.env.example` je portabl: prazan `APP_KEY`, `DB_PORT=3307`, prazne putanje za
+  veštine/neprijatelje koje popunjava instalater.
+- Windows instalater koristi ispravne opcije za `mariadb-install-db.exe`
+  (`--datadir`, `--port`), a ne opcije Unix verzije.
+- Uklonjeni su duplirani folderi `Items/` i `Skills/` iz Laravel servera; asseti
+  se nalaze u `ns-server/Custom Client/NS Custom Client V1/` i linkuju se u
+  `public/`.
+- PHP server na Windowsu se pokreće direktno (`php -S`) umesto preko
+  `artisan serve`, jer Laravel uključuje `PHP_CLI_SERVER_WORKERS`, što zvanični
+  PHP build za Windows ne podržava.
+
+### Ispravljeno
+
+- Mrtva dugmad u klijentu: `Util.url` koristi `Character.cdn` i `/sounds/click.mp3`
+  se ispravno učitava.
+- Prazni tekstovi zbog sistemskih fontova koji nedostaju u Ruffle-u.
+- `Error #1014` za `flash.filesystem` preko ABC stubova.
+- Razrešavanje `ninjasage.test` bez diranja `/etc/hosts` i bez traženja `sudo`.
+- CORS za endpoint-e `ninjasage.id` / `ns-assets.ninjasage.id`.
+- Slike događaja sa mrtvog CDN-a zamenjene lokalnim placeholder-ima.
+- `game_events.image_url` u migracijama.
+- Ispravljen `launch.bat` u novom procesu (nedostajao je `Ensure-Directories` van
+  instalatera), a `stop.bat` više ne pada zbog MariaDB upozorenja o nalogu bez lozinke.
+
+### Poznato / ograničeno
+
+- Telemetrija `Analytics.libraries` vraća AMF grešku 500 (`Unsupported type: 0x0D`).
+  Ne utiče na igru.
+- PvP, chat i klanovi nisu temeljno testirani.
+- Ruffle ne reprodukuje Flash potpuno verno; moguće su vizuelne ili zvučne razlike.
+- Windows tok se automatski testira na GitHub Actions (`windows-latest`):
+  instalacija od nule, pokretanje, HTTPS endpoint-i i učitani podaci. Nije testiran na
+  fizičkom računaru.
+- Ne uključuje originalni dump `repo/` (118 MB) ni FFDec.
+
+## Osnova
+
+- Privatni server: `pseudownload/Ninja-Saga-Private-Server`.
+- Klijent i podaci: uključeni u `ns-server/`.
+- Ruffle 0.7.1.
