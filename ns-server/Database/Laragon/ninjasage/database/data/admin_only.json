@@ -1,0 +1,5 @@
+{
+ "_comment": "Test/admin gear (Shinobi Online). ShopService refuses to sell these to non-admin accounts; give them through the admin panel (Characters > Gifts).",
+ "skills": ["skill_5008", "skill_9009"],
+ "items": ["wpn_9000"]
+}

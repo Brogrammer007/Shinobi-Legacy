@@ -20,6 +20,19 @@ class ShopService
     private static ?array $animationIndex = null;
     private static ?array $hybridIndex = null;
 
+    private static ?array $adminOnly = null;
+
+    /** Admin/test gear that is never sold to normal accounts (database/data/admin_only.json). */
+    public static function isAdminOnly(string $id): bool
+    {
+        if (self::$adminOnly === null) {
+            $path = database_path('data/admin_only.json');
+            $data = is_file($path) ? (json_decode(file_get_contents($path), true) ?: []) : [];
+            self::$adminOnly = array_flip(array_merge($data['skills'] ?? [], $data['items'] ?? []));
+        }
+        return isset(self::$adminOnly[$id]);
+    }
+
     /** skill_id => [element, element] for hybrid skills. */
     public static function hybridRequirements(): array
     {
@@ -64,6 +77,10 @@ class ShopService
                 // Premium Check
                 if ($skill->premium && $user->account_type == 0) {
                     return ['status' => 6]; // Triggers EmblemUpgrade popup
+                }
+
+                if (self::isAdminOnly((string) $skillId) && $user->account_type != User::TYPE_ADMIN) {
+                    return ['status' => 0, 'error' => 'This skill cannot be bought.'];
                 }
 
                 if ($char->level < $skill->level) return ['status' => 5];
@@ -163,6 +180,10 @@ class ShopService
                 // Premium Check
                 if ($item->premium && $user->account_type == 0) {
                     return ['status' => 6, 'result' => 'Upgrade premium to buy!']; // Triggers EmblemUpgrade popup
+                }
+
+                if (self::isAdminOnly((string) $itemId) && $user->account_type != User::TYPE_ADMIN) {
+                    return ['status' => 0, 'result' => 'This item cannot be bought.'];
                 }
 
                 if ($char->level < $item->level) return ['status' => 5, 'result' => 'Level too low!'];

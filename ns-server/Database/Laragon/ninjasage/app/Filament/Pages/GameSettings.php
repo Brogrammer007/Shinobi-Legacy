@@ -27,17 +27,31 @@ class GameSettings extends Page
     // Side icon toggles
     public bool $special_deals_visible = false;
 
+    // Mission reward multipliers (BattleSystemService\FinishService)
+    public float|int|string $xp_multiplier = 2;
+    public float|int|string $gold_multiplier = 1.5;
+
     public function mount(): void
     {
         $saved = GameConfig::get('game_settings', []);
 
         $this->special_deals_visible = (bool) ($saved['special_deals_visible'] ?? false);
+        $this->xp_multiplier = (float) ($saved['xp_multiplier'] ?? 2);
+        $this->gold_multiplier = (float) ($saved['gold_multiplier'] ?? 1.5);
     }
 
     public function form(Schema $schema): Schema
     {
         return $schema
             ->components([
+                Section::make('Progression')
+                    ->description('Multiplies the XP and gold of every mission win (on top of Double XP). 1 = original speed.')
+                    ->schema([
+                        Forms\Components\TextInput::make('xp_multiplier')->label('Mission XP multiplier')
+                            ->numeric()->minValue(0.1)->maxValue(20)->step(0.1)->required(),
+                        Forms\Components\TextInput::make('gold_multiplier')->label('Mission gold multiplier')
+                            ->numeric()->minValue(0.1)->maxValue(20)->step(0.1)->required(),
+                    ])->columns(2),
                 Section::make('Side Panel Icons')
                     ->description(
                         'Controls which shortcut icons appear on the right-hand side of the game HUD. ' .
@@ -91,12 +105,16 @@ class GameSettings extends Page
     {
         $this->validate([
             'special_deals_visible' => ['boolean'],
+            'xp_multiplier' => ['numeric', 'min:0.1', 'max:20'],
+            'gold_multiplier' => ['numeric', 'min:0.1', 'max:20'],
         ]);
 
         $existing = GameConfig::get('game_settings', []);
 
         GameConfig::set('game_settings', array_merge($existing, [
             'special_deals_visible' => (bool) $this->special_deals_visible,
+            'xp_multiplier' => (float) $this->xp_multiplier,
+            'gold_multiplier' => (float) $this->gold_multiplier,
         ]));
 
         Notification::make()

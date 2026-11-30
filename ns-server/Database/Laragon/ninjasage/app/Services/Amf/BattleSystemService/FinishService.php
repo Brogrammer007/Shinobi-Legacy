@@ -58,6 +58,11 @@ class FinishService
             }
         }
 
+        // Server-wide progression speed (Admin > Game Settings > Progression)
+        $settings = \App\Models\GameConfig::get('game_settings', []);
+        $xpReward = (int) round($xpReward * (float) ($settings['xp_multiplier'] ?? 2));
+        $goldReward = (int) round($goldReward * (float) ($settings['gold_multiplier'] ?? 1.5));
+
         $oldGold = $char->gold;
         $oldXp = $char->xp;
 
