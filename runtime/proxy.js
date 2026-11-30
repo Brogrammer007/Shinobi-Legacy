@@ -141,7 +141,8 @@ function serveStatic(req, res, pathname) {
   const headers = {
     "Content-Type": type,
     "Accept-Ranges": "bytes",
-    "Cache-Control": "public, max-age=3600",
+    // revalidate every time (cheap 304): a rebuilt client/panel shows up at once
+    "Cache-Control": "no-cache",
     "Last-Modified": stat.mtime.toUTCString(),
     "Access-Control-Allow-Origin": "*",
   };
