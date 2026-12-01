@@ -16,7 +16,13 @@ Route::get('/', function () {
 
 // Local game launcher page (the Ruffle shell)
 Route::get('/play', function () {
-    return response()->file(public_path('play.html'));
+    // no-cache: the page names the client SWF, so a stale cached copy would
+    // request a file that no longer exists after a client rebuild/rename.
+    return response()->file(public_path('play.html'), [
+        'Cache-Control' => 'no-cache, no-store, must-revalidate',
+        'Pragma' => 'no-cache',
+        'Expires' => '0',
+    ]);
 });
 
 // Login / registration endpoints used by the HTML front page (/play).
@@ -51,6 +57,13 @@ Route::prefix('api/v2')
         Route::post('/characters/{id}/equip',    [\App\Http\Controllers\InventoryApiController::class, 'equip'])->whereNumber('id');
         Route::post('/characters/{id}/sell',     [\App\Http\Controllers\InventoryApiController::class, 'sell'])->whereNumber('id');
 
+        // villages: list + one-time choice per character (database/data/villages.json)
+        Route::get('/villages',                 [\App\Http\Controllers\VillageApiController::class, 'index']);
+        Route::post('/characters/{id}/village', [\App\Http\Controllers\VillageApiController::class, 'choose'])->whereNumber('id');
+
+        // boss loot NEED rolls for the roll window on the play page
+        Route::get('/loot/feed',              [\App\Http\Controllers\LootApiController::class, 'feed']);
+
         Route::get('/missions',               [MissionApiController::class, 'index']);
         Route::post('/missions/{id}/start',   [MissionApiController::class, 'start'])->where('id', 'msn_[0-9]+');
         Route::post('/missions/{id}/finish',  [MissionApiController::class, 'finish'])->where('id', 'msn_[0-9]+');
@@ -62,7 +75,9 @@ Route::any('/api/id-custom-color', function () {
         ->header('Access-Control-Allow-Origin', '*');
 });
 Route::any('/api/event/sw', function () {
-    return response()->json(['status' => 1, 'error' => 0, 'data' => []])
+    // Village War rewards for the ArenaRewards panel (database/data/villages.json "war")
+    $data = app(\App\Services\VillageWarService::class)->rewardsForPanel();
+    return response()->json(['status' => 1, 'error' => 0, 'data' => $data])
         ->header('Access-Control-Allow-Origin', '*');
 });
 

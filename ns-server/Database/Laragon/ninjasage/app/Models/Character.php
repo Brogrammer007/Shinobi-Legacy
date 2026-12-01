@@ -33,6 +33,8 @@ class Character extends Model
         'equipment_pet',
         'rank',
         'class',
+        'village',
+        'village_chosen_at',
         'gold',
         'claimed_welcome_rewards',
         'point_wind',

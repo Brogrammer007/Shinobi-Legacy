@@ -97,7 +97,7 @@ class BattleService
         $user = User::find($char->user_id);
         if (!$user) return ['status' => 0, 'error' => 'User not found'];
 
-        $activeSeason = ShadowWarSeason::where('active', true)->orderByDesc('num')->first();
+        $activeSeason = app(\App\Services\VillageWarService::class)->currentSeason();
         if (!$activeSeason) {
             return ['status' => 2, 'result' => 'No active season'];
         }
@@ -106,7 +106,7 @@ class BattleService
             ->where('season_id', $activeSeason->id)
             ->first();
         if (!$assignment) {
-            return ['status' => 2, 'result' => 'No squad assignment'];
+            return ['status' => 2, 'result' => 'Open the Village War at the Arena first.'];
         }
 
         $today = now()->toDateString();
@@ -156,7 +156,7 @@ class BattleService
         $char = $charId ? Character::find($charId) : null;
         if (!$char) return ['status' => 0, 'error' => 'Character not found'];
 
-        $activeSeason = ShadowWarSeason::where('active', true)->orderByDesc('num')->first();
+        $activeSeason = app(\App\Services\VillageWarService::class)->currentSeason();
         if (!$activeSeason) {
             return ['status' => 2, 'result' => 'No active season'];
         }
@@ -165,7 +165,7 @@ class BattleService
             ->where('season_id', $activeSeason->id)
             ->first();
         if (!$assignment) {
-            return ['status' => 2, 'result' => 'No squad assignment'];
+            return ['status' => 2, 'result' => 'Open the Village War at the Arena first.'];
         }
 
         $today = now()->toDateString();
@@ -220,7 +220,7 @@ class BattleService
         $char = $charId ? Character::find($charId) : null;
         if (!$char) return ['status' => 0, 'error' => 'Character not found'];
 
-        $activeSeason = ShadowWarSeason::where('active', true)->orderByDesc('num')->first();
+        $activeSeason = app(\App\Services\VillageWarService::class)->currentSeason();
         if (!$activeSeason) {
             return ['status' => 2, 'result' => 'No active season'];
         }
@@ -229,7 +229,7 @@ class BattleService
             ->where('season_id', $activeSeason->id)
             ->first();
         if (!$assignment) {
-            return ['status' => 2, 'result' => 'No squad assignment'];
+            return ['status' => 2, 'result' => 'Open the Village War at the Arena first.'];
         }
 
         $battleData = $params[4] ?? '';
@@ -389,17 +389,33 @@ class BattleService
 
     private function buildEnemies(?int $charId): array
     {
-        $query = Character::query()->where('level', '>=', 60);
-        if ($charId) {
-            $query->where('id', '!=', $charId);
+        // Village War: opponents come from the other villages and are close in level
+        $self = $charId ? Character::find($charId) : null;
+        $minLevel = app(\App\Services\VillageWarService::class)->minLevel();
+        $base = Character::query()->where('level', '>=', $minLevel)->whereNotNull('village');
+        if ($self) {
+            $base->where('id', '!=', $self->id);
+            if ($self->village !== null) {
+                $base->where('village', '!=', $self->village);
+            }
         }
 
-        $characters = $query->inRandomOrder()->limit(5)->get();
-        if ($characters->isEmpty() && $charId) {
-            $self = Character::find($charId);
-            if ($self) {
-                $characters = collect([$self]);
+        $characters = collect();
+        if ($self) {
+            foreach ([10, 25, 1000] as $range) {
+                $characters = (clone $base)
+                    ->whereBetween('level', [$self->level - $range, $self->level + $range])
+                    ->inRandomOrder()->limit(5)->get();
+                if ($characters->count() >= 3) {
+                    break;
+                }
             }
+        } else {
+            $characters = $base->inRandomOrder()->limit(5)->get();
+        }
+        if ($characters->isEmpty() && $self) {
+            // nobody from another village yet: spar against your own shadow
+            $characters = collect([$self]);
         }
 
         $enemies = [];
@@ -416,7 +432,7 @@ class BattleService
 
             $enemies[] = [
                 'id' => $enemy->id,
-                'squad' => $enemy->id % 5,
+                'squad' => $enemy->village !== null ? (int) $enemy->village : $enemy->id % 5,
                 'rank' => 0,
                 'set' => [
                     'weapon' => $enemy->equipment_weapon ?: 'wpn_01',

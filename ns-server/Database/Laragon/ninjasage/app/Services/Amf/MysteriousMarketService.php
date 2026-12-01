@@ -121,7 +121,7 @@ class MysteriousMarketService
         // account_type == 1 (limited) → buyBtn_2 → prices[1]
         // account_type != 1           → buyBtn_1 → prices[0]
         $prices = $itemEntry['prices'] ?? [0, 0];
-        $price  = ($user->account_type == 1) ? (int) ($prices[1] ?? 0) : (int) ($prices[0] ?? 0);
+        $price  = ($user->account_type >= 1) ? (int) ($prices[1] ?? 0) : (int) ($prices[0] ?? 0);
 
         if ($user->tokens < $price) {
             return ['status' => 2, 'result' => 'Not enough tokens.'];

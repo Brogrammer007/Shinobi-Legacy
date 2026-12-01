@@ -2,6 +2,7 @@
 
 Mission SWFs carry their own dialogue and labels (NPC lines, exam texts, update
 notices). For every mission that still contains an original name:
+  0. replaced bitmaps (branding/backgrounds/missions/<mission>_<id>.png)
   1. static texts (swf/static_texts.py: DefineText + DefineEditText)
   2. visible ActionScript strings (swf/abc_strings.py)
 Terms come from branding/names/terms.py. Visuals are not touched.
@@ -22,6 +23,7 @@ B = ROOT / "branding"
 MISSIONS = ROOT / "ns-server" / "Database" / "Laragon" / "ninjasage" / "public" / "mission"
 BACKUP = B / "backup" / "mission"
 WORK = B / "_build" / "missions"
+IMAGES = B / "backgrounds" / "missions"   # <mission>_<bitmapId>.png: replaced bitmaps (original logos)
 FFDEC = r"C:\Program Files (x86)\FFDec\ffdec-cli.exe"
 
 sys.path.insert(0, str(B / "swf"))
@@ -38,8 +40,18 @@ def run(args):
     return r.stdout
 
 
+def image_pairs(name):
+    out = []
+    for p in sorted(IMAGES.glob(f"{name}_*.png")):
+        out += [p.stem.split("_")[-1], p]
+    return out
+
+
 def needs_work(src, fn, rx):
-    """An ABC string would change, or a static text (edit or glyph text) holds an old name."""
+    """An ABC string would change, a static text (edit or glyph text) holds an old
+    name, or a bitmap of it has a replacement in branding/backgrounds/missions."""
+    if image_pairs(src.stem):
+        return True
     _, body, _ = abc_strings.load_swf(str(src))
     _, n = abc_strings.process(body, fn)
     if n:
@@ -65,13 +77,17 @@ def build(name):
     src = BACKUP / f"{name}.swf"
     w = WORK / name
     w.mkdir(parents=True, exist_ok=True)
-    x1, x2, s2, s3 = w / "1.xml", w / "2.xml", w / "2.swf", w / "3.swf"
+    s0, x1, x2, s2, s3 = w / "0.swf", w / "1.xml", w / "2.xml", w / "2.swf", w / "3.swf"
+    pairs = image_pairs(name)
+    if pairs:
+        run([FFDEC, "-replace", src, s0, *pairs])
+        src = s0
     run([FFDEC, "-swf2xml", src, x1])
     out1 = run([sys.executable, "-I", B / "swf" / "static_texts.py", x1, x2])
     run([FFDEC, "-xml2swf", x2, s2])
     out2 = run([sys.executable, "-I", B / "swf" / "abc_strings.py", s2, s3])
     shutil.copy2(s3, MISSIONS / f"{name}.swf")
-    for t in (x1, x2, s2, s3):
+    for t in (s0, x1, x2, s2, s3):
         t.unlink(missing_ok=True)
     texts = [l for l in out1.splitlines() if l.startswith("static texts changed")]
     warns = [l.strip() for l in out1.splitlines() if "WARN" in l]

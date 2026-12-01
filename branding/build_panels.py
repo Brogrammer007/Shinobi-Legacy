@@ -21,6 +21,8 @@ WORK = B / "_build" / "panels"
 BG = B / "backgrounds" / "panels"
 FFDEC = r"C:\Program Files (x86)\FFDec\ffdec-cli.exe"
 LABEL_PANELS = {"ConfrontingDeathDialogue"}
+sys.path.insert(0, str(B))
+from build_client import token_pairs  # noqa: E402
 
 
 def run(args):
@@ -37,8 +39,9 @@ def build(name):
     w.mkdir(parents=True, exist_ok=True)
     s1, x1, x2, s2, s3 = w / "1.swf", w / "1.xml", w / "2.xml", w / "2.swf", w / "3.swf"
     pairs = []
-    for p in sorted(BG.glob(f"{name}_*.jpg")):
+    for p in sorted(list(BG.glob(f"{name}_*.jpg")) + list(BG.glob(f"{name}_*.png"))):
         pairs += [p.stem.split("_")[-1], p]
+    pairs += token_pairs(name)  # old token coins -> our token icon
     if pairs:
         run([FFDEC, "-replace", src, s1, *pairs])
     else:
@@ -48,11 +51,13 @@ def build(name):
     x3 = w / "3.xml"
     run([sys.executable, "-I", B / "swf" / "static_texts.py", x2, x3]
         + (["--labels"] if name in LABEL_PANELS else []))
-    run([FFDEC, "-xml2swf", x3, s2])
+    x4 = w / "4.xml"  # old premium emblem marks hidden
+    run([sys.executable, "-I", B / "swf" / "hide_emblem.py", x3, x4])
+    run([FFDEC, "-xml2swf", x4, s2])
     out2 = run([sys.executable, "-I", B / "swf" / "abc_strings.py", s2, s3, B / "names" / "names_map.json"])
-    run([sys.executable, "-I", B / "sfx" / "apply_sfx.py", s3, s3])  # own sound effects where provided
+    # sounds stay original (own sound effects dropped 2026-12-01, see sfx/restore_sfx.py)
     shutil.copy2(s3, PANELS / f"{name}.swf")
-    for t in (s1, x1, x2, x3, s2):
+    for t in (s1, x1, x2, x3, x4, s2):
         t.unlink(missing_ok=True)
     colors = [l for l in out.splitlines() if "colors changed" in l]
     strings = [l for l in out2.splitlines() if l.startswith("changed")]

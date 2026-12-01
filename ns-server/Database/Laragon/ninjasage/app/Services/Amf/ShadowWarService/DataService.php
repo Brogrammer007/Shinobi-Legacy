@@ -27,10 +27,8 @@ class DataService
         $charId = $params[0] ?? null;
         Log::info("AMF ShadowWar.getSeason: Char $charId");
 
-        $activeSeason = ShadowWarSeason::where('active', true)->orderByDesc('num')->first();
-        if (!$activeSeason) {
-            $activeSeason = ShadowWarSeason::orderByDesc('num')->first();
-        }
+        // Village War seasons open and close by themselves (VillageWarService)
+        $activeSeason = app(\App\Services\VillageWarService::class)->currentSeason();
 
         return [
             'status' => 1,
@@ -67,37 +65,14 @@ class DataService
             return ['status' => 0, 'error' => 'Character not found'];
         }
 
-        if ($char->rank < Character::RANK_SPECIAL_JOUNIN && $char->level < 60) {
-            return [
-                'status' => 2,
-                'result' => 'Your character must pass the special jounin exam or higher or equal to level 60'
-            ];
+        $war = app(\App\Services\VillageWarService::class);
+        if ($denied = $war->deny($char)) {
+            return $denied;
         }
 
-        $activeSeason = ShadowWarSeason::where('active', true)->orderByDesc('num')->first();
-        if (!$activeSeason) {
-            return [
-                'status' => 2,
-                'result' => 'No active season'
-            ];
-        }
-
-        $assignment = ShadowWarSquad::where('character_id', $char->id)
-            ->where('season_id', $activeSeason->id)
-            ->first();
-
-        if (!$assignment) {
-            $assignment = ShadowWarSquad::create([
-                'character_id' => $char->id,
-                'season_id' => $activeSeason->id,
-                'squad' => $this->pickBalancedSquad($activeSeason->id),
-                'rank' => 0,
-                'trophy' => 0,
-                'energy' => 100,
-                'energy_last_reset' => Carbon::now()->toDateString(),
-                'energy_refills_today' => 0
-            ]);
-        }
+        $activeSeason = $war->currentSeason();
+        // the squad is the character's village (characters.village)
+        $assignment = $war->assignment($char, $activeSeason);
 
         $today = Carbon::now()->toDateString();
         if ($assignment->energy_last_reset !== $today) {
@@ -131,57 +106,5 @@ class DataService
             'energy' => (int)$assignment->energy,
             'squads' => $squads,
         ];
-    }
-
-    private function pickBalancedSquad(int $seasonId): int
-    {
-        $totals = [];
-        $counts = [];
-        $levelTotals = [];
-        $rankTotals = [];
-        for ($i = 0; $i < 5; $i++) {
-            $totals[$i] = 0;
-            $counts[$i] = 0;
-            $levelTotals[$i] = 0;
-            $rankTotals[$i] = 0;
-        }
-
-        $assignments = ShadowWarSquad::where('season_id', $seasonId)->get(['character_id', 'squad', 'trophy', 'rank']);
-        foreach ($assignments as $assignment) {
-            $squad = (int)$assignment->squad;
-            $totals[$squad] += (int)$assignment->trophy;
-            $rankTotals[$squad] += (int)$assignment->rank;
-            $counts[$squad] += 1;
-        }
-
-        if ($assignments->isNotEmpty()) {
-            $characterIds = $assignments->pluck('character_id')->unique()->all();
-            $levels = Character::whereIn('id', $characterIds)->pluck('level', 'id');
-            foreach ($assignments as $assignment) {
-                $squad = (int)$assignment->squad;
-                $levelTotals[$squad] += (int)($levels[$assignment->character_id] ?? 0);
-            }
-        }
-
-        $scores = [];
-        for ($i = 0; $i < 5; $i++) {
-            $count = max(1, $counts[$i]);
-            $avgLevel = $levelTotals[$i] / $count;
-            $avgRank = $rankTotals[$i] / $count;
-            $scores[$i] = $totals[$i]
-                + ($avgLevel * 25)
-                + ($avgRank * 15)
-                + ($counts[$i] * 50);
-        }
-
-        $minScore = min($scores);
-        $candidates = [];
-        foreach ($scores as $squad => $score) {
-            if ($score === $minScore) {
-                $candidates[] = $squad;
-            }
-        }
-
-        return $candidates[array_rand($candidates)];
     }
 }

@@ -68,6 +68,21 @@ class FinishService
 
         $char->gold += $goldReward;
 
+        // SS (Spirit Art scrolls) and TP (talent points) from the mission's
+        // rewards in mission.json, e.g. the "SS Training" missions.
+        $extra = [];
+        $missionRewards = (app(\App\Services\GameDataJson::class)->mission((string) $missionId) ?? [])['rewards'] ?? [];
+        $ssReward = (int) round((int) ($missionRewards['ss'] ?? 0) * (float) ($settings['ss_multiplier'] ?? 4));
+        $tpReward = (int) ($missionRewards['tp'] ?? 0);
+        if ($ssReward > 0) {
+            $char->ss += $ssReward;
+            $extra[] = 'ss_' . $ssReward;
+        }
+        if ($tpReward > 0) {
+            $char->tp = (int) $char->tp + $tpReward;
+            $extra[] = 'tp_' . $tpReward;
+        }
+
         // Add XP using the new method which handles caps and leveling
         $levelUp = $char->addXp($xpReward);
         $maxLevels = 85;
@@ -99,13 +114,19 @@ class FinishService
 
         $char->save();
 
+        // Boss loot (grade A/S missions): rolled before the recruits are
+        // cleared, because recruited friends take part in the NEED roll.
+        $loot = (new \App\Services\LootService())->rollFor(
+            'mission:' . $missionId, $char, \App\Services\LootService::recruitedFriendIds((int) $charId)
+        );
+
         // Clear Recruits (consumed on mission finish)
         $deleted = DB::table('character_recruits')->where('character_id', $charId)->delete();
         Log::info("Cleared $deleted recruits for Char $charId on mission finish.");
 
         Cache::forget("battle_token_$charId");
 
-        Log::info("Mission Finished: $missionId. Gold: $oldGold + $goldReward = {$char->gold}. XP: $oldXp + $xpReward = {$char->xp}");
+        Log::info("Mission Finished: $missionId. Gold: $oldGold + $goldReward = {$char->gold}. XP: $oldXp + $xpReward = {$char->xp}" . ($extra ? ' Extra: ' . implode(',', $extra) : ''));
 
         return [
             'status' => 1,
@@ -113,7 +134,7 @@ class FinishService
             'result' => [
                 (int)$xpReward,
                 (int)$goldReward,
-                [] // Item rewards
+                array_merge($extra, $loot['items']) // ss_/tp_ rewards + boss loot won by this character
             ],
             'level' => (int)$char->level,
             'xp' => (int)$char->xp,

@@ -1,0 +1,26 @@
+{
+  "_comment": "Edit and re-run branding/loot/build_loot.py. Chances are percent per kill, rolled per entry.",
+  "chance": {
+    "common": 25,
+    "uncommon": 18,
+    "rare": 8,
+    "epic": 3,
+    "legendary": 1
+  },
+  "max_drops": 2,
+  "table": {
+    "common": 1,
+    "uncommon": 1,
+    "rare": 2,
+    "epic": 1,
+    "legendary": 1
+  },
+  "hunting_zone_levels": {
+    "1": 20,
+    "2": 35,
+    "3": 50,
+    "4": 65,
+    "5": 80
+  },
+  "rarity_overrides": {}
+}

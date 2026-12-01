@@ -92,6 +92,13 @@ class HuntService
 
         Log::info("AMF HuntingHouse.finishHunting: Char $charId Zone $zoneId");
 
+        // A retried call (client reconnect after a lost response) gets the same
+        // result again instead of an error, and no second reward.
+        $done = Cache::get("hunting_done_{$charId}_$battleCode");
+        if ($done) {
+            return $done;
+        }
+
         $cached = Cache::get("hunting_battle_$charId");
         if (!$cached || $cached['code'] !== $battleCode) {
             return ['status' => 0, 'error' => 'Invalid battle session'];
@@ -128,6 +135,12 @@ class HuntService
             $invItem->increment('quantity');
         }
 
+        // Boss loot of this zone (NEED roll with recruited friends)
+        $loot = (new \App\Services\LootService())->rollFor(
+            'hunting:' . (int) $zoneId, $char, \App\Services\LootService::recruitedFriendIds((int) $charId)
+        );
+        $cached['rewards'] = array_merge($rewardItems, $loot['items']);
+
         // Pet XP Logic
         if ($char->equipment_pet) {
             $activePet = CharacterPet::where('character_id', $charId)
@@ -157,7 +170,7 @@ class HuntService
 
         Cache::forget("hunting_battle_$charId");
 
-        return [
+        $response = [
             'status' => 1,
             'error' => 0,
             'result' => [
@@ -170,5 +183,8 @@ class HuntService
             'level_up' => $levelUp,
             'account_tokens' => (int)$char->user->tokens
         ];
+        Cache::put("hunting_done_{$charId}_$battleCode", $response, 600);
+
+        return $response;
     }
 }

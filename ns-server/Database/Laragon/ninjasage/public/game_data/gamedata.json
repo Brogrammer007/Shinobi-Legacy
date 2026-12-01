@@ -2011,7 +2011,7 @@
             "eom": {
                 "talent_name": "Mirror Eye",
                 "talent_description": "An ancient eye skill which grants the user strong vision and perception, but it also brings a huge physical burden.",
-                "is_emblem": true,
+                "is_emblem": false,
                 "price_gold": 0,
                 "price_token": 400
             },
@@ -2039,7 +2039,7 @@
             "sm": {
                 "talent_name": "Spirit Puppetry",
                 "talent_description": "A new body that was created by puppeteer after abandoning their flesh body. Become a full-fledged puppet while still being a puppeteer.",
-                "is_emblem": true,
+                "is_emblem": false,
                 "price_gold": 0,
                 "price_token": 5000
             },
@@ -2074,7 +2074,7 @@
             "shadow": {
                 "talent_name": "Hidden Shroud",
                 "talent_description": "Silhouette user manipulates human shadows to restrict and control target. Advanced user can incarnate shadows into physical objects and attack target directly.",
-                "is_emblem": true,
+                "is_emblem": false,
                 "price_gold": 0,
                 "price_token": 400
             },
@@ -2095,7 +2095,7 @@
             "iron": {
                 "talent_name": "Magnetite Sand",
                 "talent_description": "Magnetite Sand is a powerful skill that manipulates particles to create versatile weapons or defenses. The user controls the iron sand to form barriers and projectiles, making it highly adaptable in combat.",
-                "is_emblem": true,
+                "is_emblem": false,
                 "price_gold": 0,
                 "price_token": 2500
             },
@@ -3818,7 +3818,7 @@
                             "name": "Kojirai",
                             "rank": 7,
                             "level": 70,
-                            "premium": true,
+                            "premium": false,
                             "price_gold": 0,
                             "price_token": 3
                         },

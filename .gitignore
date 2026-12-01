@@ -102,3 +102,6 @@ branding/backup/
 branding/items/_work/
 branding/skills/_work/
 branding/sfx/_work/
+
+# Headless Chrome profiles used by icon/art render scripts (cache, cookies, login data)
+**/_tmp/chrome/

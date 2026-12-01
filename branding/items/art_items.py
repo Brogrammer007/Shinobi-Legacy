@@ -3,6 +3,8 @@
 1. `python -I art_items.py cut`  cuts the AI sheets in art/sheets/*.png (magenta
    background) into transparent PNGs art/parts/<name>.png and builds shop icons
    art/icons/<name>.png (weapons are shown diagonally, like the original icons).
+   Weapons are fitted by weapon_fit.py: blade length and guard position of the
+   base weapon (the hand holds the handle right under the guard).
 2. make_items.py `build` calls make_art_swf() for every spec entry with an "art"
    block: the base item SWF is cloned and its worn part sprite ("weapon" /
    "back_item" / "accessory") and its "icon" sprite are replaced by bitmap shapes
@@ -27,10 +29,7 @@ import make_items as mi  # noqa: E402
 
 ART = HERE / "art"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-# where the hand holds each base weapon: fraction of its height measured from the bottom
-# centre of each base weapon's handle in its own sprite coordinates (px), measured by overlaying
-# renders on the sprite origin; new art puts its own handle centre on the same point
-BASE_GRIP = {"wpn_49": (6, 42), "wpn_09": (22, 74), "wpn_2157": (25, 50), "wpn_155": (0, 10), "wpn_01": (6, 55)}
+import weapon_fit  # noqa: E402  (weapon art is fitted on the base weapon's measured blade)
 PART_NAME = {"wpn": "weapon", "back": "back_item", "accessory": "accessory", "hair": "hair"}
 
 # sheet -> (cols, rows, [names in reading order], kind)
@@ -298,6 +297,21 @@ def replace_sprite_fx(lines, sprite_id, shp_id, pre_tags, fx):
     return out
 
 
+def base_render(base_id):
+    """The base weapon's "weapon" sprite rendered at zoom 2 (covers its sprite bounds)."""
+    png = mi.WORK / "render" / base_id / "weapon.png"
+    if not png.exists():
+        swf = mi.PUB / "items" / f"{base_id}.swf"
+        xml = mi.WORK / f"{base_id}.render.xml"
+        mi.ffdec("-swf2xml", swf, xml)
+        pid = mi.root_parts(xml.read_text(encoding="utf-8"))["weapon"]
+        dst = mi.WORK / "render" / base_id
+        mi.ffdec("-format", "sprite:png", "-zoom", "2", "-selectid", pid, "-export", "sprite", dst, swf)
+        shutil.copyfile(dst / f"DefineSprite_{pid}" / "1.png", png)
+        xml.unlink()
+    return png
+
+
 def make_art_swf(base_id, new_id, art, itype):
     src = mi.PUB / "items" / f"{base_id}.swf"
     work = mi.WORK / "art" / new_id
@@ -320,16 +334,12 @@ def make_art_swf(base_id, new_id, art, itype):
     lines = text.splitlines(keepends=True)
     anchor = art.get("anchor", "bottom" if itype == "wpn" else "center")
     box = part_box
-    if itype == "wpn" and "grip" in art:
-        # line the new handle up with the BASE weapon's handle: the hand holds the base at x=0 and
-        # at BASE_GRIP (fraction of the base height from its bottom); "grip" is the same fraction
-        # for the new art. The base weapon's length is kept.
-        iw, ih = png_size(part_png)
-        bx, by, bw, bh = part_box
-        gx, gy = BASE_GRIP.get(base_id, (0, bh * 0.15))
-        h = bh * art.get("size", 1.0)
-        w = iw * h / ih
-        box = (gx - w / 2, gy - h * (1 - art["grip"]), w, h)
+    if itype == "wpn":
+        # measured fit (weapon_fit.py): the new blade gets the base blade's length and its
+        # guard sits on the base guard, so the hand closes on the handle right under it.
+        # The old bounds-based fit made blades too long and put the hand on the pommel.
+        base_png = base_render(base_id)
+        box, bm, am = weapon_fit.fit_box(base_png, part_box, part_png, zoom=2.0, size=art.get("size", 1.0))
         anchor = "center"
     tags = shape_tags(nid, nid + 1, part_png, box, anchor=anchor, flip=art.get("flip", False),
                       fit=art.get("fit", "contain"), rot90=art.get("rot90", False))

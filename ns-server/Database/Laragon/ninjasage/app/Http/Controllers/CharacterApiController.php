@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Validator;
  *
  *  GET    /api/v2/characters        -> {ok, account_type, max_slots, characters: [...]}
  *  GET    /api/v2/characters/{id}   -> {ok, character: {... xp_next, point_free}, account: {tokens, account_type}}
- *  POST   /api/v2/characters        {name, gender, element, hair_style, hair_color} -> {ok, message, character}
+ *  POST   /api/v2/characters        {name, gender, element, hair_style, hair_color, village?} -> {ok, message, character}
  *  DELETE /api/v2/characters/{id}   {password} -> {ok, message}
  *
  * Creation goes through the same RegistrationService as the AMF gateway, so slot limits
@@ -80,6 +80,7 @@ class CharacterApiController extends Controller
             'element'    => ['required', 'integer', 'between:1,5'],
             'hair_style' => ['required', 'integer', 'between:1,' . self::HAIR_STYLES],
             'hair_color' => ['required', 'string', 'regex:/^\d{1,8}\|\d{1,8}$/'],
+            'village'    => ['nullable', 'integer', 'between:0,4'],
         ], [
             'name.required'    => 'Please enter a name.',
             'name.min'         => 'The name needs at least 2 characters.',
@@ -89,6 +90,7 @@ class CharacterApiController extends Controller
             'element.*'        => 'Please choose an element.',
             'hair_style.*'     => 'Please choose a hair style.',
             'hair_color.*'     => 'Please choose a hair color.',
+            'village.*'        => 'Please choose one of the five villages.',
         ]);
 
         if ($validator->fails()) {
@@ -112,6 +114,10 @@ class CharacterApiController extends Controller
         $status = (int) ($result['status'] ?? 0);
         if ($status === 1) {
             $character = Character::where('user_id', $user->id)->where('name', $name)->latest('id')->first();
+            if ($character && $request->filled('village') && \App\Support\Villages::exists($request->input('village'))) {
+                app(\App\Services\VillageService::class)->assign($character, (int) $request->input('village'));
+                $character->refresh();
+            }
             return $this->reply(true, 'Character created!', 201, [
                 'character' => $character ? $this->payload($character) : null,
             ]);
@@ -184,13 +190,15 @@ class CharacterApiController extends Controller
             'tp'         => (int) $c->tp,
             'hair_style' => $hairStyle,
             'hair_color' => (string) ($c->hair_color ?: '0|0'),
+            'village'    => $c->village === null ? null : (int) $c->village,
+            'village_name' => $c->village === null ? null : \App\Support\Villages::name((int) $c->village),
         ];
     }
 
     private function maxSlots(User $user): int
     {
         // Same rule as CharacterService\RegistrationService.
-        return ((int) $user->account_type === 1) ? 6 : 1;
+        return ((int) $user->account_type >= 1) ? 6 : 1;
     }
 
     private function user(Request $request): User

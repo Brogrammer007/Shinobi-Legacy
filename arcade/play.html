@@ -238,6 +238,23 @@
   #toast b { color: var(--gold); }
   #toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
+  /* ---------- boss loot NEED roll window (/api/v2/loot/feed) ---------- */
+  :root { --r-common: #b8b8b8; --r-uncommon: #2ecc40; --r-rare: #3d8bff; --r-epic: #b65cff; --r-legendary: #ff9a1f; }
+  #lootRolls { position: fixed; right: 18px; bottom: 90px; z-index: 24; display: flex; flex-direction: column; gap: 10px;
+    width: min(320px, calc(100vw - 32px)); pointer-events: none; }
+  .lroll { pointer-events: auto; padding: 12px 14px; border-radius: 12px; color: var(--text); font-size: 13px;
+    background: rgba(12, 10, 30, .94); border: 1px solid var(--rc); box-shadow: 0 10px 34px rgba(0,0,0,.55), 0 0 18px color-mix(in srgb, var(--rc) 35%, transparent);
+    opacity: 0; transform: translateX(24px); transition: opacity .3s ease, transform .3s ease; }
+  .lroll.show { opacity: 1; transform: none; }
+  .lroll .lhead { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #a9a3c9; }
+  .lroll .lname { margin: 4px 0 8px; font-weight: 800; font-size: 15px; color: var(--rc); }
+  .lroll ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  .lroll li { display: flex; justify-content: space-between; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.04); }
+  .lroll li.win { background: color-mix(in srgb, var(--rc) 22%, transparent); font-weight: 700; }
+  .lroll li .n { font-variant-numeric: tabular-nums; }
+  .lroll .lfoot { margin-top: 8px; font-size: 12px; color: #d8d3f2; }
+  .lroll .lfoot b { color: var(--rc); }
+
   @media (max-width: 480px) {
     .card { padding: 30px 18px 20px; border-radius: 18px; }
     .logo { margin-bottom: -12px; }
@@ -247,6 +264,52 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     #petals { display: none; }
   }
+
+  /* ---------- villages (database/data/villages.json via /api/v2/villages) ---------- */
+  :root { --village: var(--gold); --village-dark: #05040f; --village-line: transparent; }
+  #stage { background: radial-gradient(ellipse at center, var(--village-dark) 0%, #000 78%); transition: background .6s ease; }
+  #stage::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 3;
+    box-shadow: inset 0 0 0 4px var(--village-line), inset 0 0 80px -16px var(--village-line); transition: box-shadow .6s ease; }
+  /* shown for a few seconds when a character of a village enters, then fades: the game HUD fills the corners */
+  #villageBadge { position: fixed; top: 22%; left: 50%; z-index: 12; pointer-events: none; display: flex; align-items: center; gap: 12px;
+    padding: 10px 22px 10px 12px; border-radius: 999px; background: rgba(5, 4, 15, .82); border: 2px solid var(--village);
+    box-shadow: 0 0 30px -6px var(--village); color: var(--text); font-size: 18px; font-weight: 800; letter-spacing: .08em;
+    transform: translate(-50%, 0); opacity: 1; transition: opacity .6s ease, transform .6s ease; }
+  #villageBadge small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--village); text-transform: uppercase; }
+  #villageBadge.hidden { opacity: 0; transform: translate(-50%, -12px); }
+  #villageBadge .crest { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff8 0 18%, var(--village) 20% 70%, var(--village-dark) 72%);
+    box-shadow: 0 0 12px var(--village); }
+  #villageModal { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(3, 2, 10, .72); backdrop-filter: blur(3px); }
+  #villageModal.hidden { display: none; }
+  #villageModal .vm { width: min(920px, 100%); max-height: 100%; overflow: auto; background: linear-gradient(180deg, rgba(22, 18, 58, .97), rgba(8, 7, 24, .97));
+    border: 1px solid var(--glass-line); border-radius: 18px; padding: 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+  #villageModal h2 { margin: 0; text-align: center; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-hi); }
+  #villageModal .vm-sub { margin: 6px 0 18px; text-align: center; color: var(--muted); font-size: 13.5px; }
+  #villageModal .vm-sub b { color: var(--text); }
+  .vm-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .vm-card { position: relative; text-align: left; cursor: pointer; border-radius: 14px; padding: 14px 12px 12px; min-height: 150px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, transparent), rgba(8, 7, 24, .6) 70%);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .vm-card:hover { transform: translateY(-2px); border-color: var(--c); }
+  .vm-card[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 0 0 2px var(--c), 0 10px 30px color-mix(in srgb, var(--c) 35%, transparent); }
+  .vm-card .crest { width: 34px; height: 34px; border-radius: 50%; margin-bottom: 10px; background: radial-gradient(circle at 35% 35%, #fff9 0 16%, var(--c) 18% 68%, var(--cd) 70%); box-shadow: 0 0 14px var(--c); }
+  .vm-card .n { font-weight: 800; font-size: 14px; line-height: 1.25; }
+  .vm-card .e { margin-top: 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); font-weight: 700; }
+  .vm-card .p { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .vm-card .tag { position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px; background: var(--ok); color: #062014; }
+  .vm-detail { margin: 16px 0 0; min-height: 64px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid var(--field-line); }
+  .vm-detail .m { font-style: italic; color: var(--gold-hi); margin: 0 0 4px; }
+  .vm-detail p { margin: 0; color: #d9d4f5; font-size: 13.5px; line-height: 1.5; }
+  .vm-actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .vm-actions button { border: 0; border-radius: 11px; padding: 12px 22px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .vm-join { background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, #dc9a32); color: #241606; min-width: 260px; }
+  .vm-join:disabled { opacity: .45; cursor: default; }
+  .vm-later { background: transparent; color: var(--muted); border: 1px solid var(--field-line) !important; }
+  .vm-note { margin: 12px 0 0; text-align: center; font-size: 12px; color: #8d87ad; }
+  .vm-err { margin: 10px 0 0; text-align: center; color: var(--crimson-hi); font-size: 13px; min-height: 1em; }
+  @media (max-width: 760px) { .vm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vm-join { min-width: 0; width: 100%; } }
 </style>
 </head>
 <body>
@@ -348,7 +411,23 @@
   <button id="fsBtn" title="Fullscreen (F11)">⛶</button>
   <button id="reloadBtn" title="Back to the front page">↻</button>
 </div>
+<div id="villageBadge" class="hidden" role="status"><span class="crest"></span><span><small class="vwho"></small><span class="vname"></span></span></div>
+<div id="villageModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+  <div class="vm">
+    <h2 id="vmTitle">Choose your village</h2>
+    <p class="vm-sub" id="vmSub"></p>
+    <div class="vm-grid" id="vmGrid"></div>
+    <div class="vm-detail" id="vmDetail"><p>Pick a village to see what it stands for.</p></div>
+    <p class="vm-err" id="vmErr"></p>
+    <div class="vm-actions">
+      <button type="button" class="vm-later" id="vmLater">Decide later</button>
+      <button type="button" class="vm-join" id="vmJoin" disabled>Choose a village</button>
+    </div>
+    <p class="vm-note">Your village is permanent. It fights for you in the Village War at the Arena.</p>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="lootRolls" aria-live="polite"></div>
 
 <script src="/tools/ruffle-web/ruffle.js"></script>
 <script>
@@ -518,7 +597,12 @@
    * Ruffle player
    * ==================================================================== */
   window.RufflePlayer = window.RufflePlayer || {};
+  // Flash TCP sockets (live PvP :3000, world chat :3002) go through the edge's
+  // WebSocket tunnel (runtime/proxy.js /sockproxy/<port>); works for friends too.
+  const SOCKET_PROXY = [3000, 3002].flatMap((port) => ["127.0.0.1", "localhost", "shinobi.legacy"].map((host) =>
+    ({ host, port, proxyUrl: `wss://${location.host}/sockproxy/${port}` })));
   window.RufflePlayer.config = {
+    socketProxy: SOCKET_PROXY,
     autoplay: "on",
     unmuteOverlay: "hidden",
     splashScreen: false,
@@ -609,6 +693,7 @@
 
       await player.ruffle().load({
         url: SWF_URL,
+        socketProxy: SOCKET_PROXY,
         autoplay: true,
         allowScriptAccess: true,
         scale: "showAll",
@@ -620,11 +705,192 @@
       loading.classList.add("hidden");
       suppressRuffleWarnings();
       toast(readyMessage || "Ready. Log in to enter the village.", readyMessage ? 9000 : 2600);
+      Village.resume();
     } catch (err) {
       console.error(err);
       showError(err);
     }
   }
+
+
+  /* ======================================================================
+   * Villages: picker for characters without a village, colour theme and
+   * badge for the character being played. Needs a sign-in on this page
+   * (Bearer token from /api/auth/login); "Play without signing in" skips it.
+   * ==================================================================== */
+  const Village = (() => {
+    const modal = $("#villageModal"), grid = $("#vmGrid"), detail = $("#vmDetail");
+    const joinBtn = $("#vmJoin"), laterBtn = $("#vmLater"), errEl = $("#vmErr"), badge = $("#villageBadge");
+    let token = null, timer = null, state = null, target = null, picked = null, snoozeUntil = 0, busyJoin = false, shownFor = null;
+    try { token = sessionStorage.getItem("sl_token"); } catch (e) {}
+
+    async function api(path, body) {
+      const res = await fetch(path, {
+        method: body ? "POST" : "GET",
+        headers: { "Accept": "application/json", "Content-Type": "application/json", "Authorization": "Bearer " + token },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      let data = null;
+      try { data = await res.json(); } catch (e) {}
+      if (res.status === 401) { stop(); token = null; try { sessionStorage.removeItem("sl_token"); } catch (e) {} }
+      return data || { ok: false, message: `HTTP ${res.status}` };
+    }
+    function run() {
+      if (!token || timer) return;
+      poll();
+      timer = setInterval(() => { if (needsPick() || Date.now() - lastPoll > 60000) poll(); }, 6000);
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    async function signIn(username, password) {
+      try {
+        const r = await post("/api/auth/login", { username, password, device: "web-shell" });
+        if (r.ok && r.token) {
+          token = r.token;
+          try { sessionStorage.setItem("sl_token", token); } catch (e) {}
+          stop(); run();
+        }
+      } catch (e) { console.warn("[villages] sign-in failed", e); }
+    }
+    let lastPoll = 0;
+    // The PHP server handles one request at a time, so polling it every few
+    // seconds slows down the game's own calls: once every character has a
+    // village, check only once a minute.
+    const needsPick = () => !state || (state.active && state.active.village === null) || state.characters.some((c) => c.village === null);
+    async function poll() {
+      if (!token || document.hidden) return;
+      lastPoll = Date.now();
+      let r;
+      try { r = await api("/api/v2/villages"); } catch (e) { return; }
+      if (!r || !r.ok) return;
+      state = r;
+      theme(r.active);
+      if (!modal.classList.contains("hidden") || Date.now() < snoozeUntil) return;
+      const next = (r.active && r.active.village === null) ? r.active : r.characters.find((c) => c.village === null);
+      if (next) open(next);
+    }
+    const byId = (id) => state && state.villages.find((v) => v.id === id);
+    function theme(active) {
+      const v = active && active.village !== null ? byId(active.village) : null;
+      const root = document.documentElement.style;
+      if (!v) {
+        root.removeProperty("--village"); root.removeProperty("--village-dark"); root.removeProperty("--village-line");
+        badge.classList.add("hidden");
+        shownFor = null;
+        return;
+      }
+      root.setProperty("--village", v.color);
+      root.setProperty("--village-dark", v.color_dark);
+      root.setProperty("--village-line", v.color + "aa");
+      const key = `${active.id}:${v.id}`;
+      if (key === shownFor) return;
+      shownFor = key;
+      badge.querySelector(".vwho").textContent = `${active.name} of the`;
+      badge.querySelector(".vname").textContent = v.name;
+      badge.classList.remove("hidden");
+      clearTimeout(theme._t);
+      theme._t = setTimeout(() => badge.classList.add("hidden"), 6000);
+    }
+    function open(character) {
+      target = character; picked = null; errEl.textContent = "";
+      $("#vmSub").innerHTML = `Where does <b>${esc(character.name)}</b> (Lv. ${character.level}) belong? Every ninja serves one village.`;
+      const pop = state.population || {};
+      const fewest = Math.min(...state.villages.map((v) => pop[v.id] || 0));
+      const crowded = state.villages.some((v) => (pop[v.id] || 0) !== fewest);
+      grid.innerHTML = state.villages.map((v) => {
+        const n = pop[v.id] || 0;
+        return `<button type="button" class="vm-card" data-id="${v.id}" aria-pressed="false" style="--c:${v.color};--cd:${v.color_dark}">
+          ${crowded && n === fewest ? '<span class="tag">Needs ninjas</span>' : ""}
+          <div class="crest"></div><div class="n">${esc(v.name)}</div><div class="e">${esc(v.element)}</div>
+          <div class="p">${n} ninja${n === 1 ? "" : "s"}</div></button>`;
+      }).join("");
+      $$(".vm-card", grid).forEach((b) => b.addEventListener("click", () => select(+b.dataset.id)));
+      detail.innerHTML = "<p>Pick a village to see what it stands for.</p>";
+      joinBtn.disabled = true; joinBtn.textContent = "Choose a village";
+      modal.classList.remove("hidden");
+    }
+    function select(id) {
+      picked = id;
+      const v = byId(id);
+      $$(".vm-card", grid).forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.id === id)));
+      detail.innerHTML = `<p class="m">"${esc(v.motto)}"</p><p>${esc(v.description)}</p>`;
+      joinBtn.disabled = false;
+      joinBtn.textContent = `Join the ${v.name}`;
+      errEl.textContent = "";
+    }
+    joinBtn.addEventListener("click", async () => {
+      if (picked === null || !target || busyJoin) return;
+      busyJoin = true; joinBtn.disabled = true;
+      try {
+        const r = await api(`/api/v2/characters/${target.id}/village`, { village: picked });
+        if (r.ok) {
+          modal.classList.add("hidden");
+          toast(`<b>${esc(target.name)}</b>: ${esc(r.message)}`, 5000);
+          poll();
+        } else {
+          errEl.textContent = r.message || "Could not join the village.";
+          joinBtn.disabled = false;
+        }
+      } catch (e) {
+        errEl.textContent = "Can't reach the game server.";
+        joinBtn.disabled = false;
+      }
+      busyJoin = false;
+    });
+    laterBtn.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      snoozeUntil = Date.now() + 10 * 60 * 1000;
+      toast("You can choose your village later. It will ask again in a few minutes.", 4000);
+    });
+    return { signIn, resume: run };
+  })();
+
+  /* ======================================================================
+   * Boss loot: NEED roll window. Polls /api/v2/loot/feed with the same
+   * Bearer token as the villages (sl_token) and shows every new drop with
+   * its rarity colour, everybody's roll (1-100) and the winner.
+   * ==================================================================== */
+  (() => {
+    const box = $("#lootRolls");
+    let last = null, busy = false;
+    const seen = new Set();
+    async function poll() {
+      let token = null;
+      try { token = sessionStorage.getItem("sl_token"); } catch (e) {}
+      if (!token || document.hidden || busy) return;
+      busy = true;
+      let r;
+      try {
+        const res = await fetch("/api/v2/loot/feed" + (last === null ? "" : "?after=" + last),
+          { headers: { "Accept": "application/json", "Authorization": "Bearer " + token } });
+        r = res.ok ? await res.json() : null;
+      } catch (e) { r = null; }
+      busy = false;
+      if (!r || !r.ok) return;
+      last = Math.max(last || 0, r.last || 0);
+      (r.drops || []).filter((d) => !seen.has(d.id)).forEach((d, i) => {
+        seen.add(d.id);
+        setTimeout(() => show(d), i * 900);
+      });
+    }
+    function show(d) {
+      const rolls = (d.rolls || []).slice().sort((a, b) => b.roll - a.roll);
+      const el = document.createElement("div");
+      el.className = "lroll";
+      el.style.setProperty("--rc", `var(--r-${d.rarity}, var(--gold))`);
+      const winner = rolls.find((x) => x.character_id === d.winner);
+      const solo = rolls.length === 1;
+      el.innerHTML =
+        `<div class="lhead"><span>${esc(d.boss)}</span><span>${esc(d.rarity)}</span></div>` +
+        `<div class="lname">${esc(d.name)}</div>` +
+        (solo ? "" : `<ol>${rolls.map((x) => `<li class="${x.character_id === d.winner ? "win" : ""}"><span>Need: ${esc(x.name)}</span><span class="n">${x.roll}</span></li>`).join("")}</ol>`) +
+        `<div class="lfoot">${d.mine ? "You receive" : `<b>${esc(winner ? winner.name : "?")}</b> receives`} <b>${esc(d.name)}</b>.</div>`;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.add("show"));
+      setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 400); }, solo ? 7000 : 11000);
+    }
+    poll();
+    setInterval(poll, 8000);
+  })();
 
   /* ======================================================================
    * Front page: tabs, validation, submit
@@ -731,6 +997,7 @@
   }
 
   function enterGame(username, password, remember) {
+    Village.signIn(username, password);
     const prefilled = remember && SavedLogin.save(username, password);
     const name = `<b>${esc(username)}</b>`;
     const msg = prefilled

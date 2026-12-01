@@ -50,7 +50,7 @@ class DataService
 
         // Calculate available tickets
         // Free: 1 ticket. Premium: base 1 + consecutive day bonus
-        $isPremium = $char->user && $char->user->account_type == 1;
+        $isPremium = $char->user && $char->user->account_type >= 1;
         $maxTickets = $isPremium ? (1 + (int) $char->daily_scratch_consecutive) : 1;
 
         $tickets = max(0, $maxTickets - $char->daily_scratch_count);

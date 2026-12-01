@@ -84,13 +84,7 @@ class ExecuteService
             return ['status' => 0, 'error' => 'Character not found'];
         }
 
-        if ($char->rank < Character::RANK_SPECIAL_JOUNIN && $char->level < 60) {
-            return [
-                'status' => 2,
-                'result' => 'Your character must pass the special jounin exam or higher or equal to level 60'
-            ];
-        }
-
-        return null;
+        // Village War: minimum level and a chosen village (database/data/villages.json "war")
+        return app(\App\Services\VillageWarService::class)->deny($char);
     }
 }

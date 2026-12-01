@@ -10,11 +10,57 @@ Sve značajne verzije ovog paketa. Projekat koristi jednostavnu šemu
 > je sada `docs/RESAVANJE-PROBLEMA.md`, a `README.en.md` više ne postoji (`README.md` je
 > na engleskom).
 
+## Shinobi Online — 2026-12-01
+
+### Promenjeno
+
+- **Posle borbe nazad na izbor protivnika**: kad se borba završi (pobeda, poraz ili
+  bekstvo), igra ponovo otvara panel iz kog je borba počela — Hunting Lodge, Mission
+  Room, Mythbeast Garden, boss eventi — umesto mape sela (`branding/swf/flow_patch.py`:
+  `BattleManager.SL_RETURN` + `MissionReward.closePop`).
+- **Hunting Lodge se brže otvara**: ikone bosova se čitaju iz malih SWF-ova
+  `enemy/hh/<id>.swf` (samo glava i slika za detalje, ukupno 146 KB) umesto celih
+  borbenih SWF-ova (4,3 MB). Pravi ih `branding/hunting/make_heads.py`.
+- **Originalni zvukovi svuda**: vraćena originalna muzika (`sounds/bgm|battle|click|xmas.mp3`
+  iz `branding/backup/sounds`) i originalni zvučni efekti u klijentu, panelima (gacha,
+  ispiti, Elemental Ars) i hibridnim skillovima (`branding/sfx/restore_sfx.py`). Build
+  skripte više ne ubacuju sopstvene efekte.
+
+### Ispravljeno
+
+- **"Reconnecting..." posle borbe**: klijent sada svaki pokušaj šalje novom vezom i
+  pokušava 40 × 5 s (ranije 6), pa rezultat borbe preživi restart servera/edge proxy-ja;
+  `HuntingHouse.finishHunting` na ponovljen zahtev vraća isti rezultat bez duple nagrade.
+
 ## Shinobi Online — 2026-11-30
 
 Radna kopija u folderu `Shinobi Online`.
 
 ### Dodato
+
+- **Sela**: pet sela (Hidden Ember / Gale / Tide / Thunder / Crag Village, po jedno za
+  svaki element). Posle prijave na stranici igre (`/play`) lik bez sela dobija prozor
+  za izbor; izbor je trajan, okvir stranice dobija boju sela, a lik dobija zastavu sela
+  (`back_9601`–`back_9605`). Podaci: `database/data/villages.json`; API:
+  `GET /api/v2/villages`, `POST /api/v2/characters/{id}/village` (i `village` pri
+  pravljenju lika preko `/api/v2/characters`, za Godot klijent).
+- **Rat sela (Village War)**: Arena (bivši Shadow War) se igra selo protiv sela. Odred
+  lika je njegovo selo, protivnici su iz drugih sela i sličnog nivoa, ulaz od nivoa 20.
+  Sezone traju nedelju dana i otvaraju se same; na kraju se računa pobedničko selo, a
+  nagrade stižu poštom (tabele nagrada u `villages.json` › `war`).
+- **Uklonjeni originalni logoi** iz klijenta, 11 panela i 2 misije (veliki „NINJA
+  SAGE/SAGA”, logoi na posterima i u uglovima ilustracija). Alati:
+  `branding/swf/logo_bitmap.py`, `branding/swf/image_patch.py`; spisak zamena:
+  `branding/backgrounds/panels/_logo_replacements.json`.
+
+### Popravljeno
+
+- **Oružja sa novim crtežom** (`wpn_9201`–`wpn_9306`, `wpn_9501`) su bila prevelika, a
+  lik ih je držao za kraj drške. `branding/items/weapon_fit.py` sada meri sečivo i
+  štitnik originala i novog crteža: sečivo dobija dužinu originala, a štitnik je tik
+  iznad ruke.
+
+### Dodato (ranije)
 
 - **Admin › Characters › lik › Gifts**: max nivo, zlato/tokeni/TP/SS, više itema,
   veština i ljubimaca odjednom (ljubimci odmah na izabranom nivou).

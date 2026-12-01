@@ -36,7 +36,7 @@ class SpinService
         }
 
         $user = User::find($char->user_id);
-        $maxSpins = ($user->account_type == 1) ? 2 : 1;
+        $maxSpins = ($user->account_type >= 1) ? 2 : 1;
 
         if ($char->daily_roulette_count >= $maxSpins) {
             return ['status' => 2]; // Already spun max times

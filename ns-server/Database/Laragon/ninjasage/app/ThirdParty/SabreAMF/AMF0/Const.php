@@ -25,7 +25,7 @@
         const DT_ARRAY       = 0x0a;
         const DT_DATE        = 0x0b;
         const DT_LONGSTRING  = 0x0c;
-        const DT_UNSUPPORTED = 0x0e;
+        const DT_UNSUPPORTED = 0x0d; // AMF0 spec: 0x0D unsupported, 0x0E recordset (was wrongly 0x0e)
         const DT_XML         = 0x0f;
         const DT_TYPEDOBJECT = 0x10;
         const DT_AMF3        = 0x11;

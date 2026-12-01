@@ -38,11 +38,37 @@ DISPLAY_EXACT = {
     "Byakko", "Ginkotsu", "Covid", "Hanyaoni", "Jyubi", "Genin", "Chunin",
     "Jounin", "Vadar...",
 }
-# glyph texts whose embedded font lacks the letters of the normal replacement:
-# the replacement used there instead (letters must exist in that font)
-GLYPH_FALLBACK = {
-    "Kage Guard": "Castle Guard",   # ArenaVillage, font 16 has no n/z
+# Shadow War squads are the five villages (database/data/villages.json; squad
+# index 0 assault, 1 ambush, 2 medic, 3 kage, 4 hq). Only whole labels are
+# replaced, never inside sentences ("a powerful Kage Squad" stays a phrase).
+EXACT_ONLY = {
+    "Assault Squad": "Hidden Ember Village", "Assault SQ": "Hidden Ember Village",
+    "Ambush Squad": "Hidden Gale Village", "Ambush SQ": "Hidden Gale Village",
+    "Medic Squad": "Hidden Tide Village", "Medic Guard": "Hidden Tide Village",
+    "Kage Squad": "Hidden Thunder Village", "Kazen Squad": "Hidden Thunder Village",
+    "Kage Guard Squad": "Hidden Thunder Village", "Kazen Guard Squad": "Hidden Thunder Village",
+    "Kage Guard": "Hidden Thunder Village",
+    "HQ Squad": "Hidden Crag Village", "HQ Guard": "Hidden Crag Village",
+    "No Squad": "No Village",
+    "Winner Squad Rewards": "Winning Village Rewards", "Every Squad Rewards": "Every Village Rewards",
+    # ArenaVillage card: "You are assigned to <village>" did not fit the field
+    'You are assigned to <font color="#ffff00">': 'Village: <font color="#ffff00">',
+    # premium accounts are gone (every account has the same rights): the account
+    # label under the character list is blanked
+    "Premium User": "", "Free User": "",
+    # the old premium emblem must not show anywhere (the word is kept for a
+    # future feature); badges/buttons are hidden by swf/hide_emblem.py
+    "GET EMBLEM": "", "Ninja Emblem": "", "Permanent Emblem": "", "Trial Emblem ": "",
+    "Emblem ": "", "(Emblem)" + chr(10) + "Emblem": "", "Must be Permanent Emblem User!": "",
+    "Emblem Ninjas cost 2000 tokens while Free Ninjas cost 3000 tokens respectively for following class changes.":
+        "Each following class change costs 2000 tokens.",
+    "You can buy slot using token, friendship kunai or buy emblem to instantly unlock all room":
+        "You can buy a slot using tokens or friendship kunai",
 }
+# glyph texts whose embedded font lacks the letters of the normal replacement:
+# the replacement used there instead (letters must exist in that font). Texts
+# without an entry are turned into edit texts with a font that has the letters.
+GLYPH_FALLBACK = {}
 # frame labels that game data uses as speaker keys (ConfrontingDeathDialogue
 # panel <-> "npc" in gamedata dialogues); renamed on both sides
 SPEAKERS = {
@@ -78,6 +104,7 @@ def exact():
     e.update(full)
     e.update(ui)
     e.update(BRAND)
+    e.update(EXACT_ONLY)
     return e
 
 

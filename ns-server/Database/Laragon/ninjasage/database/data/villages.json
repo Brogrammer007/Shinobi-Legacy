@@ -1,0 +1,88 @@
+{
+  "_comment": "The five villages of Shinobi Legacy. id = characters.village = Shadow War squad index (client Character.getSquadName: assault, ambush, medic, kage, hq). Colors are used by the web shell (play.html) and the village items.",
+  "villages": [
+    {
+      "id": 0,
+      "key": "ember",
+      "squad": "assault",
+      "name": "Hidden Ember Village",
+      "short": "Ember",
+      "element": "Fire",
+      "color": "#e0452b",
+      "color_dark": "#5c140b",
+      "motto": "Our will burns brighter than any forge.",
+      "description": "A fortress town built around an ever-burning forge. Its shinobi strike first and strike hard."
+    },
+    {
+      "id": 1,
+      "key": "gale",
+      "squad": "ambush",
+      "name": "Hidden Gale Village",
+      "short": "Gale",
+      "element": "Wind",
+      "color": "#3fbf6a",
+      "color_dark": "#0f3d1f",
+      "motto": "Unseen like the wind, everywhere at once.",
+      "description": "Terraced valleys swept by endless winds. Masters of ambush and swift strikes."
+    },
+    {
+      "id": 2,
+      "key": "tide",
+      "squad": "medic",
+      "name": "Hidden Tide Village",
+      "short": "Tide",
+      "element": "Water",
+      "color": "#2f8fe0",
+      "color_dark": "#0b2a4d",
+      "motto": "The tide always returns.",
+      "description": "A harbor village of bridges and canals. Its healers keep every comrade standing."
+    },
+    {
+      "id": 3,
+      "key": "thunder",
+      "squad": "kage",
+      "name": "Hidden Thunder Village",
+      "short": "Thunder",
+      "element": "Lightning",
+      "color": "#f2c230",
+      "color_dark": "#4d3a05",
+      "motto": "One flash, one victory.",
+      "description": "A mountaintop citadel crowned by storms. Its guardians protect the village leader."
+    },
+    {
+      "id": 4,
+      "key": "crag",
+      "squad": "hq",
+      "name": "Hidden Crag Village",
+      "short": "Crag",
+      "element": "Earth",
+      "color": "#b07a3c",
+      "color_dark": "#3b240c",
+      "motto": "We do not break. We endure.",
+      "description": "Carved into canyon walls, its stone halls have never fallen. Unshakable defenders."
+    }
+  ],
+  "war": {
+    "_comment": "Village War = the Arena (Shadow War code). Seasons start on Monday 00:00 and last season_days. At the end every village is ranked by its members' trophies; rewards are mailed (Mail > claim). Bracket keys and the number of items per bracket match the ArenaRewards panel slots: squad 5/5/4/3/2, winner_squad 4/1, top_global 3/3. squad = your place inside your own village, winner_squad = your place inside the winning village, top_global = your place among all players. Only characters with at least one trophy are rewarded.",
+    "min_level": 20,
+    "season_days": 7,
+    "rewards": {
+      "squad": {
+        "1-10": ["tokens_150", "gold_200000", "essential_06", "material_1067:5", "xp_percent_30"],
+        "11-20": ["tokens_100", "gold_150000", "essential_05", "material_1067:3", "xp_percent_20"],
+        "21-50": ["tokens_60", "gold_100000", "essential_04", "material_1067:2"],
+        "51-75": ["tokens_40", "gold_60000", "essential_03"],
+        "76-100": ["tokens_20", "gold_30000"]
+      },
+      "winner_squad": {
+        "1-5": ["tokens_300", "gold_300000", "essential_07", "material_1067:10"],
+        "6-10": ["tokens_150"]
+      },
+      "top_global": {
+        "1-5": ["tokens_500", "essential_08", "material_1067:15"],
+        "6-10": ["tokens_250", "essential_07", "material_1067:8"]
+      },
+      "league": {}
+    }
+  }
+}

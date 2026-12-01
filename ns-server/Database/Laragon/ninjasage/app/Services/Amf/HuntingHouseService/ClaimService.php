@@ -38,7 +38,7 @@ class ClaimService
         $settings      = \App\Models\GameConfig::get('hunting_house_settings', []);
         $freeAmount    = (int) ($settings['daily_claim_free']    ?? 5);
         $premiumAmount = (int) ($settings['daily_claim_premium'] ?? 10);
-        $amount = ($user->account_type == 1) ? $premiumAmount : $freeAmount;
+        $amount = ($user->account_type >= 1) ? $premiumAmount : $freeAmount;
 
         $char->hunting_house_date = $today;
         $char->save();

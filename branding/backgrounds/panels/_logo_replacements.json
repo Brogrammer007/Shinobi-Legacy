@@ -1,0 +1,278 @@
+{
+ "_comment": "Original logo bitmaps replaced in the panels (build_panels.py picks up <Panel>_<bitmapId>.png). Wide title logos: branding/swf/logo_bitmap.py <w> <h> <out>. Posters/corner watermarks: branding/swf/image_patch.py <source bitmap exported from branding/backup/swfpanels/<Panel>.swf> <out> '<ops>'. Same for the client (branding/backgrounds/client/<id>.png, build_client.py) and missions (branding/backgrounds/missions/<mission>_<id>.png, build_missions.py).",
+ "logo_bitmap": {
+  "ArenaVillage_907": [
+   512,
+   226
+  ],
+  "HalloweenMenu_76": [
+   512,
+   226
+  ],
+  "RedeemTicket_10": [
+   512,
+   226
+  ],
+  "SMissionMap_81": [
+   512,
+   226
+  ],
+  "SpecialJouninExam_3": [
+   512,
+   226
+  ],
+  "ExoticPackage_5": [
+   406,
+   286
+  ]
+ },
+ "image_patch": {
+  "JouninExam_16": [
+   {
+    "op": "board",
+    "rect": [
+     44,
+     198,
+     104,
+     88
+    ]
+   },
+   {
+    "op": "board",
+    "rect": [
+     168,
+     198,
+     104,
+     88
+    ]
+   },
+   {
+    "op": "wood",
+    "rect": [
+     292,
+     198,
+     74,
+     88
+    ],
+    "tolerance": 24
+   },
+   {
+    "op": "logo",
+    "rect": [
+     50,
+     202,
+     92,
+     80
+    ],
+    "alpha": 0.62
+   },
+   {
+    "op": "logo",
+    "rect": [
+     174,
+     202,
+     92,
+     80
+    ],
+    "alpha": 0.62
+   }
+  ],
+  "JouninExam_17": [
+   {
+    "op": "board",
+    "rect": [
+     38,
+     206,
+     80,
+     76
+    ]
+   },
+   {
+    "op": "board",
+    "rect": [
+     130,
+     206,
+     80,
+     76
+    ]
+   },
+   {
+    "op": "wood",
+    "rect": [
+     222,
+     206,
+     62,
+     76
+    ],
+    "tolerance": 24
+   },
+   {
+    "op": "logo",
+    "rect": [
+     40,
+     210,
+     76,
+     66
+    ]
+   },
+   {
+    "op": "logo",
+    "rect": [
+     132,
+     210,
+     76,
+     66
+    ]
+   }
+  ],
+  "NinjaTutorExam_13": [
+   {
+    "op": "board",
+    "rect": [
+     38,
+     206,
+     80,
+     76
+    ]
+   },
+   {
+    "op": "board",
+    "rect": [
+     130,
+     206,
+     80,
+     76
+    ]
+   },
+   {
+    "op": "wood",
+    "rect": [
+     222,
+     206,
+     62,
+     76
+    ],
+    "tolerance": 24
+   },
+   {
+    "op": "logo",
+    "rect": [
+     40,
+     210,
+     76,
+     66
+    ]
+   },
+   {
+    "op": "logo",
+    "rect": [
+     132,
+     210,
+     76,
+     66
+    ]
+   }
+  ],
+  "SMissionMap_79": [
+   {
+    "op": "shade",
+    "rect": [
+     0,
+     112,
+     86,
+     63
+    ],
+    "color": "#1a1030",
+    "alpha": 0.97
+   },
+   {
+    "op": "logo",
+    "rect": [
+     6,
+     116,
+     72,
+     56
+    ]
+   }
+  ],
+  "SpecialJouninExam_1": [
+   {
+    "op": "shade",
+    "rect": [
+     735,
+     600,
+     240,
+     190
+    ],
+    "color": "#14070a",
+    "alpha": 1,
+    "core": 0.62
+   },
+   {
+    "op": "logo",
+    "rect": [
+     778,
+     645,
+     156,
+     118
+    ],
+    "alpha": 0.85
+   }
+  ]
+ },
+ "client": {
+  "765": {
+   "logo_bitmap": [
+    512,
+    226
+   ]
+  }
+ },
+ "missions": {
+  "mission_132_49": {
+   "logo_bitmap": [
+    512,
+    226
+   ]
+  },
+  "mission_249_72": {
+   "logo_bitmap": [
+    512,
+    226
+   ]
+  },
+  "mission_132_54": {
+   "image_patch": [
+    {
+     "op": "clone",
+     "rect": [
+      36,
+      470,
+      226,
+      30
+     ],
+     "from": [
+      0,
+      -36
+     ],
+     "feather": 7
+    },
+    {
+     "op": "clone",
+     "rect": [
+      36,
+      470,
+      226,
+      30
+     ],
+     "from": [
+      0,
+      -36
+     ],
+     "feather": 2
+    }
+   ],
+   "note": "stock photo watermark URL"
+  }
+ }
+}

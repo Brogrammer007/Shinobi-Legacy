@@ -63,7 +63,7 @@ class LeaderboardService
 
     private function buildPlayers(?int $squadFilter = null): array
     {
-        $activeSeason = ShadowWarSeason::where('active', true)->orderByDesc('num')->first();
+        $activeSeason = app(\App\Services\VillageWarService::class)->currentSeason();
         if (!$activeSeason) {
             return [[], [0, 0, 0, 0, 0]];
         }

@@ -1,983 +1,1091 @@
 {
-  "_doc": "Spec for make_items.py. id: new item id (set/hair WITHOUT _0/_1). base: existing item to copy (same rule). theme: gold|crimson|shadow|frost|jade|violet (see THEMES). Any library field (level, damage, price_gold, price_tokens, premium, attack_type, sell_price...) overrides the base. name_0/name_1 and description_0/description_1 give per-gender names. effects: passive effects for wpn/back/accessory (omitted = copy base). shop: normal|pvp|clan|crew or null. rename_instances: rename root instance names (hair_color_1 -> hair_tone_1 locks the baked hair colour).",
-  "items": [
+ "_doc": "Spec for make_items.py. id: new item id (set/hair WITHOUT _0/_1). base: existing item to copy (same rule). theme: gold|crimson|shadow|frost|jade|violet (see THEMES). Any library field (level, damage, price_gold, price_tokens, premium, attack_type, sell_price...) overrides the base. name_0/name_1 and description_0/description_1 give per-gender names. effects: passive effects for wpn/back/accessory (omitted = copy base). shop: normal|pvp|clan|crew or null. art (weapons): fitted by weapon_fit.py on the base blade; optional \"size\" scales the blade length. rename_instances: rename root instance names (hair_color_1 -> hair_tone_1 locks the baked hair colour).",
+ "items": [
+  {
+   "id": "wpn_9101",
+   "base": "wpn_49",
+   "theme": "gold",
+   "name": "Moonlit Gold Katana",
+   "description": "A katana forged under a full moon and gilded with temple gold. Increase damage by 3%.",
+   "level": 25,
+   "damage": 120,
+   "price_gold": 9500,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
     {
-      "id": "wpn_9101",
-      "base": "wpn_49",
-      "theme": "gold",
-      "name": "Moonlit Gold Katana",
-      "description": "A katana forged under a full moon and gilded with temple gold. Increase damage by 3%.",
-      "level": 25,
-      "damage": 120,
-      "price_gold": 9500,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 3
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9102",
-      "base": "wpn_07",
-      "theme": "crimson",
-      "name": "Crimson Tide Blade",
-      "description": "The Ocean Sword reforged in a blood-red tide. 30% chance to inflict Bleeding (1% HP for 2 turns) after a weapon attack.",
-      "level": 30,
-      "damage": 140,
-      "price_gold": 14000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "type": "Debuff",
-          "target": "enemy",
-          "effect": "inflict_bleeding",
-          "effect_name": "Bleeding",
-          "duration": 2,
-          "calc_type": "percent",
-          "amount": 1,
-          "chance": 30
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "set_9101",
-      "base": "set_13",
-      "theme": "shadow",
-      "name_0": "Shadowveil Combat Armor",
-      "name_1": "Shadowveil Fitted Garb",
-      "description": "Battle armor dyed in midnight ink for night raids.",
-      "level": 10,
-      "price_gold": 60000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "set_9102",
-      "base": "set_29",
-      "theme": "frost",
-      "name_0": "Frostbound Wanderer Suit",
-      "name_1": "Frostbound Wanderer Dress",
-      "description": "Travelling gear of the wandering ninja of the northern passes, pale as fresh snow.",
-      "level": 20,
-      "price_gold": 90000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9101",
-      "base": "hair_243",
-      "theme": "frost",
-      "name": "Frost Fox Ninja Mask",
-      "description": "A fox mask carved from glacier ice. Your own hair colour shows through.",
-      "level": 1,
-      "price_gold": 40000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "back_9101",
-      "base": "back_08",
-      "theme": "crimson",
-      "name": "War Flag: Crimson Moon",
-      "description": "Banner of a clan that only marches under a red moon. Recover 3% CP every turn.",
-      "level": 40,
-      "price_gold": 11000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "cp_recover",
-          "effect_name": "Recover CP",
-          "calc_type": "percent",
-          "amount": 3
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9201",
-      "base": "wpn_49",
-      "theme": "none",
-      "art": {
-        "part": "dragonfang_odachi",
-        "grip": 0.13,
-        "fx": "shine"
-      },
-      "name": "Dragonfang Odachi",
-      "description": "A towering blade guarded by a golden dragon. Increase damage by 5%.",
-      "level": 35,
-      "damage": 185,
-      "price_gold": 18000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 5
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9202",
-      "base": "wpn_01",
-      "theme": "none",
-      "art": {
-        "part": "stormcaller_kunai",
-        "fx": "lightning",
-        "grip": 0.2
-      },
-      "name": "Stormcaller Kunai",
-      "description": "A kunai that hums with captured lightning. 25% chance to inflict Bleeding (1% HP for 2 turns).",
-      "level": 18,
-      "damage": 82,
-      "price_gold": 7500,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "type": "Debuff",
-          "target": "enemy",
-          "effect": "inflict_bleeding",
-          "effect_name": "Bleeding",
-          "duration": 2,
-          "calc_type": "percent",
-          "amount": 1,
-          "chance": 25
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9203",
-      "base": "wpn_155",
-      "theme": "none",
-      "art": {
-        "part": "lotus_moon_naginata",
-        "anchor": "center",
-        "grip": 0.4,
-        "fx": "shine"
-      },
-      "name": "Lotus Moon Naginata",
-      "description": "A crescent polearm blessed at the lotus shrine. Increase damage by 6%.",
-      "level": 45,
-      "damage": 230,
-      "price_gold": 26000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 6
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9204",
-      "base": "wpn_49",
-      "theme": "none",
-      "art": {
-        "part": "ember_wolf_katana",
-        "grip": 0.12,
-        "fx": "fire"
-      },
-      "name": "Ember Wolf Katana",
-      "description": "Its edge never cools. 30% chance to inflict Bleeding (1% HP for 3 turns).",
-      "level": 40,
-      "damage": 205,
-      "price_gold": 22000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "type": "Debuff",
-          "target": "enemy",
-          "effect": "inflict_bleeding",
-          "effect_name": "Bleeding",
-          "duration": 3,
-          "calc_type": "percent",
-          "amount": 1,
-          "chance": 30
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9205",
-      "base": "wpn_01",
-      "theme": "none",
-      "art": {
-        "part": "void_fang_kunai",
-        "fx": "aura",
-        "grip": 0.2
-      },
-      "name": "Void Fang Kunai",
-      "description": "A shard of the void bound to a silver ring. Increase damage by 4%.",
-      "level": 28,
-      "damage": 130,
-      "price_gold": 12000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 4
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "back_9201",
-      "base": "back_23",
-      "theme": "none",
-      "art": {
-        "part": "celestial_moth_wings"
-      },
-      "name": "Celestial Moth Wings",
-      "description": "Wings woven from the night sky. Recover 3% CP every turn.",
-      "level": 30,
-      "price_gold": 20000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "cp_recover",
-          "effect_name": "Recover CP",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 3,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "back_9202",
-      "base": "back_23",
-      "theme": "none",
-      "art": {
-        "part": "phoenix_flame_wings"
-      },
-      "name": "Phoenix Flame Wings",
-      "description": "Rebirth burns in every feather. Increase dodge by 4%.",
-      "level": 45,
-      "price_gold": 32000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "dodge_increase",
-          "effect_name": "Increase Dodge",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 4,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "back_9203",
-      "base": "back_03",
-      "theme": "none",
-      "art": {
-        "part": "twin_moon_blades"
-      },
-      "name": "Twin Moon Blades",
-      "description": "Two sheathed blades carried for the darkest nights. Increase dodge by 3%.",
-      "level": 25,
-      "price_gold": 15000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "dodge_increase",
-          "effect_name": "Increase Dodge",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 3,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "back_9204",
-      "base": "back_07",
-      "theme": "none",
-      "art": {
-        "part": "crimson_sage_scroll"
-      },
-      "name": "Crimson Sage Scroll",
-      "description": "A scroll of forbidden arts sealed in crimson. Recover 2% CP every turn.",
-      "level": 20,
-      "price_gold": 12000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "cp_recover",
-          "effect_name": "Recover CP",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 2,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "set_9201",
-      "base": "set_941",
-      "theme": "duskcloud",
-      "name_0": "Duskcloud Order Cloak",
-      "name_1": "Duskcloud Order Cloak",
-      "description": "The cloak of a secret order that gathers under violet clouds at dusk.",
-      "level": 40,
-      "price_gold": 150000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "set_9202",
-      "base": "set_941",
-      "theme": "goldcloud",
-      "name_0": "Golden Dawn Order Cloak",
-      "name_1": "Golden Dawn Order Cloak",
-      "description": "Worn by the order's elite, its clouds glow like the first light of dawn.",
-      "level": 55,
-      "price_gold": 220000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "set_9203",
-      "base": "set_941",
-      "theme": "azurecloud",
-      "name_0": "Azure Storm Order Cloak",
-      "name_1": "Azure Storm Order Cloak",
-      "description": "A storm-blue cloak for the order's wandering hunters.",
-      "level": 30,
-      "price_gold": 110000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9301",
-      "base": "wpn_09",
-      "theme": "none",
-      "art": {
-        "part": "sharkscale_greatblade",
-        "grip": 0.11,
-        "fx": "shine"
-      },
-      "name": "Sharkscale Greatblade",
-      "description": "A living blade of shark scales that gnaws at the enemy's chakra. Increase damage by 8%.",
-      "level": 60,
-      "damage": 360,
-      "price_gold": 40000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 8
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9302",
-      "base": "wpn_2157",
-      "theme": "none",
-      "art": {
-        "part": "headsplitter_cleaver",
-        "grip": 0.1,
-        "fx": "shine"
-      },
-      "name": "Headsplitter Cleaver",
-      "description": "A giant cleaver that mends itself with the blood it spills. 35% chance to inflict Bleeding (1% HP for 3 turns).",
-      "level": 55,
-      "damage": 330,
-      "price_gold": 36000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "type": "Debuff",
-          "target": "enemy",
-          "effect": "inflict_bleeding",
-          "effect_name": "Bleeding",
-          "duration": 3,
-          "calc_type": "percent",
-          "amount": 1,
-          "chance": 35
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9303",
-      "base": "wpn_49",
-      "theme": "none",
-      "art": {
-        "part": "serpent_grass_chokuto",
-        "grip": 0.11,
-        "fx": "shine"
-      },
-      "name": "Serpent Grass Chokuto",
-      "description": "A plain straight blade said to cut through any steel. Increase damage by 7%.",
-      "level": 50,
-      "damage": 300,
-      "price_gold": 32000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 7
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9304",
-      "base": "wpn_49",
-      "theme": "none",
-      "art": {
-        "part": "twin_thunder_fang",
-        "grip": 0.11,
-        "fx": "lightning"
-      },
-      "name": "Twin Thunder Fang",
-      "description": "A jagged blade that channels lightning into every strike. Increase damage by 6%.",
-      "level": 48,
-      "damage": 290,
-      "price_gold": 30000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 6
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9305",
-      "base": "wpn_49",
-      "theme": "none",
-      "art": {
-        "part": "hollow_needle_blade",
-        "grip": 0.18,
-        "fx": "shine"
-      },
-      "name": "Hollow Needle Blade",
-      "description": "A needle sword whose wire stitches foes together. 30% chance to inflict Bleeding (1% HP for 2 turns).",
-      "level": 42,
-      "damage": 250,
-      "price_gold": 26000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "type": "Debuff",
-          "target": "enemy",
-          "effect": "inflict_bleeding",
-          "effect_name": "Bleeding",
-          "duration": 2,
-          "calc_type": "percent",
-          "amount": 1,
-          "chance": 30
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9306",
-      "base": "wpn_49",
-      "theme": "none",
-      "art": {
-        "part": "ethereal_seal_blade",
-        "grip": 0.09,
-        "fx": "fire"
-      },
-      "name": "Ethereal Seal Blade",
-      "description": "A blade of spirit flame that seals what it pierces. Increase damage by 10%.",
-      "level": 70,
-      "damage": 420,
-      "price_gold": 80000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 10
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "accessory_9301",
-      "base": "accessory_2003",
-      "theme": "none",
-      "art": {
-        "part": "crimson_triad_eye"
-      },
-      "name": "Crimson Triad Eye",
-      "description": "A blood-red eye that reads every move. Increase accuracy by 6%.",
-      "level": 35,
-      "price_gold": 30000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "accuracy_increase",
-          "effect_name": "Increase Accuracy",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 6,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "accessory_9302",
-      "base": "accessory_2003",
-      "theme": "none",
-      "art": {
-        "part": "kaleido_bloom_eye"
-      },
-      "name": "Kaleido Bloom Eye",
-      "description": "An awakened eye with a blooming pattern. Increase damage by 7%.",
-      "level": 60,
-      "price_gold": 75000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 7,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "accessory_9303",
-      "base": "accessory_2003",
-      "theme": "none",
-      "art": {
-        "part": "ripple_star_eye"
-      },
-      "name": "Ripple Star Eye",
-      "description": "A legendary rippled eye that bends chakra itself. Increase max CP by 10%.",
-      "level": 70,
-      "price_gold": 90000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "max_cp_increase",
-          "effect_name": "Increase Max CP",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 10,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "accessory_9304",
-      "base": "accessory_2003",
-      "theme": "none",
-      "art": {
-        "part": "pale_moon_eye"
-      },
-      "name": "Pale Moon Eye",
-      "description": "A pale eye that sees through every disguise. Increase dodge by 6%.",
-      "level": 40,
-      "price_gold": 40000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "dodge_increase",
-          "effect_name": "Increase Dodge",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 6,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "accessory_9305",
-      "base": "accessory_2003",
-      "theme": "none",
-      "art": {
-        "part": "serpent_gold_eye"
-      },
-      "name": "Serpent Gold Eye",
-      "description": "Golden eyes of a sage who borrows nature's power. Recover 3% HP & CP every turn.",
-      "level": 50,
-      "price_gold": 55000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "hp_cp_recover",
-          "effect_name": "Recover HP & CP",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 3,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "accessory_9306",
-      "base": "accessory_2003",
-      "theme": "none",
-      "art": {
-        "part": "starfall_eye"
-      },
-      "name": "Starfall Eye",
-      "description": "A sapphire eye shining with a falling star. Increase purify chance by 8%.",
-      "level": 45,
-      "price_gold": 45000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "purify_increase",
-          "effect_name": "Increase Purify Chance",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 8,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9511",
-      "base": "hair_20",
-      "theme": "sunburst",
-      "name": "Sunburst Spiky Hair",
-      "description": "Wild golden spikes of a loud, never-give-up ninja.",
-      "level": 1,
-      "price_gold": 25000,
-      "price_tokens": 0,
-      "premium": false,
-      "rename_instances": {
-        "hair_color_1": "hair_tone_1",
-        "hair_color_2": "hair_tone_2"
-      },
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9512",
-      "base": "hair_12",
-      "theme": "raven",
-      "name": "Raven Edge Hair",
-      "description": "Sharp blue-black locks of a lone avenger.",
-      "level": 1,
-      "price_gold": 25000,
-      "price_tokens": 0,
-      "premium": false,
-      "rename_instances": {
-        "hair_color_1": "hair_tone_1",
-        "hair_color_2": "hair_tone_2"
-      },
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9513",
-      "base": "hair_33",
-      "theme": "silver",
-      "name": "Hermit Sage Mane",
-      "description": "A wild white mane with a horned headband, worn by a wandering sage.",
-      "level": 1,
-      "price_gold": 30000,
-      "price_tokens": 0,
-      "premium": false,
-      "rename_instances": {
-        "hair_color_1": "hair_tone_1",
-        "hair_color_2": "hair_tone_2"
-      },
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9514",
-      "base": "hair_80",
-      "theme": "indigo",
-      "name": "Moonlit Hime Hair",
-      "description": "Long indigo hair of a gentle heiress with pale moon eyes.",
-      "level": 1,
-      "price_gold": 25000,
-      "price_tokens": 0,
-      "premium": false,
-      "rename_instances": {
-        "hair_color_1": "hair_tone_1",
-        "hair_color_2": "hair_tone_2"
-      },
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9515",
-      "base": "hair_65",
-      "theme": "scarlet",
-      "name": "Crimson Sand Hair",
-      "description": "Short crimson hair of the silent sand warrior.",
-      "level": 1,
-      "price_gold": 25000,
-      "price_tokens": 0,
-      "premium": false,
-      "rename_instances": {
-        "hair_color_1": "hair_tone_1",
-        "hair_color_2": "hair_tone_2"
-      },
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9516",
-      "base": "hair_22",
-      "theme": "blossom",
-      "name": "Blossom Bob Hair",
-      "description": "A cherry-pink bob for a medic with a mighty punch.",
-      "level": 1,
-      "price_gold": 25000,
-      "price_tokens": 0,
-      "premium": false,
-      "rename_instances": {
-        "hair_color_1": "hair_tone_1",
-        "hair_color_2": "hair_tone_2"
-      },
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9501",
-      "base": "hair_395",
-      "theme": "none",
-      "art": {
-        "part": "wolf_shadow_mask"
-      },
-      "name": "Wolf Shadow Ops Mask",
-      "description": "Porcelain wolf mask of the village's secret guard.",
-      "level": 20,
-      "price_gold": 45000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9502",
-      "base": "hair_395",
-      "theme": "none",
-      "art": {
-        "part": "hawk_shadow_mask"
-      },
-      "name": "Hawk Shadow Ops Mask",
-      "description": "Porcelain hawk mask of the village's secret guard.",
-      "level": 25,
-      "price_gold": 50000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "hair_9503",
-      "base": "hair_395",
-      "theme": "none",
-      "art": {
-        "part": "cat_shadow_mask"
-      },
-      "name": "Cat Shadow Ops Mask",
-      "description": "Porcelain cat mask of the village's secret guard.",
-      "level": 30,
-      "price_gold": 55000,
-      "price_tokens": 0,
-      "premium": false,
-      "shop": "normal"
-    },
-    {
-      "id": "wpn_9501",
-      "base": "wpn_01",
-      "theme": "none",
-      "art": {
-        "part": "trident_seal_kunai",
-        "grip": 0.2,
-        "fx": "shine"
-      },
-      "name": "Trident Seal Kunai",
-      "description": "A three-pronged kunai marked with a teleport seal. Increase damage by 5%.",
-      "level": 32,
-      "damage": 160,
-      "price_gold": 20000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "effect": "damage_increase",
-          "effect_name": "Increase Damage",
-          "calc_type": "percent",
-          "amount": 5
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "back_9501",
-      "base": "back_303",
-      "theme": "none",
-      "art": {
-        "part": "desert_sand_gourd"
-      },
-      "name": "Desert Sand Gourd",
-      "description": "A gourd full of living sand that shields its bearer. Reduce damage taken by 4%.",
-      "level": 35,
-      "price_gold": 30000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "damage_reduce",
-          "effect_name": "Reduce Damage",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 4,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "back_9502",
-      "base": "back_25",
-      "theme": "none",
-      "art": {
-        "part": "tempest_battle_fan"
-      },
-      "name": "Tempest Battle Fan",
-      "description": "A giant war fan that raises gales with a single swing. Increase dodge by 5%.",
-      "level": 30,
-      "price_gold": 28000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "dodge_increase",
-          "effect_name": "Increase Dodge",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 5,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
-    },
-    {
-      "id": "back_9503",
-      "base": "back_34",
-      "theme": "none",
-      "art": {
-        "part": "grand_summoning_scroll",
-        "rot90": true
-      },
-      "name": "Grand Summoning Scroll",
-      "description": "A summoning contract sealed in red. Recover 3% CP every turn.",
-      "level": 25,
-      "price_gold": 22000,
-      "price_tokens": 0,
-      "premium": false,
-      "effects": [
-        {
-          "passive": true,
-          "type": "Buff",
-          "target": "self",
-          "effect": "cp_recover",
-          "effect_name": "Recover CP",
-          "duration": 0,
-          "calc_type": "percent",
-          "amount": 3,
-          "chance": 100
-        }
-      ],
-      "shop": "normal"
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 3
     }
-  ]
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9102",
+   "base": "wpn_07",
+   "theme": "crimson",
+   "name": "Crimson Tide Blade",
+   "description": "The Ocean Sword reforged in a blood-red tide. 30% chance to inflict Bleeding (1% HP for 2 turns) after a weapon attack.",
+   "level": 30,
+   "damage": 140,
+   "price_gold": 14000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "type": "Debuff",
+     "target": "enemy",
+     "effect": "inflict_bleeding",
+     "effect_name": "Bleeding",
+     "duration": 2,
+     "calc_type": "percent",
+     "amount": 1,
+     "chance": 30
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "set_9101",
+   "base": "set_13",
+   "theme": "shadow",
+   "name_0": "Shadowveil Combat Armor",
+   "name_1": "Shadowveil Fitted Garb",
+   "description": "Battle armor dyed in midnight ink for night raids.",
+   "level": 10,
+   "price_gold": 60000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "set_9102",
+   "base": "set_29",
+   "theme": "frost",
+   "name_0": "Frostbound Wanderer Suit",
+   "name_1": "Frostbound Wanderer Dress",
+   "description": "Travelling gear of the wandering ninja of the northern passes, pale as fresh snow.",
+   "level": 20,
+   "price_gold": 90000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9101",
+   "base": "hair_243",
+   "theme": "frost",
+   "name": "Frost Fox Ninja Mask",
+   "description": "A fox mask carved from glacier ice. Your own hair colour shows through.",
+   "level": 1,
+   "price_gold": 40000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "back_9101",
+   "base": "back_08",
+   "theme": "crimson",
+   "name": "War Flag: Crimson Moon",
+   "description": "Banner of a clan that only marches under a red moon. Recover 3% CP every turn.",
+   "level": 40,
+   "price_gold": 11000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "cp_recover",
+     "effect_name": "Recover CP",
+     "calc_type": "percent",
+     "amount": 3
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9201",
+   "base": "wpn_49",
+   "theme": "none",
+   "art": {
+    "part": "dragonfang_odachi",
+    "fx": "shine"
+   },
+   "name": "Dragonfang Odachi",
+   "description": "A towering blade guarded by a golden dragon. Increase damage by 5%.",
+   "level": 35,
+   "damage": 185,
+   "price_gold": 18000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 5
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9202",
+   "base": "wpn_01",
+   "theme": "none",
+   "art": {
+    "part": "stormcaller_kunai",
+    "fx": "lightning"
+   },
+   "name": "Stormcaller Kunai",
+   "description": "A kunai that hums with captured lightning. 25% chance to inflict Bleeding (1% HP for 2 turns).",
+   "level": 18,
+   "damage": 82,
+   "price_gold": 7500,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "type": "Debuff",
+     "target": "enemy",
+     "effect": "inflict_bleeding",
+     "effect_name": "Bleeding",
+     "duration": 2,
+     "calc_type": "percent",
+     "amount": 1,
+     "chance": 25
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9203",
+   "base": "wpn_155",
+   "theme": "none",
+   "art": {
+    "part": "lotus_moon_naginata",
+    "anchor": "center",
+    "fx": "shine"
+   },
+   "name": "Lotus Moon Naginata",
+   "description": "A crescent polearm blessed at the lotus shrine. Increase damage by 6%.",
+   "level": 45,
+   "damage": 230,
+   "price_gold": 26000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 6
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9204",
+   "base": "wpn_49",
+   "theme": "none",
+   "art": {
+    "part": "ember_wolf_katana",
+    "fx": "fire"
+   },
+   "name": "Ember Wolf Katana",
+   "description": "Its edge never cools. 30% chance to inflict Bleeding (1% HP for 3 turns).",
+   "level": 40,
+   "damage": 205,
+   "price_gold": 22000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "type": "Debuff",
+     "target": "enemy",
+     "effect": "inflict_bleeding",
+     "effect_name": "Bleeding",
+     "duration": 3,
+     "calc_type": "percent",
+     "amount": 1,
+     "chance": 30
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9205",
+   "base": "wpn_01",
+   "theme": "none",
+   "art": {
+    "part": "void_fang_kunai",
+    "fx": "aura"
+   },
+   "name": "Void Fang Kunai",
+   "description": "A shard of the void bound to a silver ring. Increase damage by 4%.",
+   "level": 28,
+   "damage": 130,
+   "price_gold": 12000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 4
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "back_9201",
+   "base": "back_23",
+   "theme": "none",
+   "art": {
+    "part": "celestial_moth_wings"
+   },
+   "name": "Celestial Moth Wings",
+   "description": "Wings woven from the night sky. Recover 3% CP every turn.",
+   "level": 30,
+   "price_gold": 20000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "cp_recover",
+     "effect_name": "Recover CP",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 3,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "back_9202",
+   "base": "back_23",
+   "theme": "none",
+   "art": {
+    "part": "phoenix_flame_wings"
+   },
+   "name": "Phoenix Flame Wings",
+   "description": "Rebirth burns in every feather. Increase dodge by 4%.",
+   "level": 45,
+   "price_gold": 32000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "dodge_increase",
+     "effect_name": "Increase Dodge",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 4,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "back_9203",
+   "base": "back_03",
+   "theme": "none",
+   "art": {
+    "part": "twin_moon_blades"
+   },
+   "name": "Twin Moon Blades",
+   "description": "Two sheathed blades carried for the darkest nights. Increase dodge by 3%.",
+   "level": 25,
+   "price_gold": 15000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "dodge_increase",
+     "effect_name": "Increase Dodge",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 3,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "back_9204",
+   "base": "back_07",
+   "theme": "none",
+   "art": {
+    "part": "crimson_sage_scroll"
+   },
+   "name": "Crimson Sage Scroll",
+   "description": "A scroll of forbidden arts sealed in crimson. Recover 2% CP every turn.",
+   "level": 20,
+   "price_gold": 12000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "cp_recover",
+     "effect_name": "Recover CP",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 2,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "set_9201",
+   "base": "set_941",
+   "theme": "duskcloud",
+   "name_0": "Duskcloud Order Cloak",
+   "name_1": "Duskcloud Order Cloak",
+   "description": "The cloak of a secret order that gathers under violet clouds at dusk.",
+   "level": 40,
+   "price_gold": 150000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "set_9202",
+   "base": "set_941",
+   "theme": "goldcloud",
+   "name_0": "Golden Dawn Order Cloak",
+   "name_1": "Golden Dawn Order Cloak",
+   "description": "Worn by the order's elite, its clouds glow like the first light of dawn.",
+   "level": 55,
+   "price_gold": 220000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "set_9203",
+   "base": "set_941",
+   "theme": "azurecloud",
+   "name_0": "Azure Storm Order Cloak",
+   "name_1": "Azure Storm Order Cloak",
+   "description": "A storm-blue cloak for the order's wandering hunters.",
+   "level": 30,
+   "price_gold": 110000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9301",
+   "base": "wpn_09",
+   "theme": "none",
+   "art": {
+    "part": "sharkscale_greatblade",
+    "fx": "shine"
+   },
+   "name": "Sharkscale Greatblade",
+   "description": "A living blade of shark scales that gnaws at the enemy's chakra. Increase damage by 8%.",
+   "level": 60,
+   "damage": 360,
+   "price_gold": 40000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 8
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9302",
+   "base": "wpn_2157",
+   "theme": "none",
+   "art": {
+    "part": "headsplitter_cleaver",
+    "fx": "shine"
+   },
+   "name": "Headsplitter Cleaver",
+   "description": "A giant cleaver that mends itself with the blood it spills. 35% chance to inflict Bleeding (1% HP for 3 turns).",
+   "level": 55,
+   "damage": 330,
+   "price_gold": 36000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "type": "Debuff",
+     "target": "enemy",
+     "effect": "inflict_bleeding",
+     "effect_name": "Bleeding",
+     "duration": 3,
+     "calc_type": "percent",
+     "amount": 1,
+     "chance": 35
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9303",
+   "base": "wpn_49",
+   "theme": "none",
+   "art": {
+    "part": "serpent_grass_chokuto",
+    "fx": "shine"
+   },
+   "name": "Serpent Grass Chokuto",
+   "description": "A plain straight blade said to cut through any steel. Increase damage by 7%.",
+   "level": 50,
+   "damage": 300,
+   "price_gold": 32000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 7
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9304",
+   "base": "wpn_49",
+   "theme": "none",
+   "art": {
+    "part": "twin_thunder_fang",
+    "fx": "lightning"
+   },
+   "name": "Twin Thunder Fang",
+   "description": "A jagged blade that channels lightning into every strike. Increase damage by 6%.",
+   "level": 48,
+   "damage": 290,
+   "price_gold": 30000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 6
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9305",
+   "base": "wpn_49",
+   "theme": "none",
+   "art": {
+    "part": "hollow_needle_blade",
+    "fx": "shine"
+   },
+   "name": "Hollow Needle Blade",
+   "description": "A needle sword whose wire stitches foes together. 30% chance to inflict Bleeding (1% HP for 2 turns).",
+   "level": 42,
+   "damage": 250,
+   "price_gold": 26000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "type": "Debuff",
+     "target": "enemy",
+     "effect": "inflict_bleeding",
+     "effect_name": "Bleeding",
+     "duration": 2,
+     "calc_type": "percent",
+     "amount": 1,
+     "chance": 30
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9306",
+   "base": "wpn_49",
+   "theme": "none",
+   "art": {
+    "part": "ethereal_seal_blade",
+    "fx": "fire"
+   },
+   "name": "Ethereal Seal Blade",
+   "description": "A blade of spirit flame that seals what it pierces. Increase damage by 10%.",
+   "level": 70,
+   "damage": 420,
+   "price_gold": 80000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 10
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "accessory_9301",
+   "base": "accessory_2003",
+   "theme": "none",
+   "art": {
+    "part": "crimson_triad_eye"
+   },
+   "name": "Crimson Triad Eye",
+   "description": "A blood-red eye that reads every move. Increase accuracy by 6%.",
+   "level": 35,
+   "price_gold": 30000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "accuracy_increase",
+     "effect_name": "Increase Accuracy",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 6,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "accessory_9302",
+   "base": "accessory_2003",
+   "theme": "none",
+   "art": {
+    "part": "kaleido_bloom_eye"
+   },
+   "name": "Kaleido Bloom Eye",
+   "description": "An awakened eye with a blooming pattern. Increase damage by 7%.",
+   "level": 60,
+   "price_gold": 75000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 7,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "accessory_9303",
+   "base": "accessory_2003",
+   "theme": "none",
+   "art": {
+    "part": "ripple_star_eye"
+   },
+   "name": "Ripple Star Eye",
+   "description": "A legendary rippled eye that bends chakra itself. Increase max CP by 10%.",
+   "level": 70,
+   "price_gold": 90000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "max_cp_increase",
+     "effect_name": "Increase Max CP",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 10,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "accessory_9304",
+   "base": "accessory_2003",
+   "theme": "none",
+   "art": {
+    "part": "pale_moon_eye"
+   },
+   "name": "Pale Moon Eye",
+   "description": "A pale eye that sees through every disguise. Increase dodge by 6%.",
+   "level": 40,
+   "price_gold": 40000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "dodge_increase",
+     "effect_name": "Increase Dodge",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 6,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "accessory_9305",
+   "base": "accessory_2003",
+   "theme": "none",
+   "art": {
+    "part": "serpent_gold_eye"
+   },
+   "name": "Serpent Gold Eye",
+   "description": "Golden eyes of a sage who borrows nature's power. Recover 3% HP & CP every turn.",
+   "level": 50,
+   "price_gold": 55000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "hp_cp_recover",
+     "effect_name": "Recover HP & CP",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 3,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "accessory_9306",
+   "base": "accessory_2003",
+   "theme": "none",
+   "art": {
+    "part": "starfall_eye"
+   },
+   "name": "Starfall Eye",
+   "description": "A sapphire eye shining with a falling star. Increase purify chance by 8%.",
+   "level": 45,
+   "price_gold": 45000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "purify_increase",
+     "effect_name": "Increase Purify Chance",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 8,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9511",
+   "base": "hair_20",
+   "theme": "sunburst",
+   "name": "Sunburst Spiky Hair",
+   "description": "Wild golden spikes of a loud, never-give-up ninja.",
+   "level": 1,
+   "price_gold": 25000,
+   "price_tokens": 0,
+   "premium": false,
+   "rename_instances": {
+    "hair_color_1": "hair_tone_1",
+    "hair_color_2": "hair_tone_2"
+   },
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9512",
+   "base": "hair_12",
+   "theme": "raven",
+   "name": "Raven Edge Hair",
+   "description": "Sharp blue-black locks of a lone avenger.",
+   "level": 1,
+   "price_gold": 25000,
+   "price_tokens": 0,
+   "premium": false,
+   "rename_instances": {
+    "hair_color_1": "hair_tone_1",
+    "hair_color_2": "hair_tone_2"
+   },
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9513",
+   "base": "hair_33",
+   "theme": "silver",
+   "name": "Hermit Sage Mane",
+   "description": "A wild white mane with a horned headband, worn by a wandering sage.",
+   "level": 1,
+   "price_gold": 30000,
+   "price_tokens": 0,
+   "premium": false,
+   "rename_instances": {
+    "hair_color_1": "hair_tone_1",
+    "hair_color_2": "hair_tone_2"
+   },
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9514",
+   "base": "hair_80",
+   "theme": "indigo",
+   "name": "Moonlit Hime Hair",
+   "description": "Long indigo hair of a gentle heiress with pale moon eyes.",
+   "level": 1,
+   "price_gold": 25000,
+   "price_tokens": 0,
+   "premium": false,
+   "rename_instances": {
+    "hair_color_1": "hair_tone_1",
+    "hair_color_2": "hair_tone_2"
+   },
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9515",
+   "base": "hair_65",
+   "theme": "scarlet",
+   "name": "Crimson Sand Hair",
+   "description": "Short crimson hair of the silent sand warrior.",
+   "level": 1,
+   "price_gold": 25000,
+   "price_tokens": 0,
+   "premium": false,
+   "rename_instances": {
+    "hair_color_1": "hair_tone_1",
+    "hair_color_2": "hair_tone_2"
+   },
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9516",
+   "base": "hair_22",
+   "theme": "blossom",
+   "name": "Blossom Bob Hair",
+   "description": "A cherry-pink bob for a medic with a mighty punch.",
+   "level": 1,
+   "price_gold": 25000,
+   "price_tokens": 0,
+   "premium": false,
+   "rename_instances": {
+    "hair_color_1": "hair_tone_1",
+    "hair_color_2": "hair_tone_2"
+   },
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9501",
+   "base": "hair_395",
+   "theme": "none",
+   "art": {
+    "part": "wolf_shadow_mask"
+   },
+   "name": "Wolf Shadow Ops Mask",
+   "description": "Porcelain wolf mask of the village's secret guard.",
+   "level": 20,
+   "price_gold": 45000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9502",
+   "base": "hair_395",
+   "theme": "none",
+   "art": {
+    "part": "hawk_shadow_mask"
+   },
+   "name": "Hawk Shadow Ops Mask",
+   "description": "Porcelain hawk mask of the village's secret guard.",
+   "level": 25,
+   "price_gold": 50000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "hair_9503",
+   "base": "hair_395",
+   "theme": "none",
+   "art": {
+    "part": "cat_shadow_mask"
+   },
+   "name": "Cat Shadow Ops Mask",
+   "description": "Porcelain cat mask of the village's secret guard.",
+   "level": 30,
+   "price_gold": 55000,
+   "price_tokens": 0,
+   "premium": false,
+   "shop": "normal"
+  },
+  {
+   "id": "wpn_9501",
+   "base": "wpn_01",
+   "theme": "none",
+   "art": {
+    "part": "trident_seal_kunai",
+    "fx": "shine"
+   },
+   "name": "Trident Seal Kunai",
+   "description": "A three-pronged kunai marked with a teleport seal. Increase damage by 5%.",
+   "level": 32,
+   "damage": 160,
+   "price_gold": 20000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "effect": "damage_increase",
+     "effect_name": "Increase Damage",
+     "calc_type": "percent",
+     "amount": 5
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "back_9501",
+   "base": "back_303",
+   "theme": "none",
+   "art": {
+    "part": "desert_sand_gourd"
+   },
+   "name": "Desert Sand Gourd",
+   "description": "A gourd full of living sand that shields its bearer. Reduce damage taken by 4%.",
+   "level": 35,
+   "price_gold": 30000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "damage_reduce",
+     "effect_name": "Reduce Damage",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 4,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "back_9502",
+   "base": "back_25",
+   "theme": "none",
+   "art": {
+    "part": "tempest_battle_fan"
+   },
+   "name": "Tempest Battle Fan",
+   "description": "A giant war fan that raises gales with a single swing. Increase dodge by 5%.",
+   "level": 30,
+   "price_gold": 28000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "dodge_increase",
+     "effect_name": "Increase Dodge",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 5,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "back_9503",
+   "base": "back_34",
+   "theme": "none",
+   "art": {
+    "part": "grand_summoning_scroll",
+    "rot90": true
+   },
+   "name": "Grand Summoning Scroll",
+   "description": "A summoning contract sealed in red. Recover 3% CP every turn.",
+   "level": 25,
+   "price_gold": 22000,
+   "price_tokens": 0,
+   "premium": false,
+   "effects": [
+    {
+     "passive": true,
+     "type": "Buff",
+     "target": "self",
+     "effect": "cp_recover",
+     "effect_name": "Recover CP",
+     "duration": 0,
+     "calc_type": "percent",
+     "amount": 3,
+     "chance": 100
+    }
+   ],
+   "shop": "normal"
+  },
+  {
+   "id": "back_9601",
+   "base": "back_08",
+   "theme": {
+    "mode": "colorize",
+    "hue": 10,
+    "sat": 0.85,
+    "mix": 0.85,
+    "grey": 0.6,
+    "light": 0.95,
+    "lift": 0.0
+   },
+   "name": "Hidden Ember Village Banner",
+   "description": "The banner of the Hidden Ember Village. Every ninja who swears loyalty to the village receives one.",
+   "level": 1,
+   "price_gold": 0,
+   "price_tokens": 0,
+   "premium": false,
+   "buyable": false,
+   "sellable": false,
+   "sell_price": 0,
+   "effects": [],
+   "shop": null
+  },
+  {
+   "id": "back_9602",
+   "base": "back_08",
+   "theme": {
+    "mode": "colorize",
+    "hue": 140,
+    "sat": 0.62,
+    "mix": 0.85,
+    "grey": 0.5,
+    "light": 0.95,
+    "lift": 0.02
+   },
+   "name": "Hidden Gale Village Banner",
+   "description": "The banner of the Hidden Gale Village. Every ninja who swears loyalty to the village receives one.",
+   "level": 1,
+   "price_gold": 0,
+   "price_tokens": 0,
+   "premium": false,
+   "buyable": false,
+   "sellable": false,
+   "sell_price": 0,
+   "effects": [],
+   "shop": null
+  },
+  {
+   "id": "back_9603",
+   "base": "back_08",
+   "theme": {
+    "mode": "colorize",
+    "hue": 208,
+    "sat": 0.7,
+    "mix": 0.85,
+    "grey": 0.5,
+    "light": 0.95,
+    "lift": 0.04
+   },
+   "name": "Hidden Tide Village Banner",
+   "description": "The banner of the Hidden Tide Village. Every ninja who swears loyalty to the village receives one.",
+   "level": 1,
+   "price_gold": 0,
+   "price_tokens": 0,
+   "premium": false,
+   "buyable": false,
+   "sellable": false,
+   "sell_price": 0,
+   "effects": [],
+   "shop": null
+  },
+  {
+   "id": "back_9604",
+   "base": "back_08",
+   "theme": {
+    "mode": "colorize",
+    "hue": 47,
+    "sat": 0.9,
+    "mix": 0.85,
+    "grey": 0.75,
+    "light": 1.05,
+    "lift": 0.02
+   },
+   "name": "Hidden Thunder Village Banner",
+   "description": "The banner of the Hidden Thunder Village. Every ninja who swears loyalty to the village receives one.",
+   "level": 1,
+   "price_gold": 0,
+   "price_tokens": 0,
+   "premium": false,
+   "buyable": false,
+   "sellable": false,
+   "sell_price": 0,
+   "effects": [],
+   "shop": null
+  },
+  {
+   "id": "back_9605",
+   "base": "back_08",
+   "theme": {
+    "mode": "colorize",
+    "hue": 28,
+    "sat": 0.55,
+    "mix": 0.85,
+    "grey": 0.55,
+    "light": 0.78,
+    "lift": 0.0
+   },
+   "name": "Hidden Crag Village Banner",
+   "description": "The banner of the Hidden Crag Village. Every ninja who swears loyalty to the village receives one.",
+   "level": 1,
+   "price_gold": 0,
+   "price_tokens": 0,
+   "premium": false,
+   "buyable": false,
+   "sellable": false,
+   "sell_price": 0,
+   "effects": [],
+   "shop": null
+  }
+ ]
 }

@@ -47,7 +47,7 @@ class DataService
         // Logic: Can spin if count < max allowed
         // Free: 1 spin, Premium: 2 spins
         $user = User::find($char->user_id);
-        $maxSpins = ($user->account_type == 1) ? 2 : 1;
+        $maxSpins = ($user->account_type >= 1) ? 2 : 1;
 
         $canSpin = $char->daily_roulette_count < $maxSpins;
 

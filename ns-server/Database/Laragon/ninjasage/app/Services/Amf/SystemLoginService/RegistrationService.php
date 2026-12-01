@@ -29,6 +29,8 @@ class RegistrationService
                 'email' => $email,
                 'password' => Hash::make($password),
                 'name' => $username,
+                // No free/premium split any more: every account gets everything.
+                'account_type' => 1,
             ]);
 
             return ['status' => 1, 'result' => 'Registered Successfully!'];

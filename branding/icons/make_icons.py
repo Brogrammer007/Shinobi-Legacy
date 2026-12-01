@@ -22,14 +22,14 @@ FONT = ROOT / "branding" / "backup" / "fonts-microsoft" / "runtime" / "FranklinG
 # (sheet, cell index 0..8) -> button id, label
 ICONS = {
     5501: ("a", 0, "Welcome Event"), 5504: ("a", 1, "Recharge"), 5507: ("a", 2, "Special Deals"),
-    5510: ("a", 3, "Ninja Exams"), 5523: ("a", 4, "Tensai Jounin"), 5535: ("a", 5, "Tensai|Special Jounin"),
-    5540: ("a", 6, "Senior|Ninja Tutor"), 5518: ("a", 7, ""), 5554: ("a", 8, "Events"),
+    5510: ("a", 3, "Ninja Exams"), 5523: ("a", 4, "Prodigy|Veteran"), 5535: ("a", 5, "Prodigy|Special Veteran"),
+    5540: ("a", 6, "Senior|Mentor"), 5518: ("a", 7, ""), 5554: ("a", 8, "Events"),
     5562: ("b", 0, "Scratch"), 5568: ("b", 1, "Daily|Rewards"), 5572: ("b", 2, "Roulette"),
     5577: ("b", 3, "Stamp"), 5581: ("b", 4, "Chat"), 5593: ("b", 5, "Limited Store"),
-    5600: ("b", 6, "Design|Contest"), 5608: ("b", 7, "Chunin|Packages"), 5654: ("b", 8, "Package"),
+    5600: ("b", 6, "Design|Contest"), 5608: ("b", 7, "Adept|Packages"), 5654: ("b", 8, "Package"),
     5438: ("c", 0, "Profile"), 5515: ("c", 1, "Social"), 5460: ("c", 2, "Pets"),
     5442: ("c", 3, "Gear"), 5446: ("c", 4, "Skills"), 5464: ("c", 5, "Talent"),
-    5456: ("c", 6, "Senjutsu"), 5450: ("c", 7, "Options"), 5473: ("c", 8, "Notification"),
+    5456: ("c", 6, "Spirit Arts"), 5450: ("c", 7, "Options"), 5473: ("c", 8, "Notification"),
 }
 ADJUST = {5507: 0.70, 5562: 0.70, 5504: 0.80, 5654: 0.86, 5510: 0.86, 5523: 0.86, 5535: 0.86, 5540: 0.86, 5568: 0.74,
           5518: 0.78, 5577: 0.74, 5572: 0.78,

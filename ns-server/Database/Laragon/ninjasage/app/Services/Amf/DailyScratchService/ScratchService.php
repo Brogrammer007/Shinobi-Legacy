@@ -31,7 +31,7 @@ class ScratchService
 
         // Recalculate max tickets based on consecutive days
         // Free: 1 ticket. Premium: base 1 + consecutive day bonus
-        $isPremium = $char->user && $char->user->account_type == 1;
+        $isPremium = $char->user && $char->user->account_type >= 1;
         $maxTickets = $isPremium ? (1 + (int) $char->daily_scratch_consecutive) : 1;
 
         if ($char->daily_scratch_count >= $maxTickets) {

@@ -41,6 +41,9 @@ class CharacterDataService
             ];
         }
 
+        // the web shell (play.html) shows the village of the character being played
+        \App\Support\Villages::rememberActive((int) $char->user_id, (int) $char->id);
+
         // Fix Talent Slots if missing
         $this->fixTalentSlots($char);
 

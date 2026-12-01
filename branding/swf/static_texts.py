@@ -11,8 +11,11 @@ step works on FFDec XML:
     are rebuilt from the font's advance table (the record's own letter-spacing
     is kept). The record stays centred on its old midpoint.
   * DefineEditText: the visible text of initialText is rewritten (html tags kept).
-A DefineText whose font lacks a needed glyph is left as it is and reported
-("WARN"); DefineEditText uses device/embedded fonts and is always rewritten.
+A single-record DefineText whose font lacks a needed glyph becomes a
+DefineEditText with the same id, drawn with another embedded font of the SWF
+that has every letter (outlines kept, text centred, shrunk to the old width if
+needed). Otherwise it is left as it is and reported ("WARN"). DefineEditText
+uses device/embedded fonts and is always rewritten.
 --labels also renames the FrameLabel tags listed in terms.SPEAKERS (only for
 SWFs whose labels are driven by game data, e.g. ConfrontingDeathDialogue).
 
@@ -45,6 +48,8 @@ def read_fonts(src):
                 m = FONT_RX.match(line)
                 cur = {"codes": [], "adv": []} if m else None
                 if m:
+                    nm = re.search(r'fontName="([^"]*)"', line)
+                    cur["name"] = (nm.group(1) if nm else "").replace("\\u0000", "").strip()
                     fonts[int(m.group(1))] = cur
                 section = None
                 continue
@@ -111,6 +116,11 @@ def main(src, dst, labels=False):
                 new = text.replace(text.strip(), TERMS.GLYPH_FALLBACK[text.strip()])
                 missing = [ch for ch in new if ord(ch) not in code_ix]
             if missing:
+                nrec = sum(1 for l in lines if REC_RX.search(l))
+                color = re.search(r'<textColor type="RGBA?"[^>]*blue="(\d+)" green="(\d+)" red="(\d+)"', "".join(rec))
+                conv = to_edit(cid, lines, new.strip(), height, color, sum(a for a, _ in glyphs)) if nrec == 1 else None
+                if conv:
+                    return conv
                 changed.append(f"  WARN text {cid}: font {font} lacks {''.join(sorted(set(missing)))!r}, kept {text!r}")
                 out.extend(rec); continue
             calc = lambda g: round(fd["adv"][g] * height / 20480) if fd["adv"] else 0
@@ -145,6 +155,48 @@ def main(src, dst, labels=False):
                     out[k] = re.sub(r'Xmax="-?\d+"', f'Xmax="{xmax}"', line)
                     break
         return out
+
+    def to_edit(cid, lines, new, height, color, old_w):
+        """DefineText -> DefineEditText (same id) using an embedded font that has all letters."""
+        head = lines[0]
+        mtx = next((l for l in lines if "<textMatrix" in l), "")
+        bnd = next((l for l in lines if "<textBounds" in l), "")
+        if not mtx or not bnd or 'hasScale="true"' in mtx or 'hasRotate="true"' in mtx:
+            return None
+        usable = [(fid, f) for fid, f in fonts.items()
+                  if f["codes"] and f["adv"] and all(ord(ch) in f["codes"] for ch in new)]
+        if not usable:
+            return None
+        fid, fd = max(usable, key=lambda kv: len(kv[1]["codes"]))
+        ix = {c: k for k, c in enumerate(fd["codes"])}
+        est = sum(fd["adv"][ix[ord(ch)]] for ch in new) * height / 20480
+        size = height if est <= old_w * 1.05 or est == 0 else max(int(height * old_w / est), int(height * 0.6))
+        tx = int(ATTR("translateX").search(mtx).group(1)); ty = int(ATTR("translateY").search(mtx).group(1))
+        b = {k: int(ATTR(k).search(bnd).group(1)) for k in ("Xmin", "Xmax", "Ymin", "Ymax")}
+        cx = tx + (b["Xmin"] + b["Xmax"]) // 2
+        w = int(max(b["Xmax"] - b["Xmin"], est * size / height) + 160)
+        x0, x1 = cx - w // 2, cx + w // 2
+        y0 = ty + b["Ymin"] - 80
+        y1 = y0 + int(size * 1.25) + 80
+        rgb = (int(color.group(3)), int(color.group(2)), int(color.group(1))) if color else (255, 255, 255)
+        hexc = "#%02x%02x%02x" % rgb
+        txt = (f'<p align="center"><font face="{fd["name"]}" size="{max(1, round(size / 20))}" color="{hexc}" '
+               f'letterSpacing="0.00" kerning="0">{html.escape(new, quote=False)}</font></p>')
+        enc = html.escape(txt, quote=True).replace("&#x27;", "&apos;")
+        nb = max(abs(v) for v in (x0, x1, y0, y1)).bit_length() + 1
+        ind = re.match(r"\s*", head).group(0)
+        changed.append(f"  edit-from-text {cid}: -> {new!r} (font {fid} {fd['name']}, size {size})")
+        return [
+            f'{ind}<item type="DefineEditTextTag" align="2" autoSize="false" border="false" characterID="{cid}" '
+            f'fontHeight="{size}" fontId="{fid}" forceWriteAsLong="true" hasFont="true" hasFontClass="false" '
+            f'hasLayout="true" hasMaxLength="false" hasText="true" hasTextColor="true" html="true" indent="0" '
+            f'initialText="{enc}" leading="0" leftMargin="0" maxLength="0" multiline="false" noSelect="true" '
+            f'password="false" readOnly="true" rightMargin="0" useOutlines="true" variableName="" wasStatic="false" '
+            f'wordWrap="false">\n',
+            f'{ind}  <bounds type="RECT" Xmax="{x1}" Xmin="{x0}" Ymax="{y1}" Ymin="{y0}" nbits="{nb}"/>\n',
+            f'{ind}  <textColor type="RGBA" alpha="255" blue="{rgb[2]}" green="{rgb[1]}" red="{rgb[0]}"/>\n',
+            f'{ind}</item>\n',
+        ]
 
     def fix_edit(line):
         m = re.search(r'initialText="([^"]*)"', line)
