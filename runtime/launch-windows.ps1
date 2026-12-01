@@ -169,6 +169,7 @@ try {
   Start-LocalMariaDb | Out-Null
   Optimize-Laravel
   Start-LocalLaravel | Out-Null
+  Start-LocalSocketServers
   Sync-GameEvents
   Set-EdgeMode
   Start-LocalEdge | Out-Null

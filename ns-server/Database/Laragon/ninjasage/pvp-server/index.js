@@ -37,6 +37,8 @@ const io = new Server(httpServer, {
   },
   // The Flash client uses Engine.io (Skein library) — disable HTTP long-poll fallback
   transports: ['websocket', 'polling'],
+  // the Flash client's socket library speaks the Socket.IO v2 protocol (EIO=3)
+  allowEIO3: true,
 });
 
 // ─── /pvp namespace ────────────────────────────────────────────────────────────

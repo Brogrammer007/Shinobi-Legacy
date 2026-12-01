@@ -17,6 +17,8 @@
  */
 const http2 = require("http2");
 const http = require("http");
+const net = require("net");
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -256,6 +258,81 @@ server.on("clientError", (err, socket) => {
   if (socket && socket.writable) socket.end("HTTP/1.1 400 Bad Request\r\n\r\n");
 });
 server.on("sessionError", () => {});
+
+/* ---------- Flash TCP sockets for Ruffle (PvP + world chat) ----------
+ * The Flash client opens raw TCP sockets (flash.net.Socket) to the Socket.IO
+ * servers on 127.0.0.1:3000 (PvP) and :3002 (chat). A browser cannot do that,
+ * so Ruffle's `socketProxy` (play.html) tunnels each socket through a
+ * WebSocket to wss://<host>/sockproxy/<port>; here every binary WebSocket
+ * message is relayed to/from that local port. Only these ports are allowed.
+ */
+const SOCKET_PORTS = new Set([3000, 3002]);
+const WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
+
+function wsFrame(opcode, payload) {
+  const len = payload.length;
+  let head;
+  if (len < 126) {
+    head = Buffer.from([0x80 | opcode, len]);
+  } else if (len < 65536) {
+    head = Buffer.alloc(4);
+    head[0] = 0x80 | opcode; head[1] = 126; head.writeUInt16BE(len, 2);
+  } else {
+    head = Buffer.alloc(10);
+    head[0] = 0x80 | opcode; head[1] = 127; head.writeBigUInt64BE(BigInt(len), 2);
+  }
+  return Buffer.concat([head, payload]);
+}
+
+server.on("upgrade", (req, socket, head) => {
+  const m = /^\/sockproxy\/(\d+)$/.exec((req.url || "").split("?")[0]);
+  const port = m ? parseInt(m[1], 10) : 0;
+  const key = req.headers["sec-websocket-key"];
+  if (!SOCKET_PORTS.has(port) || !key || (req.headers.upgrade || "").toLowerCase() !== "websocket") {
+    socket.end("HTTP/1.1 404 Not Found\r\n\r\n");
+    return;
+  }
+  const accept = crypto.createHash("sha1").update(key + WS_GUID).digest("base64");
+  const proto = (req.headers["sec-websocket-protocol"] || "").split(",")[0].trim();
+  socket.write(
+    "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
+    `Sec-WebSocket-Accept: ${accept}\r\n` + (proto ? `Sec-WebSocket-Protocol: ${proto}\r\n` : "") + "\r\n"
+  );
+  socket.setNoDelay(true);
+
+  const tcp = net.connect(port, "127.0.0.1");
+  tcp.setNoDelay(true);
+  const closeBoth = () => { tcp.destroy(); socket.destroy(); };
+  tcp.on("data", (d) => { if (socket.writable) socket.write(wsFrame(2, d)); });
+  tcp.on("close", () => { if (socket.writable) socket.end(wsFrame(8, Buffer.alloc(0))); });
+  tcp.on("error", closeBoth);
+  socket.on("error", closeBoth);
+  socket.on("close", () => tcp.destroy());
+
+  let buf = head && head.length ? Buffer.from(head) : Buffer.alloc(0);
+  const pump = () => {
+    for (;;) {
+      if (buf.length < 2) return;
+      const opcode = buf[0] & 0x0f;
+      const masked = (buf[1] & 0x80) !== 0;
+      let len = buf[1] & 0x7f;
+      let off = 2;
+      if (len === 126) { if (buf.length < 4) return; len = buf.readUInt16BE(2); off = 4; }
+      else if (len === 127) { if (buf.length < 10) return; len = Number(buf.readBigUInt64BE(2)); off = 10; }
+      const maskOff = off;
+      if (masked) off += 4;
+      if (buf.length < off + len) return;
+      const payload = Buffer.from(buf.subarray(off, off + len));
+      if (masked) for (let i = 0; i < len; i++) payload[i] ^= buf[maskOff + (i & 3)];
+      buf = buf.subarray(off + len);
+      if (opcode === 0 || opcode === 1 || opcode === 2) tcp.write(payload);
+      else if (opcode === 8) { closeBoth(); return; }
+      else if (opcode === 9) socket.write(wsFrame(10, payload));
+    }
+  };
+  socket.on("data", (d) => { buf = buf.length ? Buffer.concat([buf, d]) : d; pump(); });
+  pump();
+});
 
 server.listen(LISTEN_PORT, BIND, () => {
   console.log(`Shinobi Legacy edge listening on https://shinobi.legacy:${LISTEN_PORT} (bind ${BIND}, -> :${UPSTREAM_PORT})`);

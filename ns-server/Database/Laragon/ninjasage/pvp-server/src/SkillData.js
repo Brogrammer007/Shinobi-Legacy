@@ -4,8 +4,10 @@ const fs   = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-// Path to the compiled game-data directory (one level up from pvp-server)
-const BIN_DIR = path.resolve(__dirname, '../../bindata');
+// The game's own data (public/game_data, rebuilt by the branding/ builders, incl.
+// hybrid skills); falls back to the old bindata/ copy.
+const GAME_DATA = path.resolve(__dirname, '../../public/game_data');
+const BIN_DIR = fs.existsSync(path.join(GAME_DATA, 'skills.bin')) ? GAME_DATA : path.resolve(__dirname, '../../bindata');
 
 // Indexed maps populated by load()
 const _skills  = {};   // skillId  -> { skill_damage, skill_cp_cost, skill_cooldown, skill_type }

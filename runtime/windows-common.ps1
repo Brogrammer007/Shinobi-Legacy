@@ -518,6 +518,50 @@ function Ensure-Tls {
   Write-Ok "Local TLS certificate generated."
 }
 
+# Live PvP (:3000) and world chat (:3002) Socket.IO servers. The Flash client
+# reaches them through the edge's /sockproxy/<port> WebSocket tunnel (Ruffle
+# socketProxy in play.html). Missing node_modules are installed once (npm ci).
+function Start-LocalSocketServers {
+  param([switch]$Quiet)
+  $node = Get-NodeExe
+  if (-not $node) { Write-Warn "Node.js not found: PvP and chat are off."; return }
+  $servers = @(
+    @{ Name = "pvp";  Dir = "pvp-server";  Port = 3000; Label = "PvP server" },
+    @{ Name = "chat"; Dir = "chat-server"; Port = 3002; Label = "Chat server" }
+  )
+  foreach ($s in $servers) {
+    if (Test-Port -Port $s.Port) {
+      if (-not $Quiet) { Write-Ok "$($s.Label) is already listening on :$($s.Port)" }
+      continue
+    }
+    $dir = Join-Path $script:LaravelDir $s.Dir
+    if (-not (Test-Path -LiteralPath (Join-Path $dir "node_modules"))) {
+      $npm = Get-Command npm.cmd -ErrorAction SilentlyContinue
+      if (-not $npm) { Write-Warn "$($s.Label): node_modules missing and npm not found (install Node.js)."; continue }
+      Write-Step "Installing $($s.Label) packages (npm ci) ..."
+      Push-Location -LiteralPath $dir
+      try { & $npm.Source ci --omit=dev --no-audit --no-fund 2>&1 | Out-Null } finally { Pop-Location }
+      if (-not (Test-Path -LiteralPath (Join-Path $dir "node_modules"))) { Write-Warn "$($s.Label): npm ci failed."; continue }
+    }
+    $env:PORT = "$($s.Port)"
+    $env:DB_HOST = "127.0.0.1"
+    $env:DB_PORT = "$script:MariaDbPort"
+    try {
+      $stdout = Join-Path $script:LogsDir "$($s.Name)-console.log"
+      $stderr = Join-Path $script:LogsDir "$($s.Name)-console.err.log"
+      $p = Start-BackgroundProcess -FilePath $node -Arguments "index.js" -WorkingDirectory $dir -StdOut $stdout -StdErr $stderr
+    } finally {
+      Remove-Item Env:\PORT, Env:\DB_HOST, Env:\DB_PORT -ErrorAction SilentlyContinue
+    }
+    Write-PidFile -Name $s.Name -ProcessId $p.Id
+    if (Wait-Port -Port $s.Port -Seconds 20 -Process $p) {
+      if (-not $Quiet) { Write-Ok "$($s.Label) started on :$($s.Port)" }
+    } else {
+      Write-Warn "$($s.Label) failed to start. Check runtime\logs\$($s.Name)-console.err.log"
+    }
+  }
+}
+
 function Start-LocalEdge {
   param([switch]$Quiet)
   if (Test-Port -Port $script:EdgePort) {
@@ -566,7 +610,7 @@ function Stop-LocalServices {
       "--host=127.0.0.1", "--port=$script:MariaDbPort", "-uroot", "shutdown"
     ))
   }
-  foreach ($name in @("edge", "laravel", "mariadb")) {
+  foreach ($name in @("pvp", "chat", "edge", "laravel", "mariadb")) {
     $pidValue = Read-PidFile -Name $name
     if ($pidValue -and (Test-ProcessAlive -ProcessId $pidValue)) {
       Stop-ProcessTree -ProcessId $pidValue
