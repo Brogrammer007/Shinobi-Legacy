@@ -302,6 +302,7 @@ def deploy_client() -> None:
     for srcf, dstf in [
         (ROOT / "arcade" / "play.html", PUBLIC / "play.html"),
         (ROOT / "arcade" / "bg.png", PUBLIC / "arcade" / "bg.png"),
+        (ROOT / "arcade" / "bg_village.jpg", PUBLIC / "arcade" / "bg_village.jpg"),
         (ROOT / "arcade" / "logo.png", PUBLIC / "arcade" / "logo.png"),
     ]:
         if srcf.exists():

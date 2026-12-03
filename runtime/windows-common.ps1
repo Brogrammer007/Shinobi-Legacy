@@ -291,6 +291,7 @@ function Deploy-GameFiles {
 
   Copy-IfChanged -Source (Join-Path $script:Root "arcade\play.html") -Destination (Join-Path $script:PublicDir "play.html")
   Copy-IfChanged -Source (Join-Path $script:Root "arcade\bg.png") -Destination (Join-Path $script:PublicDir "arcade\bg.png")
+  Copy-IfChanged -Source (Join-Path $script:Root "arcade\bg_village.jpg") -Destination (Join-Path $script:PublicDir "arcade\bg_village.jpg")
   Copy-IfChanged -Source (Join-Path $script:Root "arcade\logo.png") -Destination (Join-Path $script:PublicDir "arcade\logo.png")
 
   $fontsSrc = Join-Path $script:RuntimeDir "assets\fonts"

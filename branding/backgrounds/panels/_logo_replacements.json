@@ -226,6 +226,28 @@
     512,
     226
    ]
+  },
+  "5753": {
+   "image_patch": [
+    {
+     "op": "clone",
+     "rect": [
+      290,
+      28,
+      262,
+      438
+     ],
+     "from": [
+      -258,
+      0
+     ],
+     "feather": 16
+    }
+   ],
+   "note": "old premium emblem watermark on the parchment (source: bitmap 5753 exported from branding/base/client_v1.swf)"
+  },
+  "8750": {
+   "render_logo": "branding/render_logo.py (logo-wide.png)"
   }
  },
  "missions": {

@@ -2,6 +2,15 @@
 
 ![Shinobi Legacy](branding/logo.png)
 
+> **Based on Ninja Saga.** Shinobi Legacy is a fan-made, non-commercial private server
+> and remake of the Flash game **Ninja Saga**. It is not a new original game: it runs the
+> original Ninja Saga Flash client and uses its assets, game data and code, on top of the
+> open-source [Ninja-Saga-Private-Server](https://github.com/pseudownload/Ninja-Saga-Private-Server)
+> framework. Names, art and features have been partly reworked under the Shinobi Legacy name,
+> but much of the original game is still inside. Ninja Saga and all of its content belong to
+> their original creators and rights holders; this project is not affiliated with or endorsed
+> by them. See [`NOTICE.md`](NOTICE.md) and [`CREDITS.md`](CREDITS.md) for details.
+
 A turn-based ninja RPG that runs entirely on your own computer: a Flash client played
 through Ruffle in Chrome or Edge, backed by a local Laravel + MariaDB game server.
 After installation it works offline.

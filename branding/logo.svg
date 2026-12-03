@@ -23,7 +23,7 @@
     </filter>
   </defs>
 
-  <!-- emblem: red sun with crossed shuriken -->
+  <!-- emblem: red sun with a shuriken -->
   <g transform="translate(450 125)">
     <circle r="104" fill="#e8b04a" opacity=".22" filter="url(#glow)"/>
     <circle r="92" fill="url(#red)" stroke="#2a0606" stroke-width="7"/>
@@ -35,9 +35,6 @@
         <circle r="7" fill="#e8b04a"/>
       </g>
     </g>
-    <!-- katana slash -->
-    <path d="M-150,62 Q0,10 160,-78" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
-    <path d="M-150,62 Q0,10 160,-78" stroke="#f3c35a" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
 
   <!-- title -->
